@@ -1,0 +1,170 @@
+---
+import { logbookEntries } from '../data/logbook';
+
+const places = [
+  { id: 'galveston', name: 'Galveston', region: 'Texas, USA', x: 23.7, y: 31.2, entry: logbookEntries[0] },
+  { id: 'toulouse', name: 'Toulouse', region: 'France', x: 50.4, y: 22.1, entry: logbookEntries[1] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Explore Coast2Road stories by place, from Galveston to Toulouse." />
+    <link rel="canonical" href="https://coast2road.pages.dev/map/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Explore the Map | Coast2Road</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Coast2Road home">
+        <img src="/images/coast2road-logo.svg" alt="" />
+        <span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/logbook/">Logbook</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <p class="eyebrow">Places & stories</p>
+        <h1>Explore the Map</h1>
+        <p>Choose a place to discover the story behind it. The map will grow with the logbook.</p>
+      </div>
+      <section class="explorer" aria-label="Coast2Road story map">
+        <div class="map-area">
+          <div class="map-frame" aria-label="Illustrated world map with story locations">
+            <img class="map-art" src="/images/world-map.svg" alt="World map" />
+            {places.map((place, index) => (
+              <button
+                type="button"
+                class="marker"
+                style={`left:${place.x}%;top:${place.y}%`}
+                data-place={place.id}
+                aria-label={`Show ${place.name} story`}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                aria-controls="place-detail"
+              >
+                <span class="marker-dot" aria-hidden="true"></span><span class="marker-name">{place.name}</span>
+              </button>
+            ))}
+          </div>
+          <p class="map-note">Select a marker or a place below to see its story. <span>Map data: Natural Earth.</span></p>
+          <div class="place-list" aria-label="Places on this map">
+            {places.map((place, index) => (
+              <button type="button" data-place={place.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="place-detail">
+                <span>{place.name}</span><small>{place.region}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <article class="place-detail" id="place-detail" aria-live="polite">
+          <img id="detail-image" src={places[0].entry.image} alt={places[0].entry.imageAlt} />
+          <div class="detail-copy">
+            <p class="detail-location" id="detail-location">{places[0].name} · {places[0].region}</p>
+            <p class="category" id="detail-category">{places[0].entry.category} logbook</p>
+            <h2 id="detail-title">{places[0].entry.title}</h2>
+            <p id="detail-summary">{places[0].entry.summary}</p>
+            <a id="detail-link" href={places[0].entry.href}>Read the story <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </section>
+      <p class="all-stories"><a href="/logbook/">Browse all logbook stories →</a></p>
+    </main>
+    <footer><span>© 2026 coast2road</span><a href="mailto:info@coast2road.com">Contact</a></footer>
+    <script define:vars={{ places: places.map(({ id, name, region, entry }) => ({ id, name, region, entry })) }}>
+      const buttons = document.querySelectorAll('[data-place]');
+      const detail = {
+        image: document.getElementById('detail-image'),
+        location: document.getElementById('detail-location'),
+        category: document.getElementById('detail-category'),
+        title: document.getElementById('detail-title'),
+        summary: document.getElementById('detail-summary'),
+        link: document.getElementById('detail-link'),
+      };
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        const place = places.find(({ id }) => id === button.dataset.place);
+        if (!place) return;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.place === place.id)));
+        detail.image.src = place.entry.image;
+        detail.image.alt = place.entry.imageAlt;
+        detail.location.textContent = `${place.name} · ${place.region}`;
+        detail.category.textContent = `${place.entry.category} logbook`;
+        detail.title.textContent = place.entry.title;
+        detail.summary.textContent = place.entry.summary;
+        detail.link.href = place.entry.href;
+      }));
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; background: #f7f5f0; color: #10273e; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+  :global(a) { color: inherit; }
+  .site-header { width: min(1240px, calc(100% - 44px)); min-height: 100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 64px; height: 64px; }
+  .brand > span { display: flex; flex-direction: column; line-height: 1; }
+  .brand strong { font-family: Georgia, serif; font-size: 1.65rem; font-style: italic; color: #082b4a; }
+  .brand strong span { color: #c99135; }
+  .brand em { margin-top: 7px; font-family: "Brush Script MT", cursive; color: #c99135; font-size: .85rem; }
+  nav { display: flex; gap: 24px; }
+  nav a { text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+  nav a:hover, nav a:focus-visible { color: #167c91; }
+  main { width: min(1240px, calc(100% - 44px)); margin: 30px auto 80px; }
+  .intro { text-align: center; margin: 15px auto 36px; }
+  .eyebrow { margin: 0 0 8px; color: #167c91; font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; }
+  h1 { margin: 0; color: #082b4a; font: 700 clamp(2.2rem, 5vw, 3.7rem) Georgia, serif; text-transform: uppercase; letter-spacing: .025em; }
+  .intro > p:last-child { margin: 15px auto 0; max-width: 520px; line-height: 1.6; color: #4e6373; }
+  .explorer { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr); gap: 24px; align-items: start; }
+  .map-area { min-width: 0; }
+  .map-frame { position: relative; overflow: hidden; aspect-ratio: 900 / 390; border: 1px solid #d6e3e8; border-radius: 5px; background: radial-gradient(circle at 50% 45%, #e2eef1, #f1f6f5); box-shadow: 0 15px 40px rgba(8,43,74,.08); }
+  .map-art { width: 100%; height: 100%; display: block; }
+  .marker { position: absolute; transform: translate(-50%, -10px); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px; border: 0; background: transparent; color: #082b4a; cursor: pointer; }
+  .marker-dot { width: 20px; height: 20px; border: 4px solid #082b4a; border-radius: 50%; background: #c99135; box-shadow: 0 0 0 5px rgba(255,255,255,.8); }
+  .marker[aria-pressed="true"] .marker-dot, .marker:hover .marker-dot { background: white; box-shadow: 0 0 0 6px rgba(201,145,53,.5); }
+  .marker-name { padding: 4px 7px; border-radius: 3px; background: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; box-shadow: 0 2px 6px #082b4a22; }
+  .marker:focus-visible, .place-list button:focus-visible { outline: 3px solid #c99135; outline-offset: 2px; }
+  .map-note span { float: right; }
+  .map-note { margin: 16px 0 12px; font-size: .85rem; color: #536b7b; }
+  .place-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .place-list button { min-width: 155px; padding: 11px 14px; border: 1px solid #cbd8df; border-radius: 3px; background: white; color: #082b4a; text-align: left; cursor: pointer; }
+  .place-list button[aria-pressed="true"] { border-color: #082b4a; box-shadow: inset 3px 0 #c99135; }
+  .place-list span { display: block; font-weight: 800; }
+  .place-list small { display: block; margin-top: 3px; color: #526b7c; }
+  .place-detail { overflow: hidden; border: 1px solid #e0e5e7; border-radius: 5px; background: white; box-shadow: 0 15px 40px rgba(8,43,74,.08); }
+  .place-detail img { width: 100%; aspect-ratio: 1.8; object-fit: cover; display: block; }
+  .detail-copy { padding: 24px; }
+  .detail-location { margin: 0 0 10px; text-transform: uppercase; color: #167c91; font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+  .category { margin: 0; color: #8a671f; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+  h2 { margin: 9px 0; color: #082b4a; font: 700 1.6rem Georgia, serif; }
+  .detail-copy > p:not(.detail-location):not(.category) { line-height: 1.6; color: #4e6373; }
+  .detail-copy a { display: inline-block; margin-top: 8px; padding: 11px 16px; background: #082b4a; color: white; text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .06em; }
+  .detail-copy a:hover { background: #167c91; }
+  .all-stories { margin: 32px 0 0; text-align: center; }
+  .all-stories a { color: #082b4a; font-weight: 800; }
+  footer { display: flex; justify-content: space-between; padding: 22px max(22px, calc((100% - 1240px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
+  @media (max-width: 780px) {
+    .explorer { grid-template-columns: 1fr; }
+    .place-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .place-detail img { height: 100%; aspect-ratio: auto; }
+  }
+  @media (max-width: 520px) {
+    .site-header { flex-wrap: wrap; padding: 14px 0; }
+    .brand img { width: 48px; height: 48px; }
+    .brand strong { font-size: 1.35rem; }
+    nav { width: 100%; justify-content: space-between; }
+    main { margin-top: 12px; }
+    .map-note span { float: none; display: block; margin-top: 4px; }
+    .marker-name { font-size: .55rem; }
+    .marker-dot { width: 15px; height: 15px; border-width: 3px; }
+    .place-detail { display: block; }
+    .place-detail img { height: auto; aspect-ratio: 1.8; }
+    footer { gap: 20px; }
+  }
+</style>
