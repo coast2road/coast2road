@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Food finds from the water, the road, and the places in between—tableside guacamole, Toulouse markets, and a taste of Lisbon." />
+    <link rel="canonical" href="https://coast2road.pages.dev/food/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="coast2road" />
+    <meta property="og:title" content="Food | coast2road" />
+    <meta property="og:description" content="Memorable bites from our travels, on the water and on the road." />
+    <meta property="og:url" content="https://coast2road.pages.dev/food/" />
+    <meta property="og:image" content="https://coast2road.pages.dev/images/viva-guacamole-poster.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Food | coast2road</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="coast2road home">
+        <img src="/images/coast2road-logo.svg" alt="" />
+        <span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/logbook/">Logbook</a>
+        <a href="/food/" aria-current="page">Food</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="food-title">
+        <p class="eyebrow">From the table</p>
+        <h1 id="food-title">Food along the way</h1>
+        <p>Markets, meals, and the little discoveries that become part of the trip.</p>
+      </section>
+
+      <section class="feature" aria-labelledby="viva-title">
+        <div class="feature-video">
+          <video controls playsinline preload="metadata" poster="/images/viva-guacamole-poster.jpg" aria-label="Tableside guacamole being prepared aboard Norwegian Viva">
+            <source src="/videos/viva-tableside-guacamole.mp4" type="video/mp4" />
+            <p>Your browser cannot play this video. <a href="/videos/viva-tableside-guacamole.mp4">Download the guacamole clip</a>.</p>
+          </video>
+        </div>
+        <div class="feature-copy">
+          <p class="kicker">Aboard Norwegian Viva · Video</p>
+          <h2 id="viva-title">Guacamole at the table</h2>
+          <p>Tableside guacamole on the Viva made a good little moment to capture. And yes—it was actually pretty good.</p>
+          <p class="watch-note">Press play to watch the 25-second clip.</p>
+        </div>
+      </section>
+
+      <section class="finds" aria-labelledby="finds-title">
+        <div class="section-heading">
+          <p class="eyebrow">More food finds</p>
+          <h2 id="finds-title">The places we remember</h2>
+        </div>
+        <div class="find-grid">
+          <article class="find-card">
+            <img src="/images/toulouse-market.jpeg" alt="Shoppers at an outdoor market in Toulouse" loading="lazy" />
+            <div>
+              <p class="kicker">Toulouse, France · Market</p>
+              <h3>A week in Toulouse</h3>
+              <p>Local markets and relaxed meals were part of the pleasure of exploring the city.</p>
+              <a href="/logbook/week-in-toulouse/">Read the Toulouse story <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="find-card">
+            <img src="/images/pasteis-de-belem.png" alt="Pastéis de Belém custard tarts served in Lisbon" loading="lazy" />
+            <div>
+              <p class="kicker">Lisbon, Portugal · A bite</p>
+              <h3>Pastéis de Belém</h3>
+              <p>Warm custard and flaky pastry: a Lisbon food stop worth remembering.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="back-logbook"><a href="/logbook/">Explore the full logbook →</a></p>
+    </main>
+    <footer><span>© 2026 G2 Terra Maris LLC · coast2road</span><a href="mailto:info@coast2road.com">Contact</a></footer>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; color: #10273e; background: #f7f5f0; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+  :global(a) { color: inherit; }
+  .site-header { width: min(1180px, calc(100% - 44px)); min-height: 100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 64px; height: 64px; }
+  .brand > span { display: flex; flex-direction: column; line-height: 1; }
+  .brand strong { font: italic 700 1.65rem Georgia, serif; color: #082b4a; }
+  .brand strong span { color: #c99135; }
+  .brand em { margin-top: 7px; font-family: "Brush Script MT", cursive; color: #c99135; font-size: .85rem; }
+  nav { display: flex; gap: 24px; }
+  nav a { text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+  nav a:hover, nav a:focus-visible, nav a[aria-current] { color: #167c91; }
+  main { width: min(1180px, calc(100% - 44px)); margin: 25px auto 80px; }
+  .intro { text-align: center; margin: 20px auto 45px; }
+  .eyebrow { margin: 0 0 8px; font: italic 1.25rem Georgia, serif; color: #167c91; }
+  h1 { margin: 0; font: 700 clamp(2.2rem, 5vw, 3.7rem) Georgia, serif; text-transform: uppercase; letter-spacing: .025em; color: #082b4a; }
+  .intro > p:last-child { max-width: 540px; margin: 16px auto 0; color: #4e6373; line-height: 1.6; }
+  .feature { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(30px, 7vw, 90px); padding: 34px clamp(26px, 5vw, 70px); background: #e8f0f0; border: 1px solid #d7e4e6; box-shadow: 0 15px 40px rgba(8,43,74,.07); }
+  .feature-video { width: min(100%, 310px); justify-self: center; }
+  video { display: block; width: 100%; max-height: 520px; aspect-ratio: 9 / 16; object-fit: cover; background: #082b4a; box-shadow: 0 18px 40px rgba(8,43,74,.2); }
+  .kicker { margin: 0 0 10px; color: #167c91; font-size: .7rem; text-transform: uppercase; font-weight: 800; letter-spacing: .12em; }
+  .feature h2 { max-width: 520px; margin: 0 0 18px; color: #082b4a; font: 700 clamp(2.2rem, 4vw, 3.5rem) Georgia, serif; }
+  .feature-copy > p:not(.kicker) { max-width: 470px; line-height: 1.7; color: #3e596a; }
+  .feature-copy .watch-note { font-size: .8rem; color: #617487; }
+  .finds { margin-top: 75px; }
+  .section-heading { text-align: center; margin-bottom: 32px; }
+  .section-heading h2 { margin: 0; color: #082b4a; font: 700 clamp(1.8rem, 3vw, 2.6rem) Georgia, serif; }
+  .find-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .find-card { overflow: hidden; background: white; border: 1px solid #e1e7e8; box-shadow: 0 10px 28px rgba(8,43,74,.05); }
+  .find-card img { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; }
+  .find-card > div { padding: 24px 28px 30px; }
+  .find-card h3 { margin: 0 0 10px; color: #082b4a; font: 700 1.65rem Georgia, serif; }
+  .find-card p:not(.kicker) { max-width: 430px; line-height: 1.6; color: #4e6373; }
+  .find-card a { display: inline-block; margin-top: 8px; color: #0c6076; font-size: .8rem; font-weight: 800; text-decoration: none; }
+  .find-card a:hover { text-decoration: underline; }
+  .back-logbook { margin: 42px 0 0; text-align: center; }
+  .back-logbook a { color: #082b4a; font-weight: 800; }
+  footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px max(22px, calc((100% - 1180px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
+  @media (max-width: 740px) { .feature { grid-template-columns: 1fr; } .feature-video { width: min(100%, 270px); } .feature-copy { text-align: center; } .feature-copy > p:not(.kicker), .feature h2 { margin-left: auto; margin-right: auto; } }
+  @media (max-width: 580px) { .site-header { flex-wrap: wrap; padding: 14px 0; } .brand img { width: 48px; height: 48px; } .brand strong { font-size: 1.35rem; } nav { width: 100%; justify-content: space-between; gap: 10px; } .find-grid { grid-template-columns: 1fr; } .feature { padding: 25px; } }
+</style>
