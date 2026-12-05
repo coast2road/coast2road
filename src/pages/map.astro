@@ -2,8 +2,8 @@
 import { logbookEntries } from '../data/logbook';
 
 const places = [
-  { id: 'galveston', name: 'Galveston', region: 'Texas, USA', x: 20.5, y: 42, entry: logbookEntries[0] },
-  { id: 'toulouse', name: 'Toulouse', region: 'France', x: 51.5, y: 29, entry: logbookEntries[1] },
+  { id: 'galveston', name: 'Galveston', region: 'Texas, USA', x: 23.7, y: 31.2, entry: logbookEntries[0] },
+  { id: 'toulouse', name: 'Toulouse', region: 'France', x: 50.4, y: 22.1, entry: logbookEntries[1] },
 ];
 ---
 <!doctype html>
@@ -38,18 +38,7 @@ const places = [
       <section class="explorer" aria-label="Coast2Road story map">
         <div class="map-area">
           <div class="map-frame" aria-label="Illustrated world map with story locations">
-            <svg viewBox="0 0 900 390" role="img" aria-label="Illustrated world map" preserveAspectRatio="xMidYMid meet">
-              <g class="continents">
-                <path d="M65 83 108 45l76-20 66 18 40 35-8 41-38 10-18 33-42 12-25 43-30-16-5-43-40-17-27-34Z"/>
-                <path d="m220 208 40 20 23 57-17 62-29 34-18-55-20-41 3-53Z"/>
-                <path d="m405 72 55-32 80 13 45 36-25 27-66-8-25 26-47-14-35-26Z"/>
-                <path d="m468 142 56-12 49 31 11 65-25 70-38 48-32-53-13-58-28-39Z"/>
-                <path d="m563 74 69-32 88 19 74 48-20 37-49-5-33 34-67-9-38-31Z"/>
-                <path d="m728 269 45-25 55 21 17 45-41 29-59-11-27-32Z"/>
-                <path d="m348 334 16-14 14 18-17 14Z"/>
-                <path d="m814 165 19-17 14 22-18 16Z"/>
-              </g>
-            </svg>
+            <img class="map-art" src="/images/world-map.svg" alt="World map" />
             {places.map((place, index) => (
               <button
                 type="button"
@@ -64,7 +53,7 @@ const places = [
               </button>
             ))}
           </div>
-          <p class="map-note">Select a marker or a place below to see its story.</p>
+          <p class="map-note">Select a marker or a place below to see its story. <span>Map data: Natural Earth.</span></p>
           <div class="place-list" aria-label="Places on this map">
             {places.map((place, index) => (
               <button type="button" data-place={place.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="place-detail">
@@ -135,13 +124,13 @@ const places = [
   .explorer { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr); gap: 24px; align-items: start; }
   .map-area { min-width: 0; }
   .map-frame { position: relative; overflow: hidden; aspect-ratio: 900 / 390; border: 1px solid #d6e3e8; border-radius: 5px; background: radial-gradient(circle at 50% 45%, #e2eef1, #f1f6f5); box-shadow: 0 15px 40px rgba(8,43,74,.08); }
-  .map-frame svg { width: 100%; height: 100%; display: block; }
-  .continents { fill: #9cc2d1; stroke: #7daaba; stroke-width: 1.4; opacity: .85; }
+  .map-art { width: 100%; height: 100%; display: block; }
   .marker { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px; border: 0; background: transparent; color: #082b4a; cursor: pointer; }
   .marker-dot { width: 20px; height: 20px; border: 4px solid #082b4a; border-radius: 50%; background: #c99135; box-shadow: 0 0 0 5px rgba(255,255,255,.8); }
   .marker[aria-pressed="true"] .marker-dot, .marker:hover .marker-dot { background: white; box-shadow: 0 0 0 6px rgba(201,145,53,.5); }
   .marker-name { padding: 4px 7px; border-radius: 3px; background: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; box-shadow: 0 2px 6px #082b4a22; }
   .marker:focus-visible, .place-list button:focus-visible { outline: 3px solid #c99135; outline-offset: 2px; }
+  .map-note span { float: right; }
   .map-note { margin: 16px 0 12px; font-size: .85rem; color: #536b7b; }
   .place-list { display: flex; flex-wrap: wrap; gap: 10px; }
   .place-list button { min-width: 155px; padding: 11px 14px; border: 1px solid #cbd8df; border-radius: 3px; background: white; color: #082b4a; text-align: left; cursor: pointer; }
@@ -171,6 +160,7 @@ const places = [
     .brand strong { font-size: 1.35rem; }
     nav { width: 100%; justify-content: space-between; }
     main { margin-top: 12px; }
+    .map-note span { float: none; display: block; margin-top: 4px; }
     .marker-name { font-size: .55rem; }
     .marker-dot { width: 15px; height: 15px; border-width: 3px; }
     .place-detail { display: block; }
