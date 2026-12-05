@@ -1,4 +1,15 @@
 export const logbookEntries = [
+    {
+        title: 'A Weekend at Sea Rim State Park',
+        summary: 'An RV weekend on the upper Texas coast, with tracks on the beach and flights overhead.',
+        location: 'Sabine Pass, Texas',
+        dateLabel: 'November 2026',
+        readTime: '2 min read',
+        category: 'RV Travel',
+        image: '/images/sea-rim-rv-roof.jpg',
+        imageAlt: 'Campground roads and coastal marsh at Sea Rim State Park, viewed from the RV roof',
+        href: '/logbook/sea-rim-state-park/',
+    },
 	{
 		title: 'The Ship That Started Coast2Road',
 		summary: 'When the Juan Sebastián de Elcano docked at our pier on the Texas A&M Galveston campus, an idea began to take shape.',
