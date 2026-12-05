@@ -1,0 +1,139 @@
+---
+const seaRimStory = '/logbook/sea-rim-state-park/';
+const groups = [
+  {
+    id: 'houston-iah',
+    title: 'Arrivals at Houston Intercontinental',
+    storyHref: null,
+    clips: [
+      {
+        title: 'Silk Way West Boeing 747-8F',
+        details: '7L2785 · Frankfurt–Hahn (HHN) to Houston (IAH)',
+        video: '/videos/aviation-silk-way-west-747-iah.mp4',
+        poster: 'silk-way-west-747-iah',
+      },
+      {
+        title: 'Emirates Airbus A380',
+        details: 'EK211 · Dubai (DXB) to Houston (IAH)',
+        video: '/videos/aviation-emirates-a380-iah.mp4',
+        poster: 'emirates-a380-iah',
+      },
+    ],
+  },
+  {
+    id: 'sea-rim',
+    title: 'Over Sea Rim State Park',
+    storyHref: seaRimStory,
+    clips: [
+      {
+        title: 'WestJet Boeing 737-800',
+        details: 'WS3031 · Cancún (CUN) to Vancouver (YVR)',
+        video: '/videos/aviation-westjet-sea-rim.mp4',
+        poster: 'westjet-sea-rim',
+      },
+      {
+        title: 'American Airlines overhead',
+        details: 'Contrail spotted from the Sea Rim campground',
+        video: '/videos/sea-rim-american-airlines.mp4',
+        poster: 'sea-rim-american-airlines',
+      },
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Plane-spotting videos from coast2road, with aircraft, flight details, and stories from along the way." />
+    <link rel="canonical" href="https://coast2road.com/aviation/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="coast2road" />
+    <meta property="og:title" content="Plane Spotting | coast2road" />
+    <meta property="og:description" content="Plane-spotting videos from the airport perimeter and wherever we happen to look up." />
+    <meta property="og:url" content="https://coast2road.com/aviation/" />
+    <meta property="og:image" content="https://coast2road.com/images/aviation-silk-way-west-747-iah.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Plane Spotting | coast2road</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="coast2road home">
+        <img src="/images/coast2road-logo.svg" alt="" width="64" height="64" />
+        <span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/logbook/">Logbook</a>
+        <a href="/aviation/" aria-current="page">Aviation</a>
+        <a href="/food/">Food</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <header class="intro">
+        <h1>Plane Spotting</h1>
+        <p>What we catch on camera near the runway and wherever we happen to look up.</p>
+      </header>
+      {groups.map((group) => (
+        <section class="spotting-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+          <div class="section-heading">
+            <h2 id={`${group.id}-title`}>{group.title}</h2>
+            {group.storyHref && <a class="story-link" href={group.storyHref}>Read the Sea Rim Logbook story <span aria-hidden="true">→</span></a>}
+          </div>
+          <div class="clip-grid">
+            {group.clips.map((clip) => (
+              <article class="clip">
+                <video controls playsinline preload="none" poster={`/images/aviation-${clip.poster}.jpg`} aria-label={clip.title}>
+                  <source src={clip.video} type="video/mp4" />
+                  <a href={clip.video}>Open the {clip.title} video</a>
+                </video>
+                <div class="clip-copy">
+                  <h3>{clip.title}</h3>
+                  <p>{clip.details}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+    <footer><span>© 2026 G2 Terra Maris LLC · coast2road</span><a href="mailto:info@coast2road.com">Contact</a></footer>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; color: #10273e; background: #f7f5f0; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+  :global(a) { color: inherit; }
+  .site-header { width: min(1180px, calc(100% - 44px)); min-height: 100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand > span { display: flex; flex-direction: column; }
+  .brand strong { font: italic 700 1.65rem Georgia, serif; color: #082b4a; }
+  .brand strong span, .brand em { color: #a2641d; }
+  .brand em { font-size: .85rem; }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 24px); }
+  nav a { text-decoration: none; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .09em; }
+  nav a:hover, nav a:focus-visible, nav a[aria-current] { color: #126779; }
+  main { width: min(1000px, calc(100% - 44px)); margin: 30px auto 70px; }
+  .intro { text-align: center; margin-bottom: 55px; }
+  .intro h1 { margin: 0; color: #082b4a; font: 700 clamp(2.8rem, 8vw, 5.3rem) Georgia, serif; }
+  .intro p { color: #4e6373; line-height: 1.6; margin: 14px auto 0; }
+  .spotting-group + .spotting-group { margin-top: 58px; }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; border-bottom: 1px solid #ccd7db; padding-bottom: 14px; margin-bottom: 20px; }
+  h2, h3 { color: #082b4a; font-family: Georgia, serif; }
+  h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+  .story-link { color: #126779; font-size: .9rem; font-weight: 800; }
+  .clip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .clip { overflow: hidden; background: white; border: 1px solid #d7e0e4; border-radius: 4px; box-shadow: 0 10px 25px rgba(8, 43, 74, .06); }
+  video { display: block; width: 100%; height: clamp(260px, 42vw, 440px); object-fit: contain; background: #061f36; }
+  .clip-copy { padding: 18px 20px 22px; }
+  h3 { margin: 0; font-size: 1.35rem; }
+  .clip-copy p { margin: 7px 0 0; color: #4e6373; font-size: .9rem; line-height: 1.45; }
+  footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px max(22px, calc((100% - 1180px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
+  @media (max-width: 600px) {
+    .site-header { flex-wrap: wrap; padding: 12px 0; }
+    .clip-grid { grid-template-columns: 1fr; }
+    video { height: min(62vh, 430px); }
+  }
+</style>
