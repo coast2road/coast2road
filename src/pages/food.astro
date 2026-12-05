@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Food finds from the water, the road, and the places in between—tableside guacamole, Toulouse markets, and a taste of Lisbon." />
+    <meta name="description" content="Peter’s Gulf shrimp linguine, tableside guacamole, Toulouse markets, and a taste of Lisbon." />
     <link rel="canonical" href="https://coast2road.pages.dev/food/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="coast2road" />
@@ -32,6 +32,50 @@
         <p class="eyebrow">From the table</p>
         <h1 id="food-title">Food along the way</h1>
         <p>Markets, meals, and the little discoveries that become part of the trip.</p>
+      </section>
+
+      <section class="recipe" id="peters-gulf-shrimp-linguine" aria-labelledby="shrimp-title">
+        <header class="recipe-header">
+          <div>
+            <p class="kicker">From the RV galley · About 2 generous servings</p>
+            <h2 id="shrimp-title">Peter’s Gulf Shrimp Linguine</h2>
+            <p>Large Gulf shrimp, lightly seasoned with Greek seasoning, in a garlic and mushroom cream sauce with white wine. Fresh tomato goes in near the end, and sliced green onions finish the dish.</p>
+            <a href="/logbook/sea-rim-state-park/">Read our Sea Rim State Park story <span aria-hidden="true">→</span></a>
+          </div>
+          <img src="/images/peters-gulf-shrimp-linguine.jpg" alt="Gulf shrimp linguine with mushrooms, tomatoes, and green onions in a skillet" width="768" height="1024" loading="lazy" />
+        </header>
+
+        <div class="recipe-body">
+          <div>
+            <h3>Ingredients</h3>
+            <ul>
+              <li>½ lb large fresh Gulf of Mexico shrimp, peeled and deveined</li>
+              <li>½ lb dry linguine</li>
+              <li>Extra-virgin olive oil, enough to sauté, plus more as needed</li>
+              <li>Greek seasoning, to taste</li>
+              <li>2–3 garlic cloves, minced</li>
+              <li>About 4 oz mushrooms, sliced</li>
+              <li>¼ cup dry white wine, to start</li>
+              <li>⅓ cup heavy cream, to start</li>
+              <li>1 fresh tomato, diced</li>
+              <li>About 2 tbsp pasta water, plus extra as needed</li>
+              <li>Salt, to taste</li>
+              <li>Sliced green onions, to finish</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Directions</h3>
+            <ol>
+              <li><strong>Cook the linguine.</strong> Boil in salted water until just shy of al dente. Reserve some pasta water before draining.</li>
+              <li><strong>Sauté the shrimp.</strong> Season lightly with Greek seasoning. Heat olive oil in a wide skillet over medium-high heat. Sauté briefly on both sides and remove the shrimp while still slightly underdone. Continue with the sauce immediately. The shrimp will finish cooking at the end.</li>
+              <li><strong>Cook the mushrooms and garlic.</strong> Reduce the heat to medium. Add the mushrooms and minced garlic to the same pan, with more oil if needed. Stir until the mushrooms soften and release their moisture. Keep the garlic from burning.</li>
+              <li><strong>Make the sauce.</strong> Add the wine and scrape up the browned bits. Let it reduce briefly, then add the cream and simmer gently until lightly thickened. Season with salt as needed.</li>
+              <li><strong>Add the tomato and shrimp.</strong> Stir in the diced tomato and about 2 tablespoons of pasta water. Return the shrimp just before adding the linguine.</li>
+              <li><strong>Toss and finish.</strong> Toss until the linguine is al dente and the shrimp are pearly and opaque throughout. Add a splash of pasta water if needed. Taste for salt and finish with sliced green onions.</li>
+            </ol>
+            <p class="recipe-note"><strong>Peter’s method.</strong> I eyeballed the wine and cream to cover the bottom of the pan. The amounts above are starting points. Adjust for your pan and how thick you like the sauce, and salt gradually since the Greek seasoning may already contain salt.</p>
+          </div>
+        </div>
       </section>
 
       <section class="feature" aria-labelledby="viva-title">
@@ -122,4 +166,16 @@
   footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px max(22px, calc((100% - 1180px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
   @media (max-width: 740px) { .feature { grid-template-columns: 1fr; } .feature-video { width: min(100%, 270px); } .feature-copy { text-align: center; } .feature-copy > p:not(.kicker), .feature h2 { margin-left: auto; margin-right: auto; } }
   @media (max-width: 580px) { .site-header { flex-wrap: wrap; padding: 14px 0; } .brand img { width: 48px; height: 48px; } .brand strong { font-size: 1.35rem; } nav { width: 100%; justify-content: space-between; gap: 10px; } .find-grid { grid-template-columns: 1fr; } .feature { padding: 25px; } }
+  .recipe { margin-bottom: 48px; padding: clamp(22px, 5vw, 60px); background: white; border: 1px solid #e1e7e8; }
+  .recipe-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); align-items: center; gap: clamp(20px, 6vw, 64px); }
+  .recipe-header h2 { margin: 0 0 16px; font: 700 clamp(2rem, 4vw, 3.3rem) Georgia, serif; color: #082b4a; }
+  .recipe-header p:not(.kicker), .recipe-body { color: #3e596a; line-height: 1.65; }
+  .recipe-header a { display: inline-block; margin-top: 6px; color: #0c6076; font-weight: 800; }
+  .recipe-header img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .recipe-body { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(18px, 5vw, 52px); margin-top: 28px; }
+  .recipe-body h3 { margin: 0; color: #082b4a; font: 700 1.6rem Georgia, serif; }
+  .recipe-body ul, .recipe-body ol { padding-left: 1.3rem; }
+  .recipe-body li { margin-bottom: .45em; }
+  .recipe-note { margin: 18px 0 0; padding: 14px 16px; background: #e8f0f0; }
+  @media (max-width: 740px) { .recipe-header, .recipe-body { grid-template-columns: 1fr; } }
 </style>
