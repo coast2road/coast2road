@@ -1,0 +1,146 @@
+---
+import { logbookEntries } from '../data/logbook';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { topic: 'maritime' },
+      props: {
+        title: 'Maritime',
+        description: 'Ship spotting, port calls, and stories from our time on the water.',
+        image: '/images/elcano-at-texas-am.jpg',
+      },
+    },
+    {
+      params: { topic: 'travel' },
+      props: {
+        title: 'Travel',
+        description: 'RV weekends, cruise stops, and the places we explore along the way.',
+        image: '/images/sea-rim-rv-roof.jpg',
+      },
+    },
+  ];
+}
+
+const { title, description, image } = Astro.props;
+const isMaritime = Astro.params.topic === 'maritime';
+const stories = logbookEntries.filter(({ category }) =>
+  isMaritime ? category === 'Maritime' : category === 'Travel' || category === 'RV Travel'
+);
+const siteTitle = `${title} | coast2road`;
+const canonical = `https://coast2road.com/${Astro.params.topic}/`;
+const navigation = [
+  { title: 'Home', href: '/' },
+  { title: 'Logbook', href: '/logbook/' },
+  { title: 'Maritime', href: '/maritime/' },
+  { title: 'Travel', href: '/travel/' },
+  { title: 'Aviation', href: '/aviation/' },
+  { title: 'Food', href: '/food/' },
+  { title: 'About', href: '/about/' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="coast2road" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`https://coast2road.com${image}`} />
+    <title>{siteTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="coast2road home">
+        <img src="/images/coast2road-logo.svg" alt="" width="64" height="64" />
+        <span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        {navigation.map(({ title: label, href }) => (
+          <a href={href} aria-current={label === title ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <header class="intro">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      {isMaritime && (
+        <section class="ship-feature" aria-labelledby="gem-title">
+          <video controls playsinline preload="metadata" poster="/images/norwegian-gem-roatan.jpg" aria-label="Norwegian Gem letting go lines in Roatán">
+            <source src="/videos/norwegian-gem-roatan.mp4" type="video/mp4" />
+            <a href="/videos/norwegian-gem-roatan.mp4">Open the Norwegian Gem video</a>
+          </video>
+          <div class="feature-copy">
+            <p class="location">Roatán, Honduras · Ship spotting</p>
+            <h2 id="gem-title">Norwegian Gem letting go lines</h2>
+            <p>The fundamentals are familiar. It still feels a little strange watching a ship let go from the passenger side.</p>
+          </div>
+        </section>
+      )}
+      <section class="stories" aria-labelledby="stories-title">
+        <h2 id="stories-title">From the Logbook</h2>
+        <div class="story-grid">
+          {stories.map((story) => (
+            <article class="story">
+              <img src={story.image} alt={story.imageAlt} loading="lazy" />
+              <div class="story-copy">
+                <p class="location">{story.location}</p>
+                <h3><a href={story.href}>{story.title}</a></h3>
+                <p>{story.summary}</p>
+                <a class="read" href={story.href} aria-label={`Read ${story.title}`}>Read story <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="browse"><a href="/logbook/">Browse the full Logbook <span aria-hidden="true">→</span></a></p>
+      </section>
+    </main>
+    <footer><span>© 2026 G2 Terra Maris LLC · coast2road</span><a href="mailto:info@coast2road.com">Contact</a></footer>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; color: #10273e; background: #f7f5f0; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+  :global(a) { color: inherit; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(1180px, calc(100% - 44px)); min-height: 100px; margin: auto; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand > span { display: flex; flex-direction: column; }
+  .brand strong { font: italic 700 1.65rem Georgia, serif; color: #082b4a; }
+  .brand strong span, .brand em { color: #a2641d; }
+  .brand em { font-size: .85rem; }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 24px); }
+  nav a, .location { text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .09em; }
+  nav a { text-decoration: none; }
+  nav a:hover, nav a:focus-visible, nav a[aria-current] { color: #126779; }
+  main { width: min(1080px, calc(100% - 44px)); margin: 32px auto 70px; }
+  .intro { margin-bottom: 42px; text-align: center; }
+  h1, h2, h3 { margin: 0; color: #082b4a; font-family: Georgia, serif; }
+  h1 { font-size: clamp(2.8rem, 8vw, 5rem); }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.65rem); }
+  h3 { font-size: 1.5rem; }
+  h3 a { text-decoration: none; }
+  h3 a:hover, h3 a:focus-visible { text-decoration: underline; }
+  p { color: #465d6d; line-height: 1.65; }
+  .ship-feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 6vw, 65px); padding: clamp(20px, 5vw, 54px); margin-bottom: 54px; background: #e8f0f0; border: 1px solid #d7e4e6; }
+  video { display: block; width: 100%; max-height: 420px; object-fit: contain; background: #061f36; }
+  .location { margin: 0 0 8px; color: #126779; }
+  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 21px; }
+  .story { overflow: hidden; background: white; border: 1px solid #d7e0e4; border-radius: 4px; box-shadow: 0 10px 25px rgba(8,43,74,.06); }
+  .story img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .story-copy { padding: 20px 22px 25px; }
+  .read, .browse a { color: #126779; font-weight: 800; }
+  .browse { margin-top: 24px; }
+  footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px max(22px, calc((100% - 1180px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
+  @media (max-width: 680px) {
+    .site-header { flex-wrap: wrap; padding: 12px 0; }
+    .ship-feature, .story-grid { grid-template-columns: 1fr; }
+  }
+</style>
