@@ -4,11 +4,7 @@ import { logbookEntries } from '../data/logbook';
 const navigation = [
 	{ label: 'Home', href: '#top' },
 	{ label: 'Logbook', href: '/logbook/' },
-	{ label: 'Maritime', href: '/maritime/' },
-	{ label: 'Travel', href: '/travel/' },
-	{ label: 'Aviation', href: '/aviation/' },
-	{ label: 'Food', href: '/food/' },
-	{ label: 'Watch', href: '#watch' },
+	{ label: 'Explore', href: '#explore' },
 	{ label: 'About', href: '/about/' },
 ];
 
@@ -209,7 +205,7 @@ const latestStory = logbookEntries[0];
 					</div>
 				</article>
 
-				<div class="course-content">
+				<div class="course-content" id="explore">
 					<header class="section-title">
 						<span></span>
 						<div>
@@ -228,9 +224,17 @@ const latestStory = logbookEntries[0];
 							<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 5 9 11 9 18s-3 13-9 18c-6-5-9-11-9-18s3-13 9-18Z"/></svg>
 							<span>Travel</span>
 						</a>
+						<a class="category-card" href="/aviation/">
+							<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c2 0 3 3 3 6v8l14 10v4l-14-5v9l5 4v3l-8-3-8 3v-3l5-4v-9L7 33v-4l14-10v-8c0-3 1-6 3-6Z"/></svg>
+							<span>Aviation</span>
+						</a>
 						<a class="category-card" href="/food/">
 							<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5v14M9 5v9c0 4 2 6 5 6s5-2 5-6V5M14 20v23M31 5v38M31 5c7 5 8 15 0 20"/></svg>
 							<span>Food</span>
+						</a>
+						<a class="category-card" href="#watch">
+							<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="m21 18 10 6-10 6Z"/></svg>
+							<span>Watch</span>
 						</a>
 						<a class="category-card" href="/about/">
 							<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="m29 19-4 9-8 3 3-9 9-3Z"/></svg>
@@ -1182,6 +1186,7 @@ const latestStory = logbookEntries[0];
 
 	.course-content {
 		min-width: 0;
+		scroll-margin-top: 24px;
 	}
 
 	.section-title {
@@ -1221,7 +1226,7 @@ const latestStory = logbookEntries[0];
 
 	.category-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		border-top: 1px solid #e0e5e8;
 		border-left: 1px solid #e0e5e8;
 		box-shadow: 0 10px 32px rgba(8, 43, 74, 0.05);
