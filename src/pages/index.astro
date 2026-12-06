@@ -4,10 +4,10 @@ import { logbookEntries } from '../data/logbook';
 const navigation = [
 	{ label: 'Home', href: '#top' },
 	{ label: 'Logbook', href: '/logbook/' },
-	{ label: 'Explore', href: '#adventures' },
+	{ label: 'Maritime', href: '/maritime/' },
+	{ label: 'Travel', href: '/travel/' },
 	{ label: 'Aviation', href: '/aviation/' },
 	{ label: 'Food', href: '/food/' },
-	{ label: 'Watch', href: '#watch' },
 	{ label: 'About', href: '/about/' },
 ];
 
@@ -219,11 +219,11 @@ const latestStory = logbookEntries[0];
 					</header>
 
 					<div class="category-grid">
-						<a class="category-card" href="/logbook/the-ship-that-started-coast2road/">
+						<a class="category-card" href="/maritime/">
 							<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v31M18 11h12M16 19h16M10 28c2 8 7 13 14 15 7-2 12-7 14-15M10 28h8M38 28h-8M21 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg>
 							<span>Maritime</span>
 						</a>
-						<a class="category-card" href="/logbook/week-in-toulouse/">
+						<a class="category-card" href="/travel/">
 							<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 5 9 11 9 18s-3 13-9 18c-6-5-9-11-9-18s3-13 9-18Z"/></svg>
 							<span>Travel</span>
 						</a>
@@ -276,7 +276,8 @@ const latestStory = logbookEntries[0];
 				<nav class="footer-column" aria-label="Explore">
 					<h2>Explore</h2>
 					<a href="/logbook/">Logbook</a>
-					<a href="#adventures">Explore</a>
+					<a href="/maritime/">Maritime</a>
+					<a href="/travel/">Travel</a>
 					<a href="/aviation/">Aviation</a>
 					<a href="/food/">Food</a>
 					<a href="#watch">Watch</a>
