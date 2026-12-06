@@ -51,15 +51,16 @@
 				</div>
 			</section>
 
-			<section class="introduction" aria-labelledby="meet-title">
+			<section class="introduction" id="why-title" aria-labelledby="meet-title">
 				<div class="section-label">
 					<span></span>
 					<p>Meet the people behind <b class="coast2road-wordmark">coast<mark>2</mark>road</b></p>
 				</div>
 				<div class="intro-copy">
 					<h2 id="meet-title">We’re Peter and Cassia.</h2>
-					<p class="lead">Maritime and education professionals with a shared curiosity about the world around us.</p>
-					<p>Peter holds an unlimited master’s license, and Cassia holds a PhD, giving us two different perspectives shaped by life at sea, education, travel, and discovery.</p>
+					<p class="lead">We started this logbook to share what catches our eye, from the work that goes on around ships and ports to the places and meals we discover on the road.</p>
+					<p>Peter is a mariner with an unlimited master’s license. Cassia is an educator and maritime researcher with a PhD. We bring both perspectives to the stories we tell.</p>
+					<p class="project-credit">This site is a project of G2 Terra Maris LLC.</p>
 				</div>
 			</section>
 
@@ -82,19 +83,6 @@
 					<h2>Exploring beyond work</h2>
 					<p>In our own time, we explore by boat and RV, travel to new places, try local food, visit museums, and follow whatever catches our curiosity.</p>
 				</article>
-			</section>
-
-			<section class="why-section" aria-labelledby="why-title">
-				<div class="compass-wrap">
-					<img src="/images/coast2road-compass.svg" alt="" />
-				</div>
-				<div>
-					<p class="script">Why <b class="coast2road-wordmark">coast<mark>2</mark>road</b>?</p>
-					<h2 id="why-title">Sharing what we see along the way.</h2>
-					<p>We created <b class="coast2road-wordmark">coast<mark>2</mark>road</b> to share the places, people, and experiences we encounter—both through our work and in our own time.</p>
-					<p>Sometimes that means life on the water. Other times it means exploring by RV, traveling somewhere new, discovering local food, visiting a museum, or simply paying attention to what is happening along the way.</p>
-					<p><b class="coast2road-wordmark">coast<mark>2</mark>road</b> is a project of G2 Terra Maris LLC.</p>
-				</div>
 			</section>
 
 			<section class="motto" id="philosophy" aria-labelledby="motto-title">
@@ -150,9 +138,10 @@
 	.section-label span { width: 36px; height: 2px; margin-top: 5px; flex: 0 0 auto; background: var(--gold); }
 	.section-label .coast2road-wordmark { font-size: 1.18em; font-style: italic; letter-spacing: .02em; text-transform: none; }
 	.section-label p, .kicker, .motto > p:first-child { margin: 0; text-transform: uppercase; font-size: .65rem; font-weight: 800; line-height: 1.5; letter-spacing: .13em; color: #667a8b; }
-	.intro-copy h2, .why-section h2, .motto h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 400; line-height: 1.1; color: var(--navy); }
+	.intro-copy h2, .motto h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 400; line-height: 1.1; color: var(--navy); }
+	.intro-copy > p { font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.8; color: #3b5063; }
 	.intro-copy .lead { margin: 22px 0 12px; font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.55; color: var(--navy); }
-	.intro-copy > p:last-child, .why-section div > p { font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.8; color: #3b5063; }
+	.intro-copy .project-credit { margin-bottom: 0; font-family: inherit; font-size: .82rem; }
 	.perspectives { display: grid; grid-template-columns: 1fr 1fr; width: min(1040px, calc(100% - 48px)); margin: 0 auto 110px; border-top: 1px solid #d7d6d0; border-bottom: 1px solid #d7d6d0; }
 	.perspectives article { position: relative; padding: 50px 55px 55px 0; }
 	.perspectives article + article { padding-right: 0; padding-left: 55px; border-left: 1px solid #d7d6d0; }
@@ -162,19 +151,6 @@
 	.kicker { color: var(--gold); }
 	.perspectives h2 { margin: 8px 0 14px; font-family: Georgia, serif; font-size: 2rem; font-weight: 400; color: var(--navy); }
 	.perspectives article > p:last-child { max-width: 390px; margin: 0; font-family: Georgia, serif; font-size: 1rem; line-height: 1.75; color: #3b5063; }
-	.why-section { display: grid; grid-template-columns: .75fr 1.6fr; width: min(1180px, calc(100% - 48px)); margin: 0 auto 110px; padding: 75px 90px; align-items: center; gap: 70px; color: white; background: linear-gradient(145deg, #073253, var(--deep-navy)); }
-	.compass-wrap { display: grid; min-height: 260px; border-right: 1px solid rgba(255,255,255,.18); place-items: center; }
-	.compass-wrap img { width: min(210px, 75%); filter: brightness(0) invert(1); opacity: .88; }
-	.script { margin: 0 0 12px !important; font-family: "Snell Roundhand", "Brush Script MT", cursive !important; font-size: 1.45rem !important; color: #efc77f !important; }
-	.why-section h2 { color: white; }
-	.why-section div > p { color: #d5e0e7; }
-	.why-section .coast2road-wordmark {
-		padding: .05em .24em .12em;
-		border-radius: .15em;
-		background: #fff7e7;
-		font-style: italic;
-		font-weight: 700;
-	}
 	.motto { max-width: 790px; margin: 0 auto; padding: 20px 20px 120px; text-align: center; }
 	.motto h2 { margin-top: 10px; }
 	.motto > span { display: block; width: 45px; height: 3px; margin: 25px auto 28px; background: var(--gold); }
@@ -200,9 +176,6 @@
 		.perspectives { grid-template-columns: 1fr; width: calc(100% - 38px); margin-bottom: 70px; }
 		.perspectives article, .perspectives article + article { padding: 38px 0; border-left: 0; }
 		.perspectives article + article { border-top: 1px solid #d7d6d0; }
-		.why-section { grid-template-columns: 1fr; width: 100%; margin-bottom: 70px; padding: 48px 28px; gap: 30px; }
-		.compass-wrap { min-height: 160px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-		.compass-wrap img { width: 130px; }
 		.motto { padding-bottom: 80px; }
 		.site-footer, .site-footer > div { flex-direction: column; text-align: center; }
 	}
