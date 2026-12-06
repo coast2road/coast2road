@@ -1,10 +1,16 @@
 ---
 import { logbookEntries } from '../data/logbook';
 
-const places = [
-  { id: 'galveston', name: 'Galveston', region: 'Texas, USA', x: 23.7, y: 31.2, entry: logbookEntries[0] },
-  { id: 'toulouse', name: 'Toulouse', region: 'France', x: 50.4, y: 22.1, entry: logbookEntries[1] },
+const locations = [
+  { id: 'galveston', name: 'Galveston', region: 'Texas, USA', pin: { x: 23.7, y: 31.2 }, href: '/logbook/the-ship-that-started-coast2road/' },
+  { id: 'sea-rim', name: 'Sea Rim State Park', region: 'Texas, USA', pin: null, href: '/logbook/sea-rim-state-park/' },
+  { id: 'toulouse', name: 'Toulouse', region: 'France', pin: { x: 50.4, y: 22.1 }, href: '/logbook/week-in-toulouse/' },
 ];
+const places = locations.map((place) => {
+  const entry = logbookEntries.find(({ href }) => href === place.href);
+  if (!entry) throw new Error(`Missing Logbook entry for ${place.name}`);
+  return { ...place, entry };
+});
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +18,7 @@ const places = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="Explore Coast2Road stories by place, from Galveston to Toulouse." />
-    <link rel="canonical" href="https://coast2road.pages.dev/map/" />
+    <link rel="canonical" href="https://coast2road.com/map/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Explore the Map | Coast2Road</title>
   </head>
@@ -44,11 +50,11 @@ const places = [
         <div class="map-area">
           <div class="map-frame" aria-label="Illustrated world map with story locations">
             <img class="map-art" src="/images/world-map.svg" alt="World map" />
-            {places.map((place, index) => (
+            {places.map((place, index) => place.pin && (
               <button
                 type="button"
                 class="marker"
-                style={`left:${place.x}%;top:${place.y}%`}
+                style={`left:${place.pin.x}%;top:${place.pin.y}%`}
                 data-place={place.id}
                 aria-label={`Show ${place.name} story`}
                 aria-pressed={index === 0 ? 'true' : 'false'}
@@ -58,7 +64,7 @@ const places = [
               </button>
             ))}
           </div>
-          <p class="map-note">Select a marker or a place below to see its story. <span>Map data: Natural Earth.</span></p>
+          <p class="map-note">Select a marker or choose a place from the list. <span>Map data: Natural Earth.</span></p>
           <div class="place-list" aria-label="Places on this map">
             {places.map((place, index) => (
               <button type="button" data-place={place.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="place-detail">
