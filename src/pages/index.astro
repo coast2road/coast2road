@@ -616,19 +616,19 @@ const latestStory = logbookEntries[0];
 		text-shadow: 0 1px 12px rgba(255, 251, 240, 0.65);
 	}
 
-	.hero-heading .eyebrow,
-	.hero-heading .script {
+	.eyebrow,
+	.script {
 		color: #efbb3c;
+		font-size: 0.8rem;
+		font-weight: 700;
+		line-height: 1.5;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
 		text-shadow: 0 1px 2px #211b13, 0 0 3px #211b13;
 	}
 
 	.eyebrow {
 		margin: 0 0 8px;
-		text-transform: uppercase;
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 0.22em;
-		color: #f5d296;
 	}
 
 	h1 {
@@ -645,13 +645,6 @@ const latestStory = logbookEntries[0];
 
 	.script {
 		margin: 18px 0 0;
-		text-transform: uppercase;
-		font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
-		font-size: clamp(0.75rem, 1.25vw, 0.95rem);
-		font-weight: 700;
-		line-height: 1.5;
-		letter-spacing: 0.22em;
-		color: #f5d296;
 	}
 
 	.gold-rule {
@@ -1867,6 +1860,7 @@ const latestStory = logbookEntries[0];
 			font-size: clamp(2.5rem, 11vw, 3.2rem);
 		}
 
+		.eyebrow,
 		.script {
 			font-size: 0.72rem;
 			letter-spacing: 0.16em;
