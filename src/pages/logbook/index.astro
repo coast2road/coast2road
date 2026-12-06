@@ -8,17 +8,17 @@ import { logbookEntries } from '../../data/logbook';
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="description" content="Explore the Coast2Road Logbook—stories from the water, the road, and the places in between." />
-		<link rel="canonical" href="https://coast2road.pages.dev/logbook/" />
+		<link rel="canonical" href="https://coast2road.com/logbook/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Coast2Road" />
 		<meta property="og:title" content="The Logbook | Coast2Road" />
 		<meta property="og:description" content="Stories from the water, the road, and the places in between." />
-		<meta property="og:url" content="https://coast2road.pages.dev/logbook/" />
-		<meta property="og:image" content="https://coast2road.pages.dev/images/elcano-at-texas-am.jpg" />
+		<meta property="og:url" content="https://coast2road.com/logbook/" />
+		<meta property="og:image" content="https://coast2road.com/images/elcano-at-texas-am.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="The Logbook | Coast2Road" />
 		<meta name="twitter:description" content="Stories from the water, the road, and the places in between." />
-		<meta name="twitter:image" content="https://coast2road.pages.dev/images/elcano-at-texas-am.jpg" />
+		<meta name="twitter:image" content="https://coast2road.com/images/elcano-at-texas-am.jpg" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>The Logbook | Coast2Road</title>
 	</head>
@@ -28,7 +28,16 @@ import { logbookEntries } from '../../data/logbook';
 				<img src="/images/coast2road-logo.svg" alt="" />
 				<span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
 			</a>
-			<a class="back-link" href="/"><span aria-hidden="true">←</span> Back home</a>
+			<nav class="section-nav" aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/logbook/" aria-current="page">Logbook</a>
+				<a href="/maritime/">Maritime</a>
+				<a href="/travel/">Travel</a>
+				<a href="/aviation/">Aviation</a>
+				<a href="/food/">Food</a>
+				<a href="/#watch">Watch</a>
+				<a href="/about/">About</a>
+			</nav>
 		</header>
 
 		<main>
@@ -86,8 +95,6 @@ import { logbookEntries } from '../../data/logbook';
 	.brand strong { font-family:Georgia,serif; font-size:1.7rem; font-style:italic; color:var(--navy); transform:skewX(-4deg); }
 	.brand strong span { color:var(--gold); }
 	.brand em { margin-top:7px; font-family:"Snell Roundhand","Brush Script MT",cursive; font-size:.9rem; font-weight:600; color:var(--gold); }
-	.back-link { text-decoration:none; text-transform:uppercase; font-size:.7rem; font-weight:800; letter-spacing:.1em; color:var(--navy); }
-	.back-link span { margin-right:8px; color:var(--gold); }
 	main { width:min(1180px,calc(100% - 48px)); margin:auto; }
 	.logbook-header { max-width:760px; margin:55px auto 70px; text-align:center; }
 	.logbook-header > p:first-child { margin:0 0 10px; text-transform:uppercase; font-size:.7rem; font-weight:800; letter-spacing:.18em; color:var(--gold); }
@@ -120,8 +127,6 @@ import { logbookEntries } from '../../data/logbook';
 		.brand img { width:52px; height:52px; }
 		.brand strong { font-size:1.25rem; }
 		.brand em { font-size:.75rem; }
-		.back-link { font-size:0; }
-		.back-link span { font-size:1.4rem; }
 		main { width:calc(100% - 30px); }
 		.logbook-header { margin:42px auto 52px; }
 		.story-grid { grid-template-columns:1fr; gap:28px; }
@@ -132,4 +137,8 @@ import { logbookEntries } from '../../data/logbook';
 		.meta a { width:100%; margin:3px 0 0; }
 		.site-footer { flex-wrap:wrap; gap:12px 24px; }
 	}
+	.section-nav { display: flex; flex-wrap: wrap; gap: 12px clamp(14px, 2vw, 24px); }
+	.section-nav a { text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--navy); }
+	.section-nav a:hover, .section-nav a:focus-visible, .section-nav a[aria-current] { color: #126779; }
+	@media (max-width: 760px) { .site-header { flex-wrap: wrap; gap: 10px; padding: 12px 0 18px; } .section-nav { width: 100%; } }
 </style>
