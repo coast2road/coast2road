@@ -56,12 +56,13 @@ const groups = [
     <meta property="og:image" content="https://coast2road.com/images/aviation-silk-way-west-747-iah.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Plane Spotting | coast2road</title>
+  	<link rel="stylesheet" href="/wordmark.css" />
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="coast2road home">
         <img src="/images/coast2road-logo.svg" alt="" width="64" height="64" />
-        <span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+        <span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
       </a>
       <nav aria-label="Main navigation">
         <a href="/">Home</a>
@@ -113,7 +114,7 @@ const groups = [
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
   .brand > span { display: flex; flex-direction: column; }
   .brand strong { font: italic 700 1.65rem Georgia, serif; color: #082b4a; }
-  .brand strong span, .brand em { color: #a2641d; }
+  .brand em { color: #a2641d; }
   .brand em { font-size: .85rem; }
   nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 24px); }
   nav a { text-decoration: none; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .09em; }
