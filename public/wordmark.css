@@ -1,0 +1,19 @@
+/* Keep the wordmark colors consistent across page headers, the hero, and footers. */
+.coast2road-wordmark {
+  color: #111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: inherit;
+}
+
+.coast2road-wordmark mark {
+  color: #efbb3c;
+  background: transparent;
+  -webkit-text-stroke: 1px #573a00;
+}
+
+.footer-brand .coast2road-wordmark {
+  display: inline-block;
+  padding: .16em .38em .21em;
+  border-radius: .15em;
+  background: #fff7e7;
+}
