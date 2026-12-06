@@ -17,3 +17,19 @@
   border-radius: .15em;
   background: #fff7e7;
 }
+
+/* Match the homepage tagline in every linked site header. */
+.site-header a.brand[aria-label] > span > em {
+  margin-top: 8px;
+  color: #c99135;
+  font-family: "Snell Roundhand", "Brush Script MT", cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .site-header a.brand[aria-label] > span > em {
+    font-size: 0.8rem;
+  }
+}
