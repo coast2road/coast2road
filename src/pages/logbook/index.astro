@@ -1,4 +1,5 @@
 ---
+import SiteFooter from '../../SiteFooter.astro';
 import { logbookEntries } from '../../data/logbook';
 ---
 
@@ -76,11 +77,7 @@ import { logbookEntries } from '../../data/logbook';
 			</section>
 		</main>
 
-		<footer class="site-footer">
-			<p>© 2026 G2 Terra Maris LLC · coast2road</p>
-			<a href="/about/">Our Story</a>
-			<a href="mailto:info@coast2road.com">info@coast2road.com</a>
-		</footer>
+		<SiteFooter />
 	</body>
 </html>
 
@@ -119,9 +116,6 @@ import { logbookEntries } from '../../data/logbook';
 	.logbook-end img { width:64px; height:64px; }
 	.logbook-end p { display:flex; margin:0; flex-direction:column; font-family:Georgia,serif; font-size:1rem; line-height:1.5; color:#536779; }
 	.logbook-end span { text-transform:uppercase; font-family:"Avenir Next",sans-serif; font-size:.62rem; font-weight:800; letter-spacing:.12em; color:var(--gold); }
-	.site-footer { display:flex; justify-content:center; padding:30px 24px; gap:30px; font-size:.7rem; color:#b9c7d0; background:var(--deep-navy); }
-	.site-footer p { margin:0; }
-	.site-footer a { text-decoration:none; }
 	@media (max-width:720px) {
 		.site-header { width:calc(100% - 30px); min-height:88px; }
 		.brand img { width:52px; height:52px; }
@@ -135,7 +129,6 @@ import { logbookEntries } from '../../data/logbook';
 		.story-copy > p:not(.location) { min-height:0; }
 		.meta { flex-wrap:wrap; }
 		.meta a { width:100%; margin:3px 0 0; }
-		.site-footer { flex-wrap:wrap; gap:12px 24px; }
 	}
 	.section-nav { display: flex; flex-wrap: wrap; gap: 12px clamp(14px, 2vw, 24px); }
 	.section-nav a { text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--navy); }

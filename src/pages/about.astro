@@ -1,3 +1,7 @@
+---
+import SiteFooter from '../SiteFooter.astro';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -101,16 +105,7 @@
 			</section>
 		</main>
 
-		<footer class="site-footer">
-			<div>
-				<a class="footer-brand" href="/">
-					<img src="/images/coast2road-compass.svg" alt="" />
-					<span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
-				</a>
-				<p>© 2026 G2 Terra Maris LLC · coast2road</p>
-			</div>
-			<a href="mailto:info@coast2road.com">info@coast2road.com</a>
-		</footer>
+		<SiteFooter />
 	</body>
 </html>
 
@@ -120,11 +115,11 @@
 	body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
 	a { color: inherit; }
 	.site-header { display: flex; align-items: center; justify-content: space-between; width: min(1180px, calc(100% - 48px)); min-height: 108px; margin: auto; gap: 24px; }
-	.brand, .footer-brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+	.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
 	.brand img { width: 68px; height: 68px; }
-	.brand > span, .footer-brand > span { display: flex; flex-direction: column; line-height: 1; }
-	.brand strong, .footer-brand strong { font-family: Georgia, serif; font-size: 1.7rem; font-style: italic; color: var(--navy); transform: skewX(-4deg); }
-	.brand em, .footer-brand em { margin-top: 7px; font-family: "Snell Roundhand", "Brush Script MT", cursive; font-size: .9rem; font-weight: 600; color: var(--gold); }
+	.brand > span { display: flex; flex-direction: column; line-height: 1; }
+	.brand strong { font-family: Georgia, serif; font-size: 1.7rem; font-style: italic; color: var(--navy); transform: skewX(-4deg); }
+	.brand em { margin-top: 7px; font-family: "Snell Roundhand", "Brush Script MT", cursive; font-size: .9rem; font-weight: 600; color: var(--gold); }
 	main { width: min(1480px, calc(100% - 48px)); margin: auto; }
 	.about-hero { position: relative; display: flex; min-height: 590px; align-items: flex-end; overflow: hidden; border-radius: 4px; color: white; background: var(--navy); }
 	.about-hero > img, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -158,12 +153,6 @@
 	.motto > p:not(:first-child) { margin: 22px auto 30px; font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.7; color: #536779; }
 	.motto a { display: inline-flex; gap: 12px; padding: 15px 22px; text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .1em; color: white; background: var(--navy); }
 	.motto a span { color: #efc77f; }
-	.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 32px max(24px, calc((100% - 1040px) / 2)); gap: 30px; color: #aebfca; background: var(--deep-navy); }
-	.site-footer > div { display: flex; align-items: center; gap: 30px; }
-	.footer-brand img { width: 48px; height: 48px; filter: brightness(0) invert(1); }
-	.footer-brand strong { font-size: 1.2rem; color: white; }
-	.footer-brand em { font-size: .72rem; }
-	.site-footer p, .site-footer > a { margin: 0; font-size: .7rem; text-decoration: none; }
 	@media (max-width: 720px) {
 		.site-header { width: calc(100% - 30px); min-height: 88px; }
 		.brand img { width: 52px; height: 52px; }
@@ -177,7 +166,6 @@
 		.perspectives article, .perspectives article + article { padding: 38px 0; border-left: 0; }
 		.perspectives article + article { border-top: 1px solid #d7d6d0; }
 		.motto { padding-bottom: 80px; }
-		.site-footer, .site-footer > div { flex-direction: column; text-align: center; }
 	}
 	.section-nav { display: flex; flex-wrap: wrap; gap: 12px clamp(14px, 2vw, 24px); }
 	.section-nav a { text-decoration: none; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--navy); }
