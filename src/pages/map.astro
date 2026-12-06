@@ -1,4 +1,5 @@
 ---
+import SiteFooter from '../SiteFooter.astro';
 import { logbookEntries } from '../data/logbook';
 
 const locations = [
@@ -87,7 +88,7 @@ const places = locations.map((place) => {
       </section>
       <p class="all-stories"><a href="/logbook/">Browse all logbook stories →</a></p>
     </main>
-    <footer><span>© 2026 G2 Terra Maris LLC · coast2road</span><a href="mailto:info@coast2road.com">Contact</a></footer>
+    <SiteFooter />
     <script define:vars={{ places: places.map(({ id, name, region, entry }) => ({ id, name, region, entry })) }}>
       const buttons = document.querySelectorAll('[data-place]');
       const detail = {
@@ -159,7 +160,6 @@ const places = locations.map((place) => {
   .detail-copy a:hover { background: #167c91; }
   .all-stories { margin: 32px 0 0; text-align: center; }
   .all-stories a { color: #082b4a; font-weight: 800; }
-  footer { display: flex; justify-content: space-between; padding: 22px max(22px, calc((100% - 1240px) / 2)); background: #082b4a; color: white; font-size: .8rem; }
   @media (max-width: 780px) {
     .explorer { grid-template-columns: 1fr; }
     .place-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
@@ -176,6 +176,5 @@ const places = locations.map((place) => {
     .marker-dot { width: 15px; height: 15px; border-width: 3px; }
     .place-detail { display: block; }
     .place-detail img { height: auto; aspect-ratio: 1.8; }
-    footer { gap: 20px; }
   }
 </style>
