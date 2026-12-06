@@ -21,12 +21,13 @@
 		<meta name="twitter:image" content="https://coast2road.com/images/about-coast2road-title.png" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>About Coast2Road | The Journey Matters</title>
+		<link rel="stylesheet" href="/wordmark.css" />
 	</head>
 	<body>
 		<header class="site-header">
 			<a class="brand" href="/" aria-label="Coast2Road home">
 				<img src="/images/coast2road-logo.svg" alt="" />
-				<span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+				<span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
 			</a>
 			<nav class="section-nav" aria-label="Main navigation">
 				<a href="/">Home</a>
@@ -116,7 +117,7 @@
 			<div>
 				<a class="footer-brand" href="/">
 					<img src="/images/coast2road-compass.svg" alt="" />
-					<span><strong>coast<span>2</span>road</strong><em>The Journey Matters</em></span>
+					<span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
 				</a>
 				<p>© 2026 G2 Terra Maris LLC · coast2road</p>
 			</div>
@@ -135,7 +136,6 @@
 	.brand img { width: 68px; height: 68px; }
 	.brand > span, .footer-brand > span { display: flex; flex-direction: column; line-height: 1; }
 	.brand strong, .footer-brand strong { font-family: Georgia, serif; font-size: 1.7rem; font-style: italic; color: var(--navy); transform: skewX(-4deg); }
-	.brand strong span, .footer-brand strong span { color: var(--gold); }
 	.brand em, .footer-brand em { margin-top: 7px; font-family: "Snell Roundhand", "Brush Script MT", cursive; font-size: .9rem; font-weight: 600; color: var(--gold); }
 	main { width: min(1480px, calc(100% - 48px)); margin: auto; }
 	.about-hero { position: relative; display: flex; min-height: 590px; align-items: flex-end; overflow: hidden; border-radius: 4px; color: white; background: var(--navy); }
