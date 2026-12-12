@@ -157,8 +157,19 @@ const latestStory = logbookEntries[0];
 				</article>
 
 				<article class="panel weather-panel">
-					<header class="panel-heading">
-						<h2>CURRENT WEATHER</h2>
+					<header class="panel-heading weather-heading">
+						<h2>ALWAYS WEATHER AWARE</h2>
+						<div class="weather-heading-subline">
+							<span class="weather-heading-symbols" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8C17 3 9 2 5 7c-3 4-1 11 5 13 5 1 10-3 8-8-1-3-5-4-7-2-2 2-1 5 1 5"/></svg>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5c5-2 13-2 18 0M5 9c4 2 10 2 14 0M7 13c3-1 7-1 10 0m-7 4c2 1 3 1 4 0m-2 0c0 2-1 3-2 4"/></svg>
+							</span>
+							<p class="weather-subtitle">Current weather</p>
+							<span class="weather-heading-symbols" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-8 12h6l-1 8 9-13h-6l1-7Z"/></svg>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 15a4 4 0 0 1 .6-7.9A6 6 0 0 1 18 8a3.5 3.5 0 0 1 .5 7H6Zm1 3-1 2m6-2-1 2m6-2-1 2"/></svg>
+							</span>
+						</div>
 					</header>
 					<div class="weather-card">
 						<div class="weather-location">● Galveston, TX</div>
@@ -738,6 +749,40 @@ const latestStory = logbookEntries[0];
 		line-height: 1;
 		letter-spacing: 0.035em;
 		color: var(--navy);
+	}
+
+	.weather-heading h2 {
+		margin-bottom: 10px;
+		font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+		letter-spacing: 0.015em;
+	}
+
+	.weather-heading-subline {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 9px;
+	}
+
+	.weather-heading .weather-subtitle {
+		font-family: inherit;
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.weather-heading-symbols {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		color: #ad7a2b;
+	}
+
+	.weather-heading-symbols svg {
+		width: 22px;
+		height: 22px;
 	}
 
 	.story-card,
@@ -1702,6 +1747,10 @@ const latestStory = logbookEntries[0];
 
 		.panel-heading h2 {
 			font-size: 2rem;
+		}
+
+		.weather-heading h2 {
+			font-size: clamp(1.2rem, 5.5vw, 1.75rem);
 		}
 
 		.course-section {
