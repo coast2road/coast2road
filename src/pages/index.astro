@@ -96,6 +96,21 @@ const latestStory = logbookEntries[0];
 				</div>
 			</section>
 
+			<a class="origin-feature" href="/logbook/the-ship-that-started-coast2road/">
+				<img
+					src="/images/elcano-at-texas-am.jpg"
+					alt="The Juan Sebastián de Elcano alongside the pier in Galveston"
+					loading="lazy"
+					decoding="async"
+				/>
+				<div class="origin-copy">
+					<p class="origin-label">The origin</p>
+					<h2>How coast2road began</h2>
+					<p>It began when the <em>Juan Sebastián de Elcano</em> tied up at our pier in Galveston.</p>
+				</div>
+				<span class="origin-action">Read our origin story <span aria-hidden="true">→</span></span>
+			</a>
+
 			<section class="journey-grid" id="logbook" aria-label="Latest from Coast2Road">
 				<article class="panel logbook-panel">
 					<header class="panel-heading">
@@ -611,6 +626,85 @@ const latestStory = logbookEntries[0];
 		margin: 0;
 		font-size: clamp(1rem, 1.5vw, 1.28rem);
 		line-height: 1.65;
+	}
+
+	.origin-feature {
+		display: grid;
+		grid-template-columns: 170px minmax(0, 1fr) auto;
+		align-items: center;
+		width: min(1080px, calc(100% - 20px));
+		min-height: 140px;
+		margin: 28px auto 0;
+		gap: clamp(18px, 3vw, 38px);
+		overflow: hidden;
+		border: 1px solid rgba(8, 43, 74, 0.12);
+		border-radius: 4px;
+		background: #fff;
+		box-shadow: 0 10px 28px rgba(3, 29, 51, 0.06);
+		color: var(--navy);
+		text-decoration: none;
+		transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+	}
+
+	.origin-feature:hover {
+		transform: translateY(-2px);
+		border-color: rgba(201, 145, 53, 0.55);
+		box-shadow: 0 14px 32px rgba(3, 29, 51, 0.11);
+	}
+
+	.origin-feature:focus-visible {
+		outline: 3px solid var(--gold);
+		outline-offset: 3px;
+	}
+
+	.origin-feature > img {
+		display: block;
+		width: 170px;
+		height: 140px;
+		object-fit: cover;
+		object-position: center 76%;
+	}
+
+	.origin-copy {
+		padding: 18px 0;
+	}
+
+	.origin-label {
+		margin: 0 0 7px;
+		color: #9b6a21;
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.origin-copy h2 {
+		margin: 0 0 7px;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(1.3rem, 2vw, 1.65rem);
+		line-height: 1.15;
+	}
+
+	.origin-copy > p:last-child {
+		margin: 0;
+		color: #3f576a;
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
+
+	.origin-action {
+		padding-right: 30px;
+		color: var(--navy);
+		font-size: 0.67rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.origin-action span {
+		padding-left: 4px;
+		font-size: 1rem;
 	}
 
 	.journey-grid {
@@ -1469,6 +1563,27 @@ const latestStory = logbookEntries[0];
 			display: block;
 		}
 
+		.origin-feature {
+			grid-template-columns: 150px minmax(0, 1fr);
+			gap: 20px;
+		}
+
+		.origin-feature > img {
+			width: 150px;
+			height: 100%;
+			min-height: 150px;
+		}
+
+		.origin-copy {
+			padding: 16px 20px 0 0;
+		}
+
+		.origin-action {
+			grid-column: 2;
+			padding: 0 20px 16px 0;
+			margin-top: -12px;
+		}
+
 		.journey-grid {
 			grid-template-columns: 1fr 1fr;
 		}
@@ -1537,6 +1652,38 @@ const latestStory = logbookEntries[0];
 		.script {
 			font-size: 0.72rem;
 			letter-spacing: 0.16em;
+		}
+
+		.origin-feature {
+			grid-template-columns: 112px minmax(0, 1fr);
+			width: 100%;
+			min-height: 136px;
+			margin-top: 20px;
+			gap: 14px;
+		}
+
+		.origin-feature > img {
+			width: 112px;
+			min-height: 136px;
+		}
+
+		.origin-copy {
+			padding: 13px 12px 0 0;
+		}
+
+		.origin-copy h2 {
+			font-size: 1.18rem;
+		}
+
+		.origin-copy > p:last-child {
+			font-size: 0.78rem;
+			line-height: 1.35;
+		}
+
+		.origin-action {
+			padding: 0 12px 12px 0;
+			margin-top: -9px;
+			font-size: 0.59rem;
 		}
 
 		.journey-grid {
