@@ -1,0 +1,139 @@
+---
+import SiteFooter from '../SiteFooter.astro';
+import { featuredVideo, watchVideos } from '../data/watchVideos';
+
+const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Watch coast2road videos from the water, the road, the airport, and the places in between." />
+    <link rel="canonical" href="https://coast2road.com/watch/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="coast2road" />
+    <meta property="og:title" content="Watch | coast2road" />
+    <meta property="og:description" content="Videos from the water, the road, the airport, and the places in between." />
+    <meta property="og:url" content="https://coast2road.com/watch/" />
+    <meta property="og:image" content="https://coast2road.com/images/dolphin-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Watch | coast2road</title>
+    <link rel="stylesheet" href="/wordmark.css?v=2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="coast2road home">
+        <img src="/images/coast2road-logo.svg" alt="" width="64" height="64" />
+        <span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/logbook/">Logbook</a>
+        <a href="/maritime/">Maritime</a>
+        <a href="/travel/">Travel</a>
+        <a href="/aviation/">Plane Spotting</a>
+        <a href="/food/">Food</a>
+        <a href="/watch/" aria-current="page">Watch</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <header class="intro">
+        <p class="eyebrow">The moving pictures</p>
+        <h1>Watch</h1>
+        <p>Moments from the water, the road, the airport, and everywhere in between. Press play and stay a while.</p>
+      </header>
+
+      <section class="featured" aria-labelledby="featured-title" id={featuredVideo.slug}>
+        <div class="featured-video">
+          <video controls playsinline preload="none" poster={featuredVideo.poster} aria-label={`Watch ${featuredVideo.title}`}>
+            <source src={featuredVideo.video} type="video/mp4" />
+            <a href={featuredVideo.video}>Open the {featuredVideo.title} video</a>
+          </video>
+        </div>
+        <div class="featured-copy">
+          <p class="eyebrow">Featured video · {featuredVideo.label}</p>
+          <h2 id="featured-title">{featuredVideo.title}</h2>
+          {featuredVideo.location && <p class="location">{featuredVideo.location}</p>}
+          <p>{featuredVideo.description}</p>
+          {featuredVideo.storyHref && <a class="story-link" href={featuredVideo.storyHref}>Read the related story <span aria-hidden="true">→</span></a>}
+        </div>
+      </section>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <p class="eyebrow">From the logbook</p>
+          <h2 id="collection-title">More to watch</h2>
+        </div>
+        <div class="video-grid">
+          {moreVideos.map((clip) => (
+            <article class="video-card" id={clip.slug} aria-labelledby={`${clip.slug}-title`}>
+              <video controls playsinline preload="none" poster={clip.poster} aria-label={`Watch ${clip.title}`}>
+                <source src={clip.video} type="video/mp4" />
+                <a href={clip.video}>Open the {clip.title} video</a>
+              </video>
+              <div class="card-copy">
+                <p class="eyebrow">{clip.label}{clip.location && <span> · {clip.location}</span>}</p>
+                <h3 id={`${clip.slug}-title`}>{clip.title}</h3>
+                <p>{clip.description}</p>
+                {clip.storyHref && <a class="story-link" href={clip.storyHref}>Read the related story <span aria-hidden="true">→</span></a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; color: #10273e; background: #f7f5f0; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+  :global(a) { color: inherit; }
+  .site-header { width: min(1180px, calc(100% - 44px)); min-height: 100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand > span { display: flex; flex-direction: column; }
+  .brand strong { font: italic 700 1.65rem Georgia, serif; color: #082b4a; }
+  .brand em { color: #a2641d; font-size: .85rem; }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 24px); }
+  nav a { text-decoration: none; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .09em; }
+  nav a:hover, nav a:focus-visible, nav a[aria-current] { color: #126779; }
+  main { width: min(1100px, calc(100% - 44px)); margin: 36px auto 88px; }
+  .intro { max-width: 720px; margin: 0 auto 50px; text-align: center; }
+  .eyebrow { margin: 0; color: #126779; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+  .intro h1 { margin: 8px 0 12px; color: #082b4a; font: 700 clamp(3rem, 8vw, 5.3rem) Georgia, serif; }
+  .intro > p:last-child { margin: 0; color: #465d6d; line-height: 1.65; }
+  .featured { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); align-items: center; gap: clamp(24px, 5vw, 62px); padding: clamp(18px, 4vw, 44px); background: #e8f0f0; border: 1px solid #d7e4e6; }
+  .featured-video { min-width: 0; }
+  video { display: block; width: 100%; background: #061f36; object-fit: contain; }
+  .featured video { height: clamp(320px, 42vw, 560px); }
+  h2, h3 { color: #082b4a; font-family: Georgia, serif; }
+  .featured h2 { margin: 14px 0 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; }
+  .featured-copy > p:not(.eyebrow) { color: #465d6d; line-height: 1.6; }
+  .featured-copy .location { margin: 0; font-weight: 700; font-size: .85rem; }
+  .story-link { display: inline-block; margin-top: 10px; color: #126779; font-size: .9rem; font-weight: 800; text-underline-offset: 3px; }
+  .collection { margin-top: 68px; }
+  .section-heading { border-bottom: 1px solid #ccd7db; padding-bottom: 15px; margin-bottom: 24px; }
+  .section-heading h2 { margin: 7px 0 0; font-size: clamp(2rem, 5vw, 3rem); }
+  .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .video-card { min-width: 0; background: white; border: 1px solid #d7e0e4; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 25px rgba(8, 43, 74, .06); }
+  .video-card video { height: clamp(280px, 40vw, 450px); }
+  .card-copy { padding: 22px 24px 26px; }
+  .card-copy h3 { margin: 10px 0 9px; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.2; }
+  .card-copy > p:not(.eyebrow) { margin: 0; color: #465d6d; line-height: 1.55; }
+  @media (max-width: 750px) {
+    .site-header { flex-wrap: wrap; padding: 12px 0; }
+    .featured { grid-template-columns: 1fr; }
+    .featured video { height: min(68vh, 520px); }
+  }
+  @media (max-width: 600px) {
+    main { margin-top: 24px; }
+    .intro { margin-bottom: 34px; }
+    .video-grid { grid-template-columns: 1fr; gap: 22px; }
+    .video-card video { height: min(66vh, 440px); }
+    .collection { margin-top: 54px; }
+  }
+</style>
