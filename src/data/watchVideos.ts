@@ -33,6 +33,16 @@ export const watchVideos: WatchVideo[] = [
     posterAlt: 'Small boats in a cove below a rocky coastal cliff',
   },
   {
+    slug: 'cascais-pigeon-reservation',
+    title: 'Even the pigeons need reservations',
+    description: 'A pigeon claims the best spot beside a reserved terrace table overlooking the water in Cascais.',
+    label: 'Travel',
+    location: 'Cascais, Portugal',
+    video: '/videos/cascais-pigeon.mp4',
+    poster: '/images/cascais-pigeon.jpg',
+    posterAlt: 'Pigeon perched by a reserved terrace table above the water in Cascais',
+  },
+  {
     slug: 'battleship-texas-helm-view',
     title: 'Battleship Texas from rumo_20',
     description: 'From the helm of our boat, rumo_20, looking toward Battleship Texas.',
