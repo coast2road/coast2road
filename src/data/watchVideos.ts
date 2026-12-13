@@ -44,13 +44,13 @@ export const watchVideos: WatchVideo[] = [
   },
   {
     slug: 'carnival-cozumel',
-    title: 'Carnival ship in Cozumel',
-    description: 'A Carnival cruise ship spotted from the waterfront in Cozumel.',
+    title: 'Carnival Breeze in Cozumel',
+    description: 'Carnival Breeze spotted from the waterfront in Cozumel.',
     label: 'Maritime',
     location: 'Cozumel, Mexico',
     video: '/videos/carnival-cozumel.mp4',
     poster: '/images/carnival-cozumel.jpg',
-    posterAlt: 'Carnival cruise ship in Cozumel',
+    posterAlt: 'Carnival Breeze in Cozumel',
   },
   {
     slug: 'lifeboat-4-release',
