@@ -2,6 +2,7 @@
 import SiteFooter from '../SiteFooter.astro';
 import { logbookEntries } from '../data/logbook';
 import { featuredVideo } from '../data/watchVideos';
+import { mapRegions } from '../data/map';
 
 const navigation = [
 	{ label: 'Home', href: '#top' },
@@ -267,15 +268,16 @@ const latestStory = logbookEntries[0];
 				<div class="map-copy">
 					<p class="map-script">Places & stories</p>
 					<h2 id="map-title">From the Logbook</h2>
-					<p>Find Logbook stories from the Texas Gulf Coast to Toulouse.</p>
+					<p>Explore stories and videos by U.S. region or country, then find the places behind them.</p>
 					<a href="/map/">Explore the map <span aria-hidden="true">→</span></a>
 				</div>
 
-				<div class="world-map" aria-label="Map showing published Coast2Road stories in Galveston and Toulouse">
+				<div class="world-map" aria-label="Map showing Coast2Road regions and countries to explore">
 					<img class="map-art" src="/images/world-map.svg" alt="World map" />
 
-					<a class="map-pin pin-galveston" href="/logbook/the-ship-that-started-coast2road/" aria-label="Read the Galveston story"><span></span><b>Galveston</b></a>
-					<a class="map-pin pin-toulouse" href="/logbook/week-in-toulouse/" aria-label="Read the Toulouse story"><span></span><b>Toulouse</b></a>
+					{mapRegions.map((region) => (
+						<a class="map-pin" style={`left:${region.pin.x}%;top:${region.pin.y}%`} href={`/map/#${region.id}`} aria-label={`Explore ${region.name}`}><span></span><b>{region.name}</b></a>
+					))}
 					<p class="map-motto">Home. Explore.<br />Discover the story.</p>
 				</div>
 			</section>
@@ -1484,31 +1486,6 @@ const latestStory = logbookEntries[0];
 		font-size: 0.48rem;
 		letter-spacing: 0.05em;
 		white-space: nowrap;
-	}
-
-	.pin-galveston {
-		left: 23.7%;
-		top: 31.2%;
-	}
-
-	.pin-philadelphia {
-		left: 25.5%;
-		top: 31%;
-	}
-
-	.pin-lisbon {
-		left: 48%;
-		top: 31%;
-	}
-
-	.pin-toulouse {
-		left: 50.4%;
-		top: 22.1%;
-	}
-
-	.pin-brazil {
-		left: 28%;
-		top: 75%;
 	}
 
 	.map-motto {
