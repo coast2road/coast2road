@@ -12,7 +12,7 @@ const regions = mapRegions.map((region) => ({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Explore coast2road stories and videos by place, from the Texas coast to the places in between." />
+    <meta name="description" content="Explore coast2road stories by place, from the Texas coast to the places in between." />
     <link rel="canonical" href="https://coast2road.com/map/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/wordmark.css?v=2" />
@@ -40,8 +40,8 @@ const regions = mapRegions.map((region) => ({
       <header class="intro">
         <p class="eyebrow">Places & stories</p>
         <h1>Explore the Map</h1>
-        <p>Choose a U.S. region or country, then discover its places and the stories and videos we found there.</p>
-        <p class="map-total">{mapEntryCount} published {mapEntryCount === 1 ? 'entry' : 'entries'} across {regions.length} {regions.length === 1 ? 'area' : 'areas'}</p>
+        <p>Choose a U.S. region or country, then discover the stories we found in each place.</p>
+        <p class="map-total">{mapEntryCount} published {mapEntryCount === 1 ? 'story' : 'stories'} · {regions.length} {regions.length === 1 ? 'area' : 'areas'} to explore</p>
       </header>
 
       <section class="atlas" aria-label="coast2road places">
@@ -53,7 +53,7 @@ const regions = mapRegions.map((region) => ({
               type="button"
               style={`left:${region.pin.x}%;top:${region.pin.y}%`}
               data-region={region.id}
-              aria-label={`Show ${region.name}: ${region.entryCount} ${region.entryCount === 1 ? 'entry' : 'entries'}`}
+              aria-label={`Show ${region.name}: ${region.entryCount} ${region.entryCount === 1 ? 'story' : 'stories'}`}
               aria-pressed={index === 0 ? 'true' : 'false'}
               aria-controls={`region-${region.id}`}
             >
@@ -71,34 +71,25 @@ const regions = mapRegions.map((region) => ({
               {regions.map((region, index) => (
                 <button type="button" data-region={region.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`region-${region.id}`}>
                   <span class="region-name">{region.name}</span>
-                  <span class="region-meta">{region.region} <b aria-hidden="true">·</b> {region.entryCount} {region.entryCount === 1 ? 'entry' : 'entries'}</span>
+                  <span class="region-meta">{region.region} <b aria-hidden="true">·</b> {region.entryCount} {region.entryCount === 1 ? 'story' : 'stories'}</span>
                 </button>
               ))}
             </div>
           </aside>
 
           <div class="region-content">
-            <div class="content-toolbar">
-              <p id="view-status" aria-live="polite">Showing {regions[0]?.entryCount ?? 0} stories and videos in {regions[0]?.name ?? 'this area'}</p>
-              <div class="filters" aria-label="Filter entries">
-                <button type="button" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" data-filter="story" aria-pressed="false">Stories</button>
-                <button type="button" data-filter="video" aria-pressed="false">Videos</button>
-              </div>
-            </div>
-
             {regions.map((region, index) => (
               <section class="region-panel" id={`region-${region.id}`} data-region-panel={region.id} hidden={index !== 0} aria-labelledby={`region-title-${region.id}`}>
                 <header class="region-heading">
                   <p>{region.region}</p>
                   <h2 id={`region-title-${region.id}`}>{region.name}</h2>
-                  <span>{region.entryCount} {region.entryCount === 1 ? 'entry' : 'entries'} from {region.places.length} {region.places.length === 1 ? 'place' : 'places'}</span>
+                  <span>{region.entryCount} {region.entryCount === 1 ? 'story' : 'stories'}</span>
                 </header>
                 {region.entryCount === 0 && (
                   <div class="region-empty">
                     <p class="empty-eyebrow">More journeys ahead</p>
-                    <h3>Stories and videos coming soon</h3>
-                    <p>We’ll add the moments from {region.name} here as they’re published.</p>
+                    <h3>Stories coming soon</h3>
+                    <p>We’ll add stories from {region.name} here as they’re published.</p>
                     {region.places.length > 0 && (
                       <div class="upcoming-places" aria-label="Places in this area">
                         {region.places.map((place) => <span>{place.name}</span>)}
@@ -107,30 +98,28 @@ const regions = mapRegions.map((region) => ({
                   </div>
                 )}
                 {region.places.filter((place) => place.entries.length > 0).map((place) => (
-                  <section class="place-group" data-place-group aria-labelledby={`place-${place.id}`}>
+                  <section class="place-group" aria-labelledby={`place-${place.id}`}>
                     <div class="place-heading">
                       <h3 id={`place-${place.id}`}>{place.name}</h3>
-                      <span>{place.entries.length} {place.entries.length === 1 ? 'entry' : 'entries'}</span>
+                      <span>{place.entries.length} {place.entries.length === 1 ? 'story' : 'stories'}</span>
                     </div>
                     <div class="entry-grid">
                       {place.entries.map((entry) => (
-                        <article class="entry-card" data-kind={entry.kind}>
-                          <a class="card-image" href={entry.href} aria-label={`${entry.kind === 'story' ? 'Read' : 'Watch'} ${entry.title}`}>
+                        <article class="entry-card">
+                          <a class="card-image" href={entry.href} aria-label={`Read ${entry.title}`}>
                             <img src={entry.image} alt={entry.imageAlt} loading="lazy" />
-                            <span class="kind-badge">{entry.kind === 'story' ? 'Story' : 'Video'}</span>
                           </a>
                           <div class="card-copy">
                             <p class="card-category">{entry.category}</p>
                             <h4><a href={entry.href}>{entry.title}</a></h4>
                             <p>{entry.summary}</p>
-                            <a class="card-link" href={entry.href}>{entry.kind === 'story' ? 'Read story' : 'Watch video'} <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href={entry.href}>Read story <span aria-hidden="true">→</span></a>
                           </div>
                         </article>
                       ))}
                     </div>
                   </section>
                 ))}
-                <p class="empty-filter" hidden>No entries in this filter here yet. Try All to see everything from this area.</p>
               </section>
             ))}
           </div>
@@ -143,40 +132,13 @@ const regions = mapRegions.map((region) => ({
     <script>
       const regionButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-region]')];
       const panels = [...document.querySelectorAll<HTMLElement>('[data-region-panel]')];
-      const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-      const status = document.getElementById('view-status');
       const detail = document.getElementById('region-detail');
-      let activeRegion = panels[0]?.dataset.regionPanel ?? '';
-      let activeFilter = 'all';
-
-      function updateFilter() {
-        const panel = panels.find((item) => item.dataset.regionPanel === activeRegion);
-        if (!panel) return;
-        let visibleCount = 0;
-        panel.querySelectorAll<HTMLElement>('[data-place-group]').forEach((group) => {
-          let groupCount = 0;
-          group.querySelectorAll<HTMLElement>('[data-kind]').forEach((card) => {
-            const visible = activeFilter === 'all' || card.dataset.kind === activeFilter;
-            card.hidden = !visible;
-            if (visible) groupCount += 1;
-          });
-          group.hidden = groupCount === 0;
-          visibleCount += groupCount;
-        });
-        const empty = panel.querySelector<HTMLElement>('.empty-filter');
-        if (empty) empty.hidden = visibleCount !== 0 || !!panel.querySelector('.region-empty');
-        filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter)));
-        const heading = panel.querySelector('h2')?.textContent ?? 'places';
-        const entryLabel = activeFilter === 'all' ? 'stories and videos' : activeFilter === 'story' ? visibleCount === 1 ? 'story' : 'stories' : visibleCount === 1 ? 'video' : 'videos';
-        if (status) status.textContent = `Showing ${visibleCount} ${entryLabel} in ${heading}`;
-      }
+      const defaultRegion = panels[0]?.dataset.regionPanel ?? '';
 
       function selectRegion(id: string, updateHash = true, scrollToDetails = false) {
         if (!panels.some((panel) => panel.dataset.regionPanel === id)) return;
-        activeRegion = id;
         panels.forEach((panel) => { panel.hidden = panel.dataset.regionPanel !== id; });
         regionButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.region === id)));
-        updateFilter();
         if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
         if (scrollToDetails && matchMedia('(max-width: 780px)').matches) detail?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -184,12 +146,8 @@ const regions = mapRegions.map((region) => ({
       regionButtons.forEach((button) => button.addEventListener('click', () => {
         selectRegion(button.dataset.region ?? '', true, button.classList.contains('marker'));
       }));
-      filterButtons.forEach((button) => button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter ?? 'all';
-        updateFilter();
-      }));
       window.addEventListener('hashchange', () => selectRegion(decodeURIComponent(location.hash.slice(1)), false));
-      selectRegion(decodeURIComponent(location.hash.slice(1)) || activeRegion, false);
+      selectRegion(decodeURIComponent(location.hash.slice(1)) || defaultRegion, false);
     </script>
   </body>
 </html>
@@ -222,7 +180,7 @@ const regions = mapRegions.map((region) => ({
   .marker-name { padding: 5px 8px; border-radius: 3px; background: #fff; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; box-shadow: 0 2px 6px #082b4a22; opacity: 0; visibility: hidden; }
   .marker:hover .marker-name, .marker:focus-visible .marker-name, .marker[aria-pressed="true"] .marker-name { opacity: 1; visibility: visible; }
   .marker[aria-pressed="true"] .marker-name { background: #082b4a; color: #fff; }
-  .marker:focus-visible, .region-list button:focus-visible, .filters button:focus-visible, .entry-card a:focus-visible { outline: 3px solid #c99135; outline-offset: 3px; }
+  .marker:focus-visible, .region-list button:focus-visible, .entry-card a:focus-visible { outline: 3px solid #c99135; outline-offset: 3px; }
   .map-note { display: flex; justify-content: space-between; gap: 10px; margin: 13px 0 25px; color: #536b7b; font-size: .8rem; }
   .atlas-content { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 28px; align-items: start; }
   .region-rail { position: sticky; top: 18px; }
@@ -234,12 +192,7 @@ const regions = mapRegions.map((region) => ({
   .region-meta { display: block; margin-top: 5px; color: #5b7080; font-size: .72rem; }
   .region-meta b { margin: 0 3px; color: #c99135; }
   .region-content { min-width: 0; }
-  .content-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 17px; }
-  .content-toolbar > p { margin: 0; color: #536b7b; font-size: .85rem; }
-  .filters { display: flex; gap: 5px; padding: 4px; border: 1px solid #d5e0e4; border-radius: 99px; background: #fff; }
-  .filters button { padding: 7px 13px; border: 0; border-radius: 99px; background: transparent; color: #3b5368; font: 800 .7rem "Avenir Next", Avenir, sans-serif; cursor: pointer; }
-  .filters button[aria-pressed="true"] { background: #082b4a; color: white; }
-  .region-panel[hidden], .place-group[hidden], .entry-card[hidden], .empty-filter[hidden] { display: none !important; }
+  .region-panel[hidden] { display: none !important; }
   .region-panel { padding: clamp(22px, 3vw, 34px); border: 1px solid #e0e5e7; border-radius: 5px; background: #fff; box-shadow: 0 15px 40px rgba(8,43,74,.08); }
   .region-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; padding-bottom: 22px; border-bottom: 1px solid #dfe6e7; }
   .region-heading p { width: 100%; margin: 0 0 7px; color: #167c91; text-transform: uppercase; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
@@ -255,8 +208,6 @@ const regions = mapRegions.map((region) => ({
   .card-image { position: relative; display: block; height: 150px; overflow: hidden; }
   .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
   .card-image:hover img { transform: scale(1.035); }
-  .kind-badge { position: absolute; top: 10px; left: 10px; padding: 5px 8px; background: #082b4a; color: white; text-transform: uppercase; font-size: .61rem; font-weight: 800; letter-spacing: .08em; }
-  .entry-card[data-kind="video"] .kind-badge { background: #126779; }
   .card-copy { padding: 16px 17px 19px; }
   .card-category { margin: 0 0 7px; color: #996d1e; text-transform: uppercase; font-size: .65rem; font-weight: 800; letter-spacing: .07em; }
   .card-copy h4 { margin: 0; color: #082b4a; font: 700 1.2rem/1.2 Georgia, serif; }
@@ -264,7 +215,6 @@ const regions = mapRegions.map((region) => ({
   .card-copy > p:not(.card-category) { margin: 10px 0 14px; color: #4e6373; font-size: .86rem; line-height: 1.55; }
   .card-link { color: #126779; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; text-underline-offset: 3px; }
   .card-link span { margin-left: 3px; color: #c99135; }
-  .empty-filter { margin: 26px 0 0; padding: 20px; background: #f4f7f6; color: #536b7b; line-height: 1.5; }
   .region-empty { margin-top: 28px; padding: clamp(24px, 4vw, 38px); border: 1px dashed #c8d7da; background: #f5f8f7; text-align: center; }
   .region-empty .empty-eyebrow { margin: 0 0 8px; color: #a2641d; text-transform: uppercase; font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
   .region-empty h3 { margin: 0; color: #082b4a; font: 700 clamp(1.35rem, 3vw, 1.8rem) Georgia, serif; }

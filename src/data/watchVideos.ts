@@ -4,7 +4,6 @@ export type WatchVideo = {
   description: string;
   label: string;
   location?: string;
-  placeId?: string;
   video: string;
   poster: string;
   posterAlt: string;
@@ -29,7 +28,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'Our original Elcano clip, and the moment that helped start the logbook.',
     label: 'Maritime',
     location: 'Galveston, Texas',
-    placeId: 'galveston',
     video: '/videos/elcano-original.mp4',
     poster: '/images/elcano-at-texas-am.jpg',
     posterAlt: 'The Elcano alongside at Texas A&M Maritime Academy',
@@ -41,7 +39,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'The familiar work of departure, seen from the passenger side.',
     label: 'Maritime',
     location: 'Roatán, Honduras',
-    placeId: 'roatan',
     video: '/videos/norwegian-gem-roatan.mp4',
     poster: '/images/norwegian-gem-roatan.jpg',
     posterAlt: 'Norwegian Gem alongside in Roatán',
@@ -52,7 +49,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'From the campground to the beach along the upper Texas coast.',
     label: 'Travel',
     location: 'Sea Rim State Park, Texas',
-    placeId: 'sea-rim',
     video: '/videos/sea-rim.mp4',
     poster: '/images/sea-rim-rv-roof.jpg',
     posterAlt: 'Coastal marsh and campground at Sea Rim State Park',
@@ -74,7 +70,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'Flight 7L2785 arriving from Frankfurt–Hahn (HHN) at Houston (IAH).',
     label: 'Plane Spotting',
     location: 'Houston, Texas',
-    placeId: 'houston-iah',
     video: '/videos/aviation-silk-way-west-747-iah.mp4',
     poster: '/images/aviation-silk-way-west-747-iah.jpg',
     posterAlt: 'Silk Way West Boeing 747-8F on approach',
@@ -85,7 +80,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'Flight EK211 arriving from Dubai (DXB) at Houston (IAH).',
     label: 'Plane Spotting',
     location: 'Houston, Texas',
-    placeId: 'houston-iah',
     video: '/videos/aviation-emirates-a380-iah.mp4',
     poster: '/images/aviation-emirates-a380-iah.jpg',
     posterAlt: 'Emirates Airbus A380 on approach',
@@ -96,7 +90,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'Flight WS3031 from Cancún (CUN) to Vancouver (YVR), spotted overhead.',
     label: 'Plane Spotting',
     location: 'Sea Rim State Park, Texas',
-    placeId: 'sea-rim',
     video: '/videos/aviation-westjet-sea-rim.mp4',
     poster: '/images/aviation-westjet-sea-rim.jpg',
     posterAlt: 'WestJet aircraft passing over Sea Rim State Park',
@@ -108,7 +101,6 @@ export const watchVideos: WatchVideo[] = [
     description: 'A contrail above the campground during our Sea Rim weekend.',
     label: 'Plane Spotting',
     location: 'Sea Rim State Park, Texas',
-    placeId: 'sea-rim',
     video: '/videos/sea-rim-american-airlines.mp4',
     poster: '/images/aviation-sea-rim-american-airlines.jpg',
     posterAlt: 'American Airlines aircraft overhead at Sea Rim State Park',
