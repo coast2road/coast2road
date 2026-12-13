@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../SiteFooter.astro';
 import { logbookEntries } from '../data/logbook';
+import { featuredVideo } from '../data/watchVideos';
 
 const navigation = [
 	{ label: 'Home', href: '#top' },
@@ -8,14 +9,6 @@ const navigation = [
 	{ label: 'Explore', href: '#explore' },
 	{ label: 'About', href: '/about/' },
 ];
-
-const featuredVideo = {
-	title: 'Dolphins at the Bow',
-	description: 'Some days the ocean gives you a show.',
-	label: 'On the water',
-	url: 'https://www.facebook.com/share/v/1CdUm9XtZo/',
-	image: '/images/dolphin-preview.png',
-};
 
 const latestStory = logbookEntries[0];
 ---
@@ -147,12 +140,11 @@ const latestStory = logbookEntries[0];
 							<h3>{featuredVideo.title}</h3>
 							<p>{featuredVideo.description}</p>
 						</div>
-						<a class="video-image" href={featuredVideo.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${featuredVideo.title} on Facebook`}>
-							<img src={featuredVideo.image} alt="A dolphin surfacing beside the vessel" />
-							<span class="play-button" aria-hidden="true">▶</span>
-						</a>
-						<a class="watch-button" href={featuredVideo.url} target="_blank" rel="noopener noreferrer"><span>▶</span> Watch on Facebook</a>
-						<a class="video-channel-link" href="https://www.youtube.com/@coast2road" target="_blank" rel="noopener noreferrer">More videos on YouTube →</a>
+						<video class="featured-player" controls playsinline preload="none" poster={featuredVideo.poster} aria-label={featuredVideo.title}>
+							<source src={featuredVideo.video} type="video/mp4" />
+							<a href={featuredVideo.video}>Open video</a>
+						</video>
+						<a class="watch-button" href="/watch/">Explore all videos <span aria-hidden="true">→</span></a>
 					</div>
 				</article>
 
@@ -258,7 +250,7 @@ const latestStory = logbookEntries[0];
 							<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5v14M9 5v9c0 4 2 6 5 6s5-2 5-6V5M14 20v23M31 5v38M31 5c7 5 8 15 0 20"/></svg>
 							<span>Food</span>
 						</a>
-						<a class="category-card" href="#watch">
+						<a class="category-card" href="/watch/">
 							<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="m21 18 10 6-10 6Z"/></svg>
 							<span>Watch</span>
 						</a>
@@ -802,8 +794,7 @@ const latestStory = logbookEntries[0];
 		overflow: hidden;
 	}
 
-	.story-image img,
-	.video-image img {
+	.story-image img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -900,31 +891,13 @@ const latestStory = logbookEntries[0];
 		color: #d9e3ec;
 	}
 
-	.video-image {
-		position: relative;
+	.featured-player {
 		display: block;
-		height: 255px;
-		overflow: hidden;
+		width: 100%;
+		height: 300px;
+		object-fit: contain;
 		border: 1px solid rgba(255, 255, 255, 0.5);
-	}
-
-	.video-image img {
-		filter: saturate(0.75) contrast(1.08);
-	}
-
-	.play-button {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		display: grid;
-		width: 74px;
-		height: 74px;
-		border: 3px solid white;
-		border-radius: 50%;
-		place-items: center;
-		color: white;
-		background: rgba(2, 27, 49, 0.48);
-		transform: translate(-50%, -50%);
+		background: #031522;
 	}
 
 	.watch-button {
@@ -940,13 +913,6 @@ const latestStory = logbookEntries[0];
 		font-size: 0.72rem;
 		font-weight: 800;
 		letter-spacing: 0.1em;
-	}
-
-	.video-channel-link {
-		align-self: flex-start;
-		margin-top: 12px;
-		font-size: 0.72rem;
-		color: #d9e3ec;
 	}
 
 	.weather-card {

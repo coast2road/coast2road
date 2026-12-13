@@ -1,7 +1,7 @@
 import { logbookEntries } from '../data/logbook';
 
 const site = 'https://coast2road.com';
-const routes = ['/', '/logbook/', '/maritime/', '/travel/', '/aviation/', '/food/', '/about/', '/map/'];
+const routes = ['/', '/logbook/', '/maritime/', '/travel/', '/aviation/', '/food/', '/watch/', '/about/', '/map/'];
 
 export function GET() {
   const urls = [...routes, ...logbookEntries.map(({ href }) => href)];
