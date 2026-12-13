@@ -91,8 +91,8 @@ export const watchVideos: WatchVideo[] = [
   },
   {
     slug: 'departing-galveston',
-    title: 'Departing Galveston',
-    description: 'A last look across the harbor and cruise terminals as we head out of Galveston.',
+    title: 'Departing Galveston aboard Norwegian Viva',
+    description: 'Looking back from Norwegian Viva as we depart Galveston, with Carnival Breeze and Carnival Dream following behind.',
     label: 'Travel',
     location: 'Galveston, Texas',
     video: '/videos/departing-galveston.mp4',
