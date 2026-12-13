@@ -1,9 +1,7 @@
 import { logbookEntries } from './logbook';
-import { watchVideos } from './watchVideos';
 
 export type MapEntry = {
   id: string;
-  kind: 'story' | 'video';
   title: string;
   summary: string;
   category: string;
@@ -80,7 +78,6 @@ const regions: RegionDefinition[] = [
 
 const stories = logbookEntries.map((entry): MapEntry & { placeId: string } => ({
   id: `story-${entry.href.split('/').filter(Boolean).at(-1)}`,
-  kind: 'story',
   title: entry.title,
   summary: entry.summary,
   category: entry.category,
@@ -90,30 +87,14 @@ const stories = logbookEntries.map((entry): MapEntry & { placeId: string } => ({
   placeId: entry.placeId,
 }));
 
-const videos = watchVideos
-  .filter((video) => video.placeId)
-  .map((video): MapEntry & { placeId: string } => ({
-    id: `video-${video.slug}`,
-    kind: 'video',
-    title: video.title,
-    summary: video.description,
-    category: video.label,
-    image: video.poster,
-    imageAlt: video.posterAlt,
-    href: `/watch/#${video.slug}`,
-    placeId: video.placeId!,
-  }));
-
-const locatedEntries = [...stories, ...videos];
-
 export const mapRegions = regions
   .map((region) => ({
     ...region,
     places: region.places
       .map((place) => ({
         ...place,
-        entries: locatedEntries.filter((entry) => entry.placeId === place.id),
+        entries: stories.filter((entry) => entry.placeId === place.id),
       })),
   }));
 
-export const mapEntryCount = locatedEntries.length;
+export const mapEntryCount = stories.length;
