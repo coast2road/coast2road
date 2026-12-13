@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'A Sunday Above the Atlantic in Cascais',
+        summary: 'A cliffside view of the Atlantic, then a pigeon with an eye for a reserved terrace table.',
+        location: 'Cascais, Portugal',
+        dateLabel: 'From the archives',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'cascais',
+        image: '/images/boats-below-the-cliffs.jpg',
+        imageAlt: 'Rocky cove and Atlantic Ocean seen from the cliffs in Cascais',
+        href: '/logbook/sunday-in-cascais/',
+    },
+    {
         title: 'A Weekend at Sea Rim State Park',
         summary: 'An RV weekend on the upper Texas coast, with tracks on the beach and flights overhead.',
         location: 'Sabine Pass, Texas',
