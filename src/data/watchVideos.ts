@@ -16,7 +16,7 @@ export const featuredVideo: WatchVideo = {
   description: 'Some days the ocean gives you a show.',
   label: 'Maritime',
   video: '/videos/dolphins-at-the-bow.mp4',
-  poster: '/images/dolphin-preview.png',
+  poster: '/images/dolphins-featured-poster.jpg',
   posterAlt: 'A dolphin surfacing beside the ship',
 };
 
