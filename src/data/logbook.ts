@@ -1,7 +1,7 @@
 export const logbookEntries = [
     {
-        title: 'A Sunday Above the Atlantic in Cascais',
-        summary: 'A cliffside view of the Atlantic, then a pigeon with an eye for a reserved terrace table.',
+        title: 'A Weekend in Cascais',
+        summary: 'A cliffside view of the Atlantic and a pigeon with an eye for a reserved terrace table.',
         location: 'Cascais, Portugal',
         dateLabel: 'From the archives',
         readTime: '2 min read',
@@ -9,7 +9,7 @@ export const logbookEntries = [
         placeId: 'cascais',
         image: '/images/boats-below-the-cliffs.jpg',
         imageAlt: 'Rocky cove and Atlantic Ocean seen from the cliffs in Cascais',
-        href: '/logbook/sunday-in-cascais/',
+        href: '/logbook/weekend-in-cascais/',
     },
     {
         title: 'A Weekend at Sea Rim State Park',

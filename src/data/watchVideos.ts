@@ -31,7 +31,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/boats-below-the-cliffs.mp4',
     poster: '/images/boats-below-the-cliffs.jpg',
     posterAlt: 'Small boats in a cove below a rocky coastal cliff',
-    storyHref: '/logbook/sunday-in-cascais/',
+    storyHref: '/logbook/weekend-in-cascais/',
   },
   {
     slug: 'cascais-pigeon-reservation',
@@ -42,7 +42,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/cascais-pigeon.mp4',
     poster: '/images/cascais-pigeon.jpg',
     posterAlt: 'Pigeon perched by a reserved terrace table above the water in Cascais',
-    storyHref: '/logbook/sunday-in-cascais/',
+    storyHref: '/logbook/weekend-in-cascais/',
   },
   {
     slug: 'battleship-texas-helm-view',
