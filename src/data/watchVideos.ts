@@ -101,8 +101,8 @@ export const watchVideos: WatchVideo[] = [
   },
   {
     slug: 'galveston-yacht-marina',
-    title: 'Galveston Yacht Marina',
-    description: 'Looking over the slips, boats, and waterfront from above.',
+    title: 'Galveston Yacht Marina from Norwegian Viva',
+    description: 'Looking over Galveston Yacht Marina from Norwegian Viva, with our boat rumo_20 tucked inside the dry stack building.',
     label: 'Maritime',
     location: 'Galveston, Texas',
     video: '/videos/galveston-yacht-marina.mp4',
