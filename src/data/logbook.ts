@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'A Few Days in Lisbon',
+        summary: 'Sailboats off Belém Tower, a crowd cheering for Canada and a rooftop bar with a very good view of Liberty of the Seas.',
+        location: 'Lisbon, Portugal',
+        dateLabel: 'June–July 2026',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'lisbon',
+        image: '/images/lisbon-rooftops.webp',
+        imageAlt: 'The walls of São Jorge Castle above the tiled rooftops of Lisbon, seen from Hotel do Chiado',
+        href: '/logbook/a-few-days-in-lisbon/',
+    },
+    {
         title: 'Off Watch in Roatán',
         summary: 'Fried shrimp ashore, a pigeon with a view and a chief mate on vacation watching Norwegian Gem let go her lines.',
         location: 'Roatán, Honduras',
