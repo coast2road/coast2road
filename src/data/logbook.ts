@@ -1,14 +1,14 @@
 export const logbookEntries = [
     {
         title: 'A Weekend in Cascais',
-        summary: 'A cliffside view of the Atlantic and a pigeon with an eye for a reserved terrace table.',
+        summary: 'A night at the Estoril craft fair, caipirinhas in Cascais and a pigeon with a reservation by the water.',
         location: 'Cascais, Portugal',
-        dateLabel: 'From the archives',
+        dateLabel: 'July 2026',
         readTime: '2 min read',
         category: 'Travel',
         placeId: 'cascais',
-        image: '/images/boats-below-the-cliffs.jpg',
-        imageAlt: 'Rocky cove and Atlantic Ocean seen from the cliffs in Cascais',
+        image: '/images/cascais-cove.webp',
+        imageAlt: 'A boat and swimmers in the green water of a cove below the cliffs in Cascais',
         href: '/logbook/weekend-in-cascais/',
     },
     {
