@@ -2,7 +2,7 @@
 import SiteFooter from '../SiteFooter.astro';
 import { logbookEntries } from '../data/logbook';
 import { featuredVideo } from '../data/watchVideos';
-import { mapRegions } from '../data/map';
+import RegionMap from '../RegionMap.astro';
 
 const navigation = [
 	{ label: 'Home', href: '#top' },
@@ -272,12 +272,8 @@ const latestStory = logbookEntries[0];
 					<a href="/map/">Explore the map <span aria-hidden="true">→</span></a>
 				</div>
 
-				<div class="world-map" aria-label="Map showing Coast2Road regions and countries to explore">
-					<img class="map-art" src="/images/world-map.svg" alt="World map" />
-
-					{mapRegions.map((region) => (
-						<a class="map-pin" style={`left:${region.pin.x}%;top:${region.pin.y}%`} href={`/map/#${region.id}`} aria-label={`Explore ${region.name}`}><span></span><b>{region.name}</b></a>
-					))}
+				<div class="world-map">
+					<RegionMap />
 					<p class="map-motto">Home. Explore.<br />Discover the story.</p>
 				</div>
 			</section>
@@ -1523,74 +1519,6 @@ const latestStory = logbookEntries[0];
 		justify-self: end;
 	}
 
-	.map-art {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.continents {
-		fill: #9cc2d1;
-		stroke: #7daaba;
-		stroke-width: 1.4;
-		opacity: 0.77;
-	}
-
-	.route-line {
-		fill: none;
-		stroke: #5e97aa;
-		stroke-width: 2;
-		stroke-dasharray: 7 7;
-		opacity: 0.65;
-	}
-
-	.map-pin {
-		position: absolute;
-		z-index: 3;
-		transform: translate(-50%, -12px);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		color: var(--navy);
-		text-decoration: none;
-	}
-
-	.map-pin:hover b,
-	.map-pin:focus-visible b { background: var(--navy); color: white; }
-
-	.map-pin span {
-		position: relative;
-		width: 20px;
-		height: 25px;
-		border: 4px solid var(--navy);
-		border-radius: 50% 50% 50% 0;
-		background: #f8faf9;
-		transform: rotate(-45deg);
-		box-shadow: 0 3px 6px rgba(8, 43, 74, 0.2);
-	}
-
-	.map-pin span::after {
-		content: "";
-		position: absolute;
-		top: 5px;
-		left: 5px;
-		width: 4px;
-		height: 4px;
-		border-radius: 50%;
-		background: var(--gold);
-	}
-
-	.map-pin b {
-		margin-top: 4px;
-		padding: 2px 5px;
-		border-radius: 2px;
-		background: rgba(248, 250, 249, 0.86);
-		text-transform: uppercase;
-		font-size: 0.48rem;
-		letter-spacing: 0.05em;
-		white-space: nowrap;
-	}
-
 	.map-motto {
 		position: absolute;
 		right: 2%;
@@ -1854,7 +1782,6 @@ const latestStory = logbookEntries[0];
 			margin-top: 8px;
 		}
 
-		.map-pin b,
 		.map-motto {
 			display: none;
 		}
@@ -1867,5 +1794,9 @@ const latestStory = logbookEntries[0];
 		.follow-links a {
 			width: min(100%, 340px);
 		}
+	}
+
+	@media (max-width: 420px) {
+		.map-preview { width: 100%; padding-inline: 10px; }
 	}
 </style>

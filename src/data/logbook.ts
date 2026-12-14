@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'A Hill Country Getaway at The Yurtopian',
+        summary: 'The Hill Country wineries and breweries had some stiff competition from the deck of Lizzie Ger, our yurt near Dripping Springs.',
+        location: 'Dripping Springs, Texas',
+        dateLabel: 'Fall 2026',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'dripping-springs',
+        image: '/images/lizzie-ger-deck.webp',
+        imageAlt: 'The painted blue door of Lizzie Ger at The Yurtopian, with two white chairs by the fire on the deck',
+        href: '/logbook/the-yurtopian-dripping-springs/',
+    },
+    {
         title: 'A Weekend in Cascais',
         summary: 'A night at the Estoril craft fair, caipirinhas in Cascais and a pigeon with a reservation by the water.',
         location: 'Cascais, Portugal',
