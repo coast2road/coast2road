@@ -1,0 +1,18 @@
+---
+interface Props {
+  slug: string;
+  caption: string;
+  poster?: string;
+}
+import { watchVideos } from './data/watchVideos';
+const { slug, caption, poster } = Astro.props;
+const clip = watchVideos.find((item) => item.slug === slug);
+if (!clip) throw new Error(`Missing Watch video ${slug}`);
+---
+<figure class="video-feature">
+  <video controls playsinline preload="none" poster={poster ?? clip.poster} aria-label={clip.title} width="360" height="640">
+    <source src={clip.video} type="video/mp4" />
+    <a href={clip.video}>Watch {clip.title}</a>
+  </video>
+  <figcaption>{caption}</figcaption>
+</figure>
