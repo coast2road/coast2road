@@ -23,6 +23,28 @@ export const featuredVideo: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'estoril-fiartil',
+    title: 'Saturday night at FIARTIL',
+    description: 'Two guitarists play under the trees at the Estoril craft fair, where one of Cassia’s colleagues sells her handmade candles.',
+    label: 'Travel',
+    location: 'Estoril, Portugal',
+    video: '/videos/estoril-fiartil.mp4',
+    poster: '/images/estoril-fiartil.jpg',
+    posterAlt: 'Musicians behind the illuminated FIARTIL letters at the Estoril craft fair',
+    storyHref: '/logbook/weekend-in-cascais/#fiartil',
+  },
+  {
+    slug: 'cascais-brazilian-restaurant',
+    title: 'A little bit of Brazil in Cascais',
+    description: 'Brazilian and Portuguese flags hang over a full dining room. Look down for the black and white waves on the floor.',
+    label: 'Food',
+    location: 'Cascais, Portugal',
+    video: '/videos/cascais-brazilian-restaurant.mp4',
+    poster: '/images/cascais-brazilian-restaurant.jpg',
+    posterAlt: 'Flags above the tables and a wave pattern on the floor of a Brazilian restaurant in Cascais',
+    storyHref: '/logbook/weekend-in-cascais/#cascais-rio',
+  },
+  {
     slug: 'boats-below-the-cliffs',
     title: 'Sunday above the Atlantic in Cascais',
     description: 'A Sunday view from the cliffs of Cascais, looking out over the Atlantic with boats below.',
@@ -31,6 +53,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/boats-below-the-cliffs.mp4',
     poster: '/images/boats-below-the-cliffs.jpg',
     posterAlt: 'Small boats in a cove below a rocky coastal cliff',
+    storyHref: '/logbook/weekend-in-cascais/',
   },
   {
     slug: 'cascais-pigeon-reservation',
@@ -41,6 +64,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/cascais-pigeon.mp4',
     poster: '/images/cascais-pigeon.jpg',
     posterAlt: 'Pigeon perched by a reserved terrace table above the water in Cascais',
+    storyHref: '/logbook/weekend-in-cascais/',
   },
   {
     slug: 'battleship-texas-helm-view',

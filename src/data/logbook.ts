@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'A Weekend in Cascais',
+        summary: 'A night at the Estoril craft fair, caipirinhas in Cascais and a pigeon with a reservation by the water.',
+        location: 'Cascais, Portugal',
+        dateLabel: 'July 2026',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'cascais',
+        image: '/images/cascais-cove.webp',
+        imageAlt: 'A boat and swimmers in the green water of a cove below the cliffs in Cascais',
+        href: '/logbook/weekend-in-cascais/',
+    },
+    {
         title: 'A Weekend at Sea Rim State Park',
         summary: 'An RV weekend on the upper Texas coast, with tracks on the beach and flights overhead.',
         location: 'Sabine Pass, Texas',
