@@ -152,6 +152,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/pigeon-life-roatan.mp4',
     poster: '/images/pigeon-life-roatan.jpg',
     posterAlt: 'Pigeon perched on a white railing with Roatán’s hills and ships beyond',
+    storyHref: '/logbook/off-watch-in-roatan/#ashore',
   },
   {
     slug: 'seven-seas-grandeur-tender',
@@ -161,7 +162,8 @@ export const watchVideos: WatchVideo[] = [
     location: 'Roatán, Honduras',
     video: '/videos/seven-seas-grandeur-tender.mp4',
     poster: '/images/seven-seas-grandeur-tender.jpg',
-    posterAlt: 'Seven Seas Grandeur offshore with a yellow tender on the water',
+    posterAlt: 'Seven Seas Grandeur at anchor under cloudy skies off Roatán',
+    storyHref: '/logbook/off-watch-in-roatan/#tender',
   },
   {
     slug: 'legend-of-the-seas-drill',
@@ -289,7 +291,8 @@ export const watchVideos: WatchVideo[] = [
     location: 'Roatán, Honduras',
     video: '/videos/norwegian-gem-roatan.mp4',
     poster: '/images/norwegian-gem-roatan.jpg',
-    posterAlt: 'Norwegian Gem alongside in Roatán',
+    posterAlt: 'Two line handlers on the yellow pier as Norwegian Gem prepares to depart Roatán',
+    storyHref: '/logbook/off-watch-in-roatan/#letting-go',
   },
   {
     slug: 'sea-rim',

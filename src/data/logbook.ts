@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'Off Watch in Roatán',
+        summary: 'Fried shrimp ashore, a pigeon with a view and a chief mate on vacation watching Norwegian Gem let go her lines.',
+        location: 'Roatán, Honduras',
+        dateLabel: 'November 24, 2026',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'roatan',
+        image: '/images/roatan-harbor.webp',
+        imageAlt: 'A yellow tender passing the jewel-painted bow of Norwegian Gem at the pier in Roatán',
+        href: '/logbook/off-watch-in-roatan/',
+    },
+    {
         title: 'A Hill Country Getaway at The Yurtopian',
         summary: 'The Hill Country wineries and breweries had some stiff competition from the deck of Lizzie Ger, our yurt near Dripping Springs.',
         location: 'Dripping Springs, Texas',
