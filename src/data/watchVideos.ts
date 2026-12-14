@@ -45,6 +45,17 @@ export const watchVideos: WatchVideo[] = [
     storyHref: '/logbook/a-few-days-in-lisbon/#rua-augusta',
   },
   {
+    slug: 'canada-in-lisbon',
+    title: 'Cheering for Canada in Lisbon',
+    description: 'Turn up the sound. This is what Praça do Comércio sounded like when Canada scored against South Africa in the World Cup.',
+    label: 'Travel',
+    location: 'Lisbon, Portugal',
+    video: '/videos/canada-in-lisbon.mp4',
+    poster: '/images/canada-in-lisbon.jpg',
+    posterAlt: 'Fans gathered in front of the illuminated arcades of Praça do Comércio at dusk',
+    storyHref: '/logbook/a-few-days-in-lisbon/#canada-in-lisbon',
+  },
+  {
     slug: 'hotel-do-chiado',
     title: 'Above the rooftops of Lisbon',
     description: 'From São Jorge Castle to the Tagus, the view from the rooftop bar at Hotel do Chiado.',
