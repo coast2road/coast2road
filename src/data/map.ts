@@ -16,21 +16,24 @@ type RegionDefinition = {
   name: string;
   region: string;
   pin: { x: number; y: number };
-  label: { x: number; y: number };
-  compactLabel: { x: number; y: number };
   places: PlaceDefinition[];
 };
 
-// Percent coordinates on the world artwork. Offset the interactive labels so
-// adjacent destinations stay selectable even on the smaller homepage map.
+// Percent positions in world-map.svg (900 × 390). Its equirectangular
+// artwork has the equator at y=195 and uses 2.5 units per degree.
+function pinAt(latitude: number, longitude: number) {
+  return {
+    x: Number(((450 + longitude * 2.5) / 9).toFixed(3)),
+    y: Number(((195 - latitude * 2.5) / 3.9).toFixed(3)),
+  };
+}
+
 const regions: RegionDefinition[] = [
   {
     id: 'texas-gulf-coast',
     name: 'Texas Gulf Coast',
     region: 'United States',
     pin: { x: 24, y: 31.2 },
-    label: { x: 34, y: 15 },
-    compactLabel: { x: 35.4, y: 26.2 },
     places: [
       { id: 'galveston', name: 'Galveston' },
       { id: 'sea-rim', name: 'Sea Rim State Park' },
@@ -42,8 +45,6 @@ const regions: RegionDefinition[] = [
     name: 'Texas Hill Country',
     region: 'United States',
     pin: { x: 22.75, y: 30.5 },
-    label: { x: 14, y: 15 },
-    compactLabel: { x: 26.8, y: 9.3 },
     places: [{ id: 'dripping-springs', name: 'Dripping Springs' }],
   },
   {
@@ -51,8 +52,6 @@ const regions: RegionDefinition[] = [
     name: 'Mexico',
     region: 'North America',
     pin: { x: 25.7, y: 36.3 },
-    label: { x: 16, y: 40 },
-    compactLabel: { x: 19.5, y: 52 },
     places: [
       { id: 'cozumel', name: 'Cozumel' },
       { id: 'costa-maya', name: 'Costa Maya' },
@@ -63,8 +62,6 @@ const regions: RegionDefinition[] = [
     name: 'Belize',
     region: 'Central America',
     pin: { x: 25.1, y: 38.6 },
-    label: { x: 17, y: 55 },
-    compactLabel: { x: 25.1, y: 68 },
     places: [{ id: 'harvest-caye', name: 'Harvest Caye' }],
   },
   {
@@ -72,17 +69,13 @@ const regions: RegionDefinition[] = [
     name: 'Honduras',
     region: 'Central America',
     pin: { x: 26.3, y: 39.6 },
-    label: { x: 34, y: 54 },
-    compactLabel: { x: 39.1, y: 55 },
     places: [{ id: 'roatan', name: 'Roatán' }],
   },
   {
     id: 'portugal',
     name: 'Portugal',
     region: 'Europe',
-    pin: { x: 47.8, y: 22 },
-    label: { x: 55, y: 30 },
-    compactLabel: { x: 53, y: 43 },
+    pin: pinAt(38.71, -9.24), // Lisbon–Cascais coast
     places: [
       { id: 'lisbon', name: 'Lisbon' },
       { id: 'cascais', name: 'Cascais' },
@@ -92,9 +85,7 @@ const regions: RegionDefinition[] = [
     id: 'france',
     name: 'France',
     region: 'Europe',
-    pin: { x: 50.4, y: 17.5 },
-    label: { x: 57, y: 13 },
-    compactLabel: { x: 53, y: 9.3 },
+    pin: pinAt(43.604, 1.444), // Toulouse
     places: [{ id: 'toulouse', name: 'Toulouse' }],
   },
 ];
