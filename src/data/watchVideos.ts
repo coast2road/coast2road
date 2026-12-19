@@ -69,7 +69,7 @@ export const watchVideos: WatchVideo[] = [
   {
     slug: 'liberty-of-the-seas-lisbon',
     title: 'Liberty of the Seas leaving Lisbon',
-    description: 'Cassia calls the departure from the roof of Hotel do Chiado. Next stop, Cádiz, Spain.',
+    description: 'From the rooftop at Hotel do Chiado, we watch Liberty of the Seas head down the Tagus. Next stop, Cádiz, Spain.',
     label: 'Maritime',
     location: 'Lisbon, Portugal',
     video: '/videos/liberty-of-the-seas-lisbon.mp4',
