@@ -1,5 +1,6 @@
 ---
 import SiteFooter from '../SiteFooter.astro';
+import { lisbonSausage } from '../data/watchVideos';
 ---
 
 <!doctype html>
@@ -89,6 +90,22 @@ import SiteFooter from '../SiteFooter.astro';
         </div>
       </section>
 
+      <section class="feature" id={lisbonSausage.slug} aria-labelledby="lisbon-sausage-title">
+        <div class="feature-video">
+          <video controls playsinline preload="metadata" poster={lisbonSausage.poster} aria-label={lisbonSausage.posterAlt}>
+            <source src={lisbonSausage.video} type="video/mp4" />
+            <p>Your browser cannot play this video. <a href={lisbonSausage.video}>Download the Lisbon sausage clip</a>.</p>
+          </video>
+        </div>
+        <div class="feature-copy">
+          <p class="kicker">{lisbonSausage.location} · Video</p>
+          <h2 id="lisbon-sausage-title">{lisbonSausage.title}</h2>
+          <p>{lisbonSausage.description}</p>
+          <p class="watch-note">Press play to watch the 34-second clip.</p>
+          <a href={lisbonSausage.storyHref}>Read A Few Days in Lisbon <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
       <section class="feature" aria-labelledby="viva-title">
         <div class="feature-video">
           <video controls playsinline preload="metadata" poster="/images/viva-guacamole-poster.jpg" aria-label="Tableside guacamole being prepared aboard Norwegian Viva">
@@ -154,6 +171,7 @@ import SiteFooter from '../SiteFooter.astro';
   h1 { margin: 0; font: 700 clamp(2.2rem, 5vw, 3.7rem) Georgia, serif; text-transform: uppercase; letter-spacing: .025em; color: #082b4a; }
   .intro > p:last-child { max-width: 540px; margin: 16px auto 0; color: #4e6373; line-height: 1.6; }
   .feature { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(30px, 7vw, 90px); padding: 34px clamp(26px, 5vw, 70px); background: #e8f0f0; border: 1px solid #d7e4e6; box-shadow: 0 15px 40px rgba(8,43,74,.07); }
+  .feature + .feature { margin-top: 48px; }
   .feature-video { width: min(100%, 310px); justify-self: center; }
   video { display: block; width: 100%; max-height: 520px; aspect-ratio: 9 / 16; object-fit: cover; background: #082b4a; box-shadow: 0 18px 40px rgba(8,43,74,.2); }
   .kicker { margin: 0 0 10px; color: #167c91; font-size: .7rem; text-transform: uppercase; font-weight: 800; letter-spacing: .12em; }
@@ -179,7 +197,7 @@ import SiteFooter from '../SiteFooter.astro';
   .recipe-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); align-items: center; gap: clamp(20px, 6vw, 64px); }
   .recipe-header h2 { margin: 0 0 16px; font: 700 clamp(2rem, 4vw, 3.3rem) Georgia, serif; color: #082b4a; }
   .recipe-header p:not(.kicker), .recipe-body { color: #3e596a; line-height: 1.65; }
-  .recipe-header a { display: inline-block; margin-top: 6px; color: #0c6076; font-weight: 800; }
+  .feature-copy > a, .recipe-header a { display: inline-block; margin-top: 6px; color: #0c6076; font-weight: 800; }
   .recipe-header img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   .recipe-body { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(18px, 5vw, 52px); margin-top: 28px; }
   .recipe-body h3 { margin: 0; color: #082b4a; font: 700 1.6rem Georgia, serif; }
