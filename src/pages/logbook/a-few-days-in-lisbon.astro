@@ -26,6 +26,17 @@ import TravelStory from '../../TravelStory.astro';
     <StoryClip slug="belem-tower-tagus" caption="Belém Tower makes a brief appearance at either end." />
   </section>
 
+  <section id="pasteis-de-belem" class="scene">
+    <div class="copy">
+      <p class="kicker">Belém · Lisbon</p>
+      <h2>Pastéis de Belém</h2>
+      <p>I gave the tower four seconds.</p>
+      <p class="punchline">The line for custard tarts got six.</p>
+      <img class="pastel-photo" src="/images/pasteis-de-belem.png" alt="Portuguese custard tarts on a plate beside a Pastéis de Belém cup" width="240" height="135" loading="lazy" />
+    </div>
+    <StoryClip slug="pasteis-de-belem" caption="The line under the blue awnings, seen from across the tram tracks." />
+  </section>
+
   <section id="rua-augusta" class="scene">
     <div class="copy">
       <p class="kicker">Rua Augusta · Baixa</p>
@@ -75,3 +86,7 @@ import TravelStory from '../../TravelStory.astro';
     <StoryClip slug="liberty-of-the-seas-lisbon" caption="Reporting from the rooftop at Hotel do Chiado." />
   </section>
 </TravelStory>
+
+<style>
+  .pastel-photo { display: block; max-width: 100%; height: auto; }
+</style>
