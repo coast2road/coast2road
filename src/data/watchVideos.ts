@@ -35,6 +35,16 @@ export const lisbonSausage: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'lone-star-state-delivery',
+    title: 'Delivery day for Lone Star State',
+    description: 'She already had Galveston on her stern. Now we just had to get her there.',
+    label: 'Maritime',
+    location: 'Philadelphia · August 21, 2026',
+    video: '/videos/lone-star-state-delivery.mp4',
+    poster: '/images/lone-star-state-delivery.jpg',
+    posterAlt: 'Lone Star State and her home port of Galveston, Texas, painted on the stern at the Philadelphia shipyard',
+  },
+  {
     slug: 'qatar-a350-philadelphia',
     title: 'Qatar A350 over the Delaware',
     description: 'This time I was following the airplane… and a tug and barge slipped into the shot.',

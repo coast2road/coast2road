@@ -3,6 +3,7 @@ import { watchVideos } from './watchVideos';
 
 export type MapEntry = {
   kind: 'story' | 'video';
+  lead?: boolean;
   focus?: string;
   id: string;
   title: string;
@@ -13,7 +14,7 @@ export type MapEntry = {
   href: string;
 };
 
-type VideoLink = { slug: string; focus?: string; title?: string };
+type VideoLink = { slug: string; lead?: boolean; focus?: string; title?: string };
 type PlaceDefinition = { id: string; name: string; videos?: VideoLink[] };
 type RegionDefinition = {
   id: string;
@@ -60,6 +61,7 @@ const regions: RegionDefinition[] = [
       {
         id: 'delaware-river', name: 'Ships on the Delaware',
         videos: [
+          { slug: 'lone-star-state-delivery', lead: true, focus: '44%' },
           { slug: 'plane-spotting-from-water', title: 'Aboard Lone Star State for sea trials' },
           { slug: 'maersk-monte-azul', focus: '44%' },
           { slug: 'american-787-wagenborg', focus: '42%' },
@@ -133,14 +135,15 @@ const stories = logbookEntries.map((entry): MapEntry & { placeId: string } => ({
   placeId: entry.placeId,
 }));
 
-function videoEntry({ slug, focus, title }: VideoLink): MapEntry {
+function videoEntry({ slug, focus, title, lead }: VideoLink): MapEntry {
   const clip = watchVideos.find((video) => video.slug === slug);
   if (!clip) throw new Error('Unknown Watch video on map: ' + slug);
   return {
     id: 'video-' + slug,
     kind: 'video',
+    lead,
     title: title ?? clip.title,
-    category: clip.label,
+    category: lead && clip.location ? clip.label + ' · ' + clip.location : clip.label,
     summary: clip.description,
     image: clip.poster,
     imageAlt: clip.posterAlt,
