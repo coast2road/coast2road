@@ -553,3 +553,77 @@ export const watchVideos: WatchVideo[] = [
     storyHref: '/logbook/sea-rim-state-park/',
   },
 ];
+
+export const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug);
+
+// Use the existing labels for the main collections. A video can also belong
+// to other collections without duplicating its player, caption or story link.
+export const allWatchVideos = [featuredVideo, ...moreVideos];
+const topics = [
+  {
+    key: 'maritime', title: 'Maritime', label: 'Maritime', cover: 'elcano-original',
+    also: ['american-787-wagenborg', 'departing-galveston'],
+  },
+  {
+    key: 'cruise-ships', title: 'Cruise Ships', label: 'Cruise Ships', cover: 'norwegian-viva-harvest-caye',
+    also: [
+      'liberty-of-the-seas-lisbon',
+      'meeting-carnival-breeze',
+      'departing-galveston',
+      'galveston-yacht-marina',
+      'seven-seas-grandeur-tender',
+      'legend-of-the-seas-drill',
+      'norwegian-viva-harvest-caye',
+      'disney-fantasy-cozumel',
+      'carnival-cozumel',
+      'norwegian-viva-moon',
+      'norwegian-gem-roatan',
+      'viva-tableside-guacamole',
+    ],
+  },
+  {
+    key: 'plane-spotting', title: 'Plane Spotting', label: 'Plane Spotting', cover: 'american-787-athens-philadelphia',
+    also: ['maersk-monte-azul'],
+  },
+  {
+    key: 'travel', title: 'Travel', label: 'Travel', cover: 'hotel-do-chiado',
+    also: [
+      'belem-tower-tagus',
+      'liberty-of-the-seas-lisbon',
+      'cascais-brazilian-restaurant',
+    ],
+  },
+  {
+    key: 'rv-camping', title: 'RV & Camping', label: 'RV & Camping', cover: 'sea-rim',
+    also: [
+      'rv-rooftop-view',
+      'sea-rim',
+      'yurtopian-lizzie-ger',
+      'yurtopian-ger-interior',
+      'aviation-westjet-sea-rim',
+      'sea-rim-american-airlines',
+    ],
+  },
+  {
+    key: 'wildlife', title: 'Wildlife', label: 'Wildlife', cover: 'dolphins-at-the-bow',
+    also: [
+      'dolphins-dancing',
+      'dolphins-at-the-bow',
+      'cascais-pigeon-reservation',
+      'pigeon-life-roatan',
+    ],
+  },
+  {
+    key: 'food-drink', title: 'Food & Drink', label: 'Food', cover: 'viva-tableside-guacamole',
+    also: [],
+  },
+];
+export const watchCollections = topics.map(({ key, title, label, cover, also }) => {
+  const members = allWatchVideos.filter(clip =>
+    clip.label.toLowerCase() === label.toLowerCase() || also.includes(clip.slug)
+  );
+  return {
+    key, title, members,
+    photo: (members.find(clip => clip.slug === cover) ?? members[0])?.poster,
+  };
+}).filter(group => group.members.length > 0);
