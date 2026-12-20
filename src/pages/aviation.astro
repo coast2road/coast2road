@@ -1,46 +1,35 @@
 ---
 import SiteFooter from '../SiteFooter.astro';
-const seaRimStory = '/logbook/sea-rim-state-park/';
+import { watchCollections, type WatchVideo } from '../data/watchVideos';
+import { mapRegions } from '../data/map';
+
+const planes = watchCollections.find((group) => group.key === 'plane-spotting')?.members ?? [];
+// Some shipboard clips have a river name or no location. The map identifies
+// the confirmed Philadelphia footage without maintaining another list here.
+const philadelphia = new Set(mapRegions.find((region) => region.id === 'philadelphia')
+  ?.places.flatMap((place) => (place.videos ?? []).map((video) => video.slug)));
+
+function areaFor(clip: WatchVideo) {
+  const location = clip.location ?? '';
+  if (philadelphia.has(clip.slug) || location.startsWith('Philadelphia')) return 'philadelphia';
+  if (location.startsWith('Houston')) return 'houston-iah';
+  if (location.startsWith('Sea Rim State Park')) return 'sea-rim';
+  return 'other-sightings';
+}
+
 const groups = [
   {
-    id: 'houston-iah',
-    title: 'Arrivals at Houston Intercontinental',
-    storyHref: null,
-    clips: [
-      {
-        title: 'Silk Way West Boeing 747-8F',
-        details: '7L2785 · Frankfurt–Hahn (HHN) to Houston (IAH)',
-        video: '/videos/aviation-silk-way-west-747-iah.mp4',
-        poster: 'silk-way-west-747-iah',
-      },
-      {
-        title: 'Emirates Airbus A380',
-        details: 'EK211 · Dubai (DXB) to Houston (IAH)',
-        video: '/videos/aviation-emirates-a380-iah.mp4',
-        poster: 'emirates-a380-iah',
-      },
-    ],
+    id: 'philadelphia', name: 'Philadelphia', title: 'Philadelphia and the Delaware River',
+    link: { href: '/map/#philadelphia', text: 'Explore Philadelphia on the map' },
   },
+  { id: 'houston-iah', name: 'Houston IAH', title: 'Arrivals at Houston Intercontinental' },
   {
-    id: 'sea-rim',
-    title: 'Over Sea Rim State Park',
-    storyHref: seaRimStory,
-    clips: [
-      {
-        title: 'WestJet Boeing 737-800',
-        details: 'WS3031 · Cancún (CUN) to Vancouver (YVR)',
-        video: '/videos/aviation-westjet-sea-rim.mp4',
-        poster: 'westjet-sea-rim',
-      },
-      {
-        title: 'American Airlines overhead',
-        details: 'Contrail spotted from the Sea Rim campground',
-        video: '/videos/sea-rim-american-airlines.mp4',
-        poster: 'sea-rim-american-airlines',
-      },
-    ],
+    id: 'sea-rim', name: 'Sea Rim', title: 'Over Sea Rim State Park',
+    link: { href: '/logbook/sea-rim-state-park/', text: 'Read the Sea Rim Logbook story' },
   },
-];
+  { id: 'other-sightings', name: 'Other sightings', title: 'Other sightings' },
+].map((area) => ({ ...area, clips: planes.filter((clip) => areaFor(clip) === area.id) }))
+  .filter((group) => group.clips.length > 0);
 ---
 <!doctype html>
 <html lang="en">
@@ -80,23 +69,28 @@ const groups = [
       <header class="intro">
         <h1>Plane Spotting</h1>
         <p>What we catch on camera near the runway and wherever we happen to look up.</p>
+        <ul class="area-index" aria-label="Jump to a group">
+          {groups.map((group) => (
+            <li><a href={'#' + group.id}>{group.name} <span>{group.clips.length}</span></a></li>
+          ))}
+        </ul>
       </header>
       {groups.map((group) => (
         <section class="spotting-group" id={group.id} aria-labelledby={`${group.id}-title`}>
           <div class="section-heading">
             <h2 id={`${group.id}-title`}>{group.title}</h2>
-            {group.storyHref && <a class="story-link" href={group.storyHref}>Read the Sea Rim Logbook story <span aria-hidden="true">→</span></a>}
+            {group.link && <a class="story-link" href={group.link.href}>{group.link.text} <span aria-hidden="true">→</span></a>}
           </div>
-          <div class="clip-grid">
+          <div class:list={['clip-grid', { 'many-clips': group.clips.length > 2 }]}>
             {group.clips.map((clip) => (
-              <article class="clip">
-                <video controls playsinline preload="none" poster={`/images/aviation-${clip.poster}.jpg`} aria-label={clip.title}>
+              <article class="clip" id={clip.slug}>
+                <video controls playsinline preload="none" poster={clip.poster} aria-label={clip.title}>
                   <source src={clip.video} type="video/mp4" />
                   <a href={clip.video}>Open the {clip.title} video</a>
                 </video>
                 <div class="clip-copy">
                   <h3>{clip.title}</h3>
-                  <p>{clip.details}</p>
+                  <p>{clip.description}</p>
                 </div>
               </article>
             ))}
@@ -121,9 +115,13 @@ const groups = [
   nav a { text-decoration: none; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .09em; }
   nav a:hover, nav a:focus-visible, nav a[aria-current] { color: #126779; }
   main { width: min(1000px, calc(100% - 44px)); margin: 30px auto 70px; }
-  .intro { text-align: center; margin-bottom: 55px; }
+  .intro { text-align: center; margin-bottom: 42px; }
   .intro h1 { margin: 0; color: #082b4a; font: 700 clamp(2.8rem, 8vw, 5.3rem) Georgia, serif; }
   .intro p { color: #4e6373; line-height: 1.6; margin: 14px auto 0; }
+  .area-index { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 24px; list-style: none; padding: 0; margin: 20px auto 0; }
+  .area-index a { display: inline-block; padding: 4px 0; color: #126779; font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+  .area-index span { margin-left: 3px; color: #52697a; font-size: .8rem; }
+  .spotting-group, .clip { scroll-margin-top: 20px; }
   .spotting-group + .spotting-group { margin-top: 58px; }
   .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; border-bottom: 1px solid #ccd7db; padding-bottom: 14px; margin-bottom: 20px; }
   h2, h3 { color: #082b4a; font-family: Georgia, serif; }
@@ -135,6 +133,9 @@ const groups = [
   .clip-copy { padding: 18px 20px 22px; }
   h3 { margin: 0; font-size: 1.35rem; }
   .clip-copy p { margin: 7px 0 0; color: #4e6373; font-size: .9rem; line-height: 1.45; }
+  @media (min-width: 920px) {
+    .many-clips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 600px) {
     .site-header { flex-wrap: wrap; padding: 12px 0; }
     .clip-grid { grid-template-columns: 1fr; }
