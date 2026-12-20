@@ -1,14 +1,14 @@
 ---
 import SiteFooter from '../SiteFooter.astro';
 import RegionMap from '../RegionMap.astro';
-import { mapRegions as regions, mapEntryCount } from '../data/map';
+import { mapRegions as regions, mapEntryLabel } from '../data/map';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Explore coast2road stories by place, from the Texas Hill Country and Gulf Coast to Europe and the Caribbean." />
+    <meta name="description" content="Explore coast2road stories and videos by place, from Philadelphia’s Delaware River to the Texas Gulf Coast, the Caribbean and Europe." />
     <link rel="canonical" href="https://coast2road.com/map/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/wordmark.css?v=2" />
@@ -34,10 +34,10 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
 
     <main>
       <header class="intro">
-        <p class="eyebrow">Places & stories</p>
+        <p class="eyebrow">Stories & videos</p>
         <h1>Explore the Map</h1>
-        <p>Choose a U.S. region or country, then discover the stories we found in each place.</p>
-        <p class="map-total">{mapEntryCount} published {mapEntryCount === 1 ? 'story' : 'stories'} · {regions.length} {regions.length === 1 ? 'area' : 'areas'} to explore</p>
+        <p>Choose a place to see what we wrote and filmed there.</p>
+        <p class="map-total">{mapEntryLabel} · {regions.length} {regions.length === 1 ? 'area' : 'areas'} to explore</p>
       </header>
 
       <section class="atlas" aria-label="coast2road places">
@@ -53,7 +53,7 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
               {regions.map((region, index) => (
                 <button type="button" data-region={region.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`region-${region.id}`}>
                   <span class="region-name">{region.name}</span>
-                  <span class="region-meta">{region.region} <b aria-hidden="true">·</b> {region.entryCount} {region.entryCount === 1 ? 'story' : 'stories'}</span>
+                  <span class="region-meta">{region.region} <b aria-hidden="true">·</b> {region.entryLabel}</span>
                 </button>
               ))}
             </div>
@@ -65,7 +65,7 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
                 <header class="region-heading">
                   <p>{region.region}</p>
                   <h2 id={`region-title-${region.id}`}>{region.name}</h2>
-                  <span>{region.entryCount} {region.entryCount === 1 ? 'story' : 'stories'}</span>
+                  <span>{region.entryLabel}</span>
                 </header>
                 {region.entryCount === 0 && (
                   <div class="region-empty">
@@ -83,19 +83,19 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
                   <section class="place-group" aria-labelledby={`place-${place.id}`}>
                     <div class="place-heading">
                       <h3 id={`place-${place.id}`}>{place.name}</h3>
-                      <span>{place.entries.length} {place.entries.length === 1 ? 'story' : 'stories'}</span>
+                      <span>{place.entryLabel}</span>
                     </div>
-                    <div class="entry-grid">
+                    <div class:list={['entry-grid', { 'video-grid': place.entries.every((entry) => entry.kind === 'video') }]}>
                       {place.entries.map((entry) => (
                         <article class="entry-card">
-                          <a class="card-image" href={entry.href} aria-label={`Read ${entry.title}`}>
-                            <img src={entry.image} alt={entry.imageAlt} loading="lazy" />
+                          <a class:list={['card-image', { 'video-link': entry.kind === 'video' }]} href={entry.href} aria-label={(entry.kind === 'video' ? 'Watch ' : 'Read ') + entry.title}>
+                            <img src={entry.image} alt={entry.imageAlt} loading="lazy" style={entry.focus ? { objectPosition: `50% ${entry.focus}` } : undefined} />
                           </a>
                           <div class="card-copy">
                             <p class="card-category">{entry.category}</p>
                             <h4><a href={entry.href}>{entry.title}</a></h4>
                             <p>{entry.summary}</p>
-                            <a class="card-link" href={entry.href}>Read story <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href={entry.href}>{entry.kind === 'video' ? 'Watch video' : 'Read story'} <span aria-hidden="true">→</span></a>
                           </div>
                         </article>
                       ))}
@@ -132,7 +132,7 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
       regionButtons.forEach((button) => button.addEventListener('click', () => {
         selectRegion(button.dataset.region ?? '', true, true);
       }));
-      const selectFromUrl = () => selectRegion(location.hash.slice(1) || defaultRegion, false);
+      const selectFromUrl = () => selectRegion(location.hash.slice(1) || defaultRegion, false, Boolean(location.hash));
       window.addEventListener('hashchange', selectFromUrl);
       selectFromUrl();
     </script>
@@ -170,7 +170,7 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
   .region-name { display: block; font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; }
   .region-meta { display: block; margin-top: 5px; color: #5b7080; font-size: .72rem; }
   .region-meta b { margin: 0 3px; color: #c99135; }
-  .region-content { min-width: 0; }
+  .region-content { min-width: 0; scroll-margin-top: 22px; }
   .region-panel[hidden] { display: none !important; }
   .region-panel { padding: clamp(22px, 3vw, 34px); border: 1px solid #e0e5e7; border-radius: 5px; background: #fff; box-shadow: 0 15px 40px rgba(8,43,74,.08); }
   .region-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; padding-bottom: 22px; border-bottom: 1px solid #dfe6e7; }
@@ -186,6 +186,18 @@ import { mapRegions as regions, mapEntryCount } from '../data/map';
   .entry-card { min-width: 0; overflow: hidden; border: 1px solid #e1e8e9; border-radius: 4px; background: #fbfcfb; }
   .card-image { position: relative; display: block; height: 150px; overflow: hidden; }
   .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .card-image.video-link { height: auto; aspect-ratio: 5 / 4; background: #082b4a; }
+  .video-link::after {
+    content: '▶'; position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center;
+    width: 34px; height: 34px; padding-left: 2px; color: white; font-size: .84rem;
+    background: rgb(8 43 74 / 82%); border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%;
+  }
+  .video-grid .entry-card, .video-grid .card-copy { display: flex; flex-direction: column; }
+  .video-grid .card-copy { flex: 1; }
+  .video-grid .card-link { margin-top: auto; align-self: flex-start; }
+  @media (min-width: 1100px) {
+    .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .card-image:hover img { transform: scale(1.035); }
   .card-copy { padding: 16px 17px 19px; }
   .card-category { margin: 0 0 7px; color: #996d1e; text-transform: uppercase; font-size: .65rem; font-weight: 800; letter-spacing: .07em; }
