@@ -34,6 +34,35 @@ export const lisbonSausage: WatchVideo = {
 
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
+  {
+    slug: 'north-jetty',
+    title: 'Through the North Jetty',
+    description: 'That little gap in the rocks is our way through. A few seconds later we’ve got two ships off to starboard.',
+    label: 'Maritime',
+    location: 'Galveston, Texas',
+    video: '/videos/north-jetty.mp4',
+    poster: '/images/north-jetty.jpg',
+    posterAlt: 'Our bow lined up with the gap in the rock jetty',
+  },
+  {
+    slug: 'pelican-cut',
+    title: 'Passing a tow in Pelican Cut',
+    description: 'Took our boat out and wound up filming somebody else’s. Imagine that.',
+    label: 'Maritime',
+    video: '/videos/pelican-cut.mp4',
+    poster: '/images/pelican-cut.jpg',
+    posterAlt: 'A white towboat pushing red barges, seen over our starboard side',
+  },
+  {
+    slug: 'anchored-for-lunch',
+    title: 'Anchored for lunch',
+    description: 'We dropped the hook for lunch. I got a whole minute of the wreck, the ships and the ferry. Didn’t get a single shot of lunch.',
+    label: 'Maritime',
+    location: 'Galveston, Texas',
+    video: '/videos/anchored-for-lunch.mp4',
+    poster: '/images/anchored-for-lunch.jpg',
+    posterAlt: 'Birds perched on a rusted wreck beside our boat',
+  },
   lisbonSausage,
   {
     slug: 'pasteis-de-belem',
