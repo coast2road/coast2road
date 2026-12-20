@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../SiteFooter.astro';
 import { logbookEntries } from '../data/logbook';
+import { watchCollections, type WatchVideo } from '../data/watchVideos';
 
 export function getStaticPaths() {
   return [
@@ -28,6 +29,34 @@ const isMaritime = Astro.params.topic === 'maritime';
 const stories = logbookEntries.filter(({ category }) =>
   isMaritime ? category === 'Maritime' : category === 'Travel' || category === 'RV Travel'
 );
+// Both views read the same collection, including clips shared with other folders.
+const clipsFor = (key: string) => watchCollections.find((folder) => folder.key === key)?.members ?? [];
+const maritime = isMaritime ? clipsFor('maritime') : [];
+const gem = maritime.find((clip) => clip.slug === 'norwegian-gem-roatan');
+const cruiseShips = new Set(clipsFor('cruise-ships'));
+const wildlife = new Set(clipsFor('wildlife'));
+const shipboard = new Set(['lone-star-state-delivery', 'lone-star-state-ramp', 'lifeboat-4-release']);
+
+// Give cross-listed footage one home here, even when a cruise ship is in a boat story.
+function sectionFor(clip: WatchVideo) {
+  if (clip.storyHref?.startsWith('/logbook/rumo-20/')) return 'rumo-20';
+  if (shipboard.has(clip.slug)) return 'shipboard-life';
+  if (wildlife.has(clip)) return 'wildlife';
+  if (cruiseShips.has(clip)) return 'cruise-ships';
+  return 'ships-and-ports';
+}
+
+const groups = [
+  { id: 'ships-and-ports', title: 'Ships & Ports' },
+  { id: 'shipboard-life', title: 'Shipboard Life' },
+  { id: 'rumo-20', title: 'rumo_20' },
+  { id: 'cruise-ships', title: 'Cruise Ships' },
+  { id: 'wildlife', title: 'Wildlife' },
+].map((group) => ({
+  ...group,
+  clips: maritime.filter((clip) => clip !== gem && sectionFor(clip) === group.id),
+})).filter((group) => group.clips.length > 0);
+
 const siteTitle = `${title} | coast2road`;
 const canonical = `https://coast2road.com/${Astro.params.topic}/`;
 const navigation = [
@@ -71,21 +100,29 @@ const navigation = [
       </nav>
     </header>
     <main>
-      <header class="intro">
+      <header class="intro" id={isMaritime ? 'maritime-top' : undefined}>
         <h1>{title}</h1>
         <p>{description}</p>
+        {groups.length > 0 && (
+          <ul class="maritime-links" aria-label="Jump to a Maritime section">
+            <li><a href="#stories-title">From the Logbook</a></li>
+            {groups.map((group) => (
+              <li><a href={'#' + group.id}>{group.title} <span>{group.clips.length}</span></a></li>
+            ))}
+          </ul>
+        )}
       </header>
-      {isMaritime && (
-        <section class="ship-feature" aria-labelledby="gem-title">
-          <video controls playsinline preload="metadata" poster="/images/norwegian-gem-roatan.jpg" aria-label="Norwegian Gem letting go lines in Roatán">
-            <source src="/videos/norwegian-gem-roatan.mp4" type="video/mp4" />
-            <a href="/videos/norwegian-gem-roatan.mp4">Open the Norwegian Gem video</a>
+      {gem && (
+        <section class="ship-feature" id={gem.slug} aria-labelledby="gem-title">
+          <video controls playsinline preload="metadata" poster={gem.poster} aria-label={gem.title}>
+            <source src={gem.video} type="video/mp4" />
+            <a href={gem.video}>Open the Norwegian Gem video</a>
           </video>
           <div class="feature-copy">
             <p class="location">Roatán, Honduras · Ship spotting</p>
-            <h2 id="gem-title">Norwegian Gem letting go lines</h2>
+            <h2 id="gem-title">{gem.title}</h2>
             <p>As a chief mate, I’ve been part of that operation more times than I can count. It was weird being on the passenger side for a change.</p>
-            <a class="read" href="/logbook/off-watch-in-roatan/">Read Off Watch in Roatán <span aria-hidden="true">→</span></a>
+            <a class="read" href={gem.storyHref ?? '/logbook/off-watch-in-roatan/'}>Read Off Watch in Roatán <span aria-hidden="true">→</span></a>
           </div>
         </section>
       )}
@@ -106,6 +143,37 @@ const navigation = [
         </div>
         <p class="browse"><a href="/logbook/">Browse the full Logbook <span aria-hidden="true">→</span></a></p>
       </section>
+      {groups.map((group) => (
+        <section class="video-group" id={group.id} aria-labelledby={group.id + '-title'}>
+          <div class="group-heading">
+            <h2 id={group.id + '-title'}>{group.title}</h2>
+            <a class="read" href="#maritime-top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+          <div class="video-grid">
+            {group.clips.map((clip) => (
+              <article class="story video-card" id={clip.slug} aria-labelledby={clip.slug + '-title'}>
+                <video controls playsinline preload="none" poster={clip.poster} aria-label={clip.title}>
+                  <source src={clip.video} type="video/mp4" />
+                  <a href={clip.video}>Open the {clip.title} video</a>
+                </video>
+                <div class="story-copy">
+                  {clip.location && <p class="location">{clip.location}</p>}
+                  <h3 id={clip.slug + '-title'}>{clip.title}</h3>
+                  <p>{clip.description}</p>
+                  {clip.storyHref && (
+                    <a class="read" href={clip.storyHref} aria-label={'Read the related story for ' + clip.title}>
+                      Read the related story <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      {maritime.length > 0 && (
+        <p class="browse"><a href="/watch/#collection-maritime">View all {maritime.length} Maritime videos in Watch <span aria-hidden="true">→</span></a></p>
+      )}
     </main>
     <SiteFooter />
   </body>
@@ -145,5 +213,27 @@ const navigation = [
   @media (max-width: 680px) {
     .site-header { flex-wrap: wrap; padding: 12px 0; }
     .ship-feature, .story-grid { grid-template-columns: 1fr; }
+  }
+  .maritime-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 20px auto 0; }
+  .maritime-links a, .group-heading .read { display: inline-block; padding: 5px 0; color: #126779; font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+  .maritime-links span { margin-left: 3px; color: #52697a; font-size: .8rem; }
+  .video-group, .video-card, .ship-feature, #maritime-top { scroll-margin-top: 20px; }
+  .video-group { margin-top: 56px; }
+  .group-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #ccd7db; padding-bottom: 14px; margin-bottom: 20px; }
+  .group-heading h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+  .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .video-card { display: flex; flex-direction: column; }
+  .video-card video { height: clamp(280px, 41vw, 420px); }
+  .video-card .story-copy { padding: 18px 20px 22px; flex: 1; display: flex; flex-direction: column; }
+  .video-card h3 { font-size: 1.35rem; }
+  .video-card p:not(.location) { margin: 7px 0 0; font-size: .92rem; line-height: 1.5; }
+  .video-card .read { align-self: flex-start; margin-top: auto; padding-top: 14px; font-size: .9rem; text-underline-offset: 3px; }
+  @media (min-width: 920px) {
+    .video-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .video-grid { grid-template-columns: 1fr; }
+    .video-card video { height: min(62vh, 420px); }
+    .maritime-links { gap: 8px 16px; }
   }
 </style>
