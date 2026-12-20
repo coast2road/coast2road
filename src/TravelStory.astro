@@ -48,7 +48,7 @@ const canonical = new URL(href, 'https://coast2road.com').href;
         <header class="story-hero">
           <div class="hero-inner">
             <div class="hero-copy">
-              <p class="eyebrow">Travel Logbook <span></span> {entry.location}</p>
+              <p class="eyebrow">{entry.category === 'Maritime' ? 'Maritime' : 'Travel'} Logbook <span></span> {entry.location}</p>
               <h1><slot name="title">{entry.title}</slot></h1>
               <p class="dek">{dek}</p>
               <div class="meta"><span>{entry.dateLabel}</span><span>{entry.readTime}</span></div>
