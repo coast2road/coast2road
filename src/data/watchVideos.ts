@@ -35,6 +35,26 @@ export const lisbonSausage: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'qatar-a350-philadelphia',
+    title: 'Qatar A350 over the Delaware',
+    description: 'This time I was following the airplane… and a tug and barge slipped into the shot.',
+    label: 'Plane Spotting',
+    location: 'Philadelphia, Pennsylvania',
+    video: '/videos/qatar-a350-philadelphia.mp4',
+    poster: '/images/qatar-a350-philadelphia.jpg',
+    posterAlt: 'Qatar Airways Airbus A350 on approach to Philadelphia with the landing gear down and white clouds behind it',
+  },
+  {
+    slug: 'ups-747-freighter',
+    title: 'UPS 747 overhead',
+    description: 'I usually look out the front door for UPS. This time I had to look straight up.',
+    label: 'Plane Spotting',
+    location: 'Philadelphia, Pennsylvania',
+    video: '/videos/ups-747-freighter.mp4',
+    poster: '/images/ups-747-freighter.jpg',
+    posterAlt: 'A UPS Boeing 747 freighter seen from directly below, all four engines silhouetted against the clouds',
+  },
+  {
     slug: 'united-a320-from-houston',
     title: 'United A320 from Houston',
     description: 'I’m up in Philly watching airplanes… and here comes one from home.',
