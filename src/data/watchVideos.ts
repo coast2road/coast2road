@@ -35,6 +35,27 @@ export const lisbonSausage: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'meeting-carnival-breeze',
+    title: 'Meeting Carnival Breeze',
+    description: 'We’re the other boat. You can see a little more of us when I zoom out.',
+    label: 'Maritime',
+    location: 'Galveston, Texas',
+    video: '/videos/meeting-carnival-breeze.mp4',
+    poster: '/images/meeting-carnival-breeze.jpg',
+    posterAlt: 'Carnival Breeze in Galveston with the edge of our boat in the lower right corner',
+  },
+  {
+    slug: 'elcano-undocking',
+    title: 'Juan Sebastián de Elcano undocking',
+    description: 'We were on the pier for the original clip. This time we’re out on the water. Turn up the sound for the tug calls.',
+    label: 'Maritime',
+    location: 'Galveston, Texas',
+    video: '/videos/elcano-undocking.mp4',
+    poster: '/images/elcano-undocking.jpg',
+    posterAlt: 'Two tugs alongside the four-masted Juan Sebastián de Elcano at the Galveston pier',
+    storyHref: '/logbook/the-ship-that-started-coast2road/',
+  },
+  {
     slug: 'north-jetty',
     title: 'Through the North Jetty',
     description: 'That little gap in the rocks is our way through. A few seconds later we’ve got two ships off to starboard.',
