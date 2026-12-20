@@ -3,6 +3,80 @@ import SiteFooter from '../SiteFooter.astro';
 import { featuredVideo, watchVideos } from '../data/watchVideos';
 
 const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug);
+
+// Use the existing labels for the main collections. A video can also belong
+// to other collections without duplicating its player, caption or story link.
+const videos = [featuredVideo, ...moreVideos];
+const topics = [
+  {
+    key: 'maritime', title: 'Maritime', label: 'Maritime', cover: 'elcano-original',
+    also: ['american-787-wagenborg', 'departing-galveston'],
+  },
+  {
+    key: 'cruise-ships', title: 'Cruise Ships', label: 'Cruise Ships', cover: 'norwegian-viva-harvest-caye',
+    also: [
+      'liberty-of-the-seas-lisbon',
+      'departing-galveston',
+      'galveston-yacht-marina',
+      'seven-seas-grandeur-tender',
+      'legend-of-the-seas-drill',
+      'norwegian-viva-harvest-caye',
+      'disney-fantasy-cozumel',
+      'carnival-cozumel',
+      'norwegian-viva-moon',
+      'norwegian-gem-roatan',
+      'viva-tableside-guacamole',
+    ],
+  },
+  {
+    key: 'plane-spotting', title: 'Plane Spotting', label: 'Plane Spotting', cover: 'american-787-athens-philadelphia',
+    also: [],
+  },
+  {
+    key: 'travel', title: 'Travel', label: 'Travel', cover: 'hotel-do-chiado',
+    also: [
+      'belem-tower-tagus',
+      'liberty-of-the-seas-lisbon',
+      'cascais-brazilian-restaurant',
+    ],
+  },
+  {
+    key: 'rv-camping', title: 'RV & Camping', label: 'RV & Camping', cover: 'sea-rim',
+    also: [
+      'rv-rooftop-view',
+      'sea-rim',
+      'yurtopian-lizzie-ger',
+      'yurtopian-ger-interior',
+      'aviation-westjet-sea-rim',
+      'sea-rim-american-airlines',
+    ],
+  },
+  {
+    key: 'wildlife', title: 'Wildlife', label: 'Wildlife', cover: 'dolphins-at-the-bow',
+    also: [
+      'dolphins-dancing',
+      'dolphins-at-the-bow',
+      'cascais-pigeon-reservation',
+      'pigeon-life-roatan',
+    ],
+  },
+  {
+    key: 'food-drink', title: 'Food & Drink', label: 'Food', cover: 'viva-tableside-guacamole',
+    also: [],
+  },
+];
+const collections = topics.map(({ key, title, label, cover, also }) => {
+  const members = videos.filter(clip =>
+    clip.label.toLowerCase() === label.toLowerCase() || also.includes(clip.slug)
+  );
+  return {
+    key, title, members,
+    photo: (members.find(clip => clip.slug === cover) ?? members[0])?.poster,
+  };
+}).filter(group => group.members.length > 0);
+const groupsFor = (clip: typeof featuredVideo) => collections
+  .filter(group => group.members.includes(clip)).map(group => group.key).join(' ');
+const countLabel = (n: number) => n === 1 ? '1 video' : n + ' videos';
 ---
 <!doctype html>
 <html lang="en">
@@ -45,39 +119,72 @@ const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug
         <p class="eyebrow">The moving pictures</p>
         <h1>Watch</h1>
         <p>Moments from the water, the road, the airport, and everywhere in between. Press play and stay a while.</p>
+        <a id="browse-link" href="#collections" hidden>Browse collections <span aria-hidden="true">↓</span></a>
       </header>
 
-      <section class="featured" aria-labelledby="featured-title" id={featuredVideo.slug}>
-        <div class="featured-video">
-          <video controls playsinline preload="none" poster={featuredVideo.poster} aria-label={`Watch ${featuredVideo.title}`}>
-            <source src={featuredVideo.video} type="video/mp4" />
-            <a href={featuredVideo.video}>Open the {featuredVideo.title} video</a>
-          </video>
+      <div id="spotlight">
+        <section class="featured" data-groups={groupsFor(featuredVideo)} aria-labelledby="featured-title" id={featuredVideo.slug}>
+          <div class="featured-video">
+            <video controls playsinline preload="none" poster={featuredVideo.poster} aria-label={`Watch ${featuredVideo.title}`}>
+              <source src={featuredVideo.video} type="video/mp4" />
+              <a href={featuredVideo.video}>Open the {featuredVideo.title} video</a>
+            </video>
+          </div>
+          <div class="featured-copy">
+            <p class="eyebrow">Featured video · {featuredVideo.label}</p>
+            <h2 id="featured-title">{featuredVideo.title}</h2>
+            {featuredVideo.location && <p class="location">{featuredVideo.location}</p>}
+            <p>{featuredVideo.description}</p>
+            {featuredVideo.storyHref && <a class="story-link" href={featuredVideo.storyHref}>Read the related story <span aria-hidden="true">→</span></a>}
+          </div>
+        </section>
+      </div>
+
+      <section id="collections" aria-labelledby="browse-title" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">From the logbook</p>
+          <h2 id="browse-title" tabindex="-1">Browse by collection</h2>
         </div>
-        <div class="featured-copy">
-          <p class="eyebrow">Featured video · {featuredVideo.label}</p>
-          <h2 id="featured-title">{featuredVideo.title}</h2>
-          {featuredVideo.location && <p class="location">{featuredVideo.location}</p>}
-          <p>{featuredVideo.description}</p>
-          {featuredVideo.storyHref && <a class="story-link" href={featuredVideo.storyHref}>Read the related story <span aria-hidden="true">→</span></a>}
+        <div class="folders">
+          {collections.map(group => (
+            <a class="folder" data-key={group.key} href={'#collection-' + group.key}>
+              <img src={group.photo} alt="" loading="lazy" decoding="async" />
+              <span class="folder-name">{group.title}</span>
+              <span class="folder-count">{countLabel(group.members.length)}</span>
+              <span class="folder-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+          <a class="folder all" data-key="all" href="#all-videos">
+            <svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2" y="2" width="11" height="11" rx="1" /><rect x="19" y="2" width="11" height="11" rx="1" />
+              <rect x="2" y="19" width="11" height="11" rx="1" /><rect x="19" y="19" width="11" height="11" rx="1" />
+            </svg>
+            <span class="folder-name">View all videos</span>
+            <span class="folder-count">{countLabel(videos.length)}</span>
+            <span class="folder-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
 
       <section class="collection" aria-labelledby="collection-title">
-        <div class="section-heading">
-          <p class="eyebrow">From the logbook</p>
-          <h2 id="collection-title">More to watch</h2>
+        <div id="collection-nav" hidden>
+          <a href="#collections"><span aria-hidden="true">← </span>All collections</a>
+          <a href="#all-videos">View all videos <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="section-heading result-head">
+          <h2 id="collection-title" tabindex="-1">More to watch</h2>
+          <span class="eyebrow" id="video-count"></span>
         </div>
         <div class="video-grid">
           {moreVideos.map((clip) => (
-            <article class="video-card" id={clip.slug} aria-labelledby={`${clip.slug}-title`}>
+            <article class="video-card" data-groups={groupsFor(clip)} id={clip.slug} aria-labelledby={`${clip.slug}-title`}>
               <video controls playsinline preload="none" poster={clip.poster} aria-label={`Watch ${clip.title}`}>
                 <source src={clip.video} type="video/mp4" />
                 <a href={clip.video}>Open the {clip.title} video</a>
               </video>
               <div class="card-copy">
                 <p class="eyebrow">{clip.label}{clip.location && <span> · {clip.location}</span>}</p>
-                <h3 id={`${clip.slug}-title`}>{clip.title}</h3>
+                <h3 tabindex="-1" id={`${clip.slug}-title`}>{clip.title}</h3>
                 <p>{clip.description}</p>
                 {clip.storyHref && <a class="story-link" href={clip.storyHref}>Read the related story <span aria-hidden="true">→</span></a>}
               </div>
@@ -85,7 +192,69 @@ const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug
           ))}
         </div>
       </section>
+      <a class="return-link" href="#collections" hidden>↑ Back to collections</a>
     </main>
+    <script is:inline>
+      // With no script, the original featured player and full video list remain usable.
+      (() => {
+        const menu = document.getElementById('collections');
+        const tiles = Array.from(menu.querySelectorAll('.folder'));
+        const results = document.querySelector('.collection');
+        const toolbar = document.getElementById('collection-nav');
+        const grid = results.querySelector('.video-grid');
+        const heading = document.getElementById('collection-title');
+        const spotlight = document.getElementById('spotlight');
+        const featured = spotlight.querySelector('.featured');
+        const cards = [featured, ...grid.querySelectorAll('.video-card')];
+        const jump = document.getElementById('browse-link');
+        let previous;
+
+        function showPage(initial) {
+          const hash = location.hash;
+          const target = cards.find(card => '#' + card.id === hash);
+          const tile = tiles.find(link => link.hash === hash);
+          // Shared video URLs predate collections. Open the full list at the clip.
+          const browsing = Boolean(tile || (target && target !== featured) || hash === '#collection-title');
+          const key = tile?.dataset.key || 'all';
+          if (!initial) cards.forEach(card => card.querySelector('video').pause());
+          menu.hidden = jump.hidden = spotlight.hidden = browsing;
+          results.hidden = document.querySelector('.return-link').hidden = !browsing;
+          if (browsing) {
+            grid.prepend(featured);
+            toolbar.hidden = false;
+            toolbar.lastElementChild.hidden = key === 'all';
+            heading.textContent = key === 'all' ? 'All videos' : tile.querySelector('.folder-name').textContent;
+            let count = 0;
+            for (const card of cards) {
+              card.hidden = key !== 'all' && !card.dataset.groups.split(' ').includes(key);
+              if (!card.hidden) count++;
+            }
+            document.getElementById('video-count').textContent = count === 1 ? '1 video' : count + ' videos';
+            document.title = heading.textContent + ' | Watch | coast2road';
+            previous = tile || tiles.find(link => link.dataset.key === 'all');
+            const focus = target ? target.querySelector('h3') : heading;
+            focus?.focus({ preventScroll: true });
+            (target || results).scrollIntoView({ block: 'start' });
+          } else {
+            if (featured.parentElement !== spotlight) spotlight.append(featured);
+            featured.hidden = false;
+            document.title = 'Watch | coast2road';
+            if (target === featured) {
+              featured.scrollIntoView({ block: 'start' });
+            } else if (hash === '#collections' || hash === '#browse-title' || (!initial && previous)) {
+              const link = previous || document.getElementById('browse-title');
+              link.focus({ preventScroll: true });
+              menu.scrollIntoView({ block: 'start' });
+              link.scrollIntoView({ block: 'nearest' });
+              previous = null;
+            }
+          }
+        }
+
+        window.addEventListener('hashchange', () => showPage(false));
+        showPage(true);
+      })();
+    </script>
     <SiteFooter />
   </body>
 </html>
@@ -106,7 +275,7 @@ const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug
   .intro { max-width: 720px; margin: 0 auto 50px; text-align: center; }
   .eyebrow { margin: 0; color: #126779; text-transform: uppercase; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
   .intro h1 { margin: 8px 0 12px; color: #082b4a; font: 700 clamp(3rem, 8vw, 5.3rem) Georgia, serif; }
-  .intro > p:last-child { margin: 0; color: #465d6d; line-height: 1.65; }
+  .intro > p:not(.eyebrow) { margin: 0; color: #465d6d; line-height: 1.65; }
   .featured { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); align-items: center; gap: clamp(24px, 5vw, 62px); padding: clamp(18px, 4vw, 44px); background: #e8f0f0; border: 1px solid #d7e4e6; }
   .featured-video { min-width: 0; }
   video { display: block; width: 100%; background: #061f36; object-fit: contain; }
@@ -136,5 +305,64 @@ const moreVideos = watchVideos.filter((clip) => clip.slug !== featuredVideo.slug
     .video-grid { grid-template-columns: 1fr; gap: 22px; }
     .video-card video { height: min(66vh, 440px); }
     .collection { margin-top: 54px; }
+  }
+
+  main [hidden] { display: none !important; }
+  #collections, .collection, .video-card, .featured { scroll-margin-top: 24px; }
+  #collections { margin-top: clamp(40px, 6vw, 68px); }
+  #browse-link, #collection-nav a, .return-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; color: #126779; font-size: .94rem; font-weight: 750; text-underline-offset: 5px;
+  }
+  #browse-link { margin-top: 6px; }
+  #browse-link span { font-size: 1.2rem; }
+  #collection-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; }
+  .return-link { display: flex; width: fit-content; margin: 28px auto 0; }
+  .result-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+  .result-head .eyebrow { white-space: nowrap; }
+  .folders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+  .folder {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 192px; width: 100%; aspect-ratio: 1.16; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: clamp(15px, 1.5vw, 22px); border-radius: 4px;
+    text-decoration: none; background: #082b4a; color: white;
+    box-shadow: 0 6px 16px rgb(8 43 74 / 9%);
+  }
+  .folder img, .folder::before { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; object-fit: cover; }
+  .folder::before { content: ''; z-index: -1; background: linear-gradient(to top, #031a30 0%, rgb(3 26 48 / 74%) 26%, rgb(3 26 48 / 12%) 64%, transparent 90%); }
+  .folder-name { font: 700 clamp(1.35rem, 2.05vw, 1.7rem)/1.08 Georgia, serif; text-shadow: 0 1px 5px rgb(0 0 0 / 35%); }
+  .folder-count { margin-top: 9px; font-size: .72rem; line-height: 1.4; text-transform: uppercase; font-weight: 750; letter-spacing: .12em; }
+  .folder-arrow { position: absolute; right: 8%; bottom: clamp(12px, 1.25vw, 19px); font: 1.5rem/1 Arial, sans-serif; color: #ffda93; }
+  .folder.all { background: #0a3853; }
+  .folder.all svg { color: #ffda93; margin-bottom: auto; }
+  .folder.all::before { background: linear-gradient(138deg, #115d6b, #082b4a 72%); }
+  .folder:focus-visible { outline: 3px solid #126779; outline-offset: 4px; }
+  .folder:is(:hover, :focus-visible) .folder-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .folder img, .folder-arrow { transition: transform .3s ease; }
+    .folder:hover img { transform: scale(1.045); }
+    .folder:hover .folder-arrow { transform: translateX(4px); }
+  }
+  .video-grid .featured { display: block; padding: 0; border-radius: 4px; }
+  .video-grid .featured video { height: clamp(280px, 40vw, 450px); }
+  .video-grid .featured-copy { padding: 22px 24px 26px; }
+  .video-grid .featured h2 { margin: 10px 0 9px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .video-grid .featured-copy > p:not(.eyebrow) { margin: 0; }
+  @media (max-width: 940px) {
+    .folders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .folder { aspect-ratio: 1.52; }
+    .folder-name { font-size: clamp(1.2rem, 3.5vw, 1.7rem); }
+  }
+  @media (max-width: 600px) {
+    .folders { gap: 12px; }
+    .folder { aspect-ratio: auto; min-height: clamp(162px, 44vw, 208px); padding: 13px; }
+    .folder-arrow { bottom: 10px; right: 11px; font-size: 1.25rem; }
+    .folder-count { font-size: .64rem; letter-spacing: .09em; }
+    .folder::before { background: linear-gradient(to top, #031a30 0%, rgb(3 26 48 / 78%) 31%, transparent 85%); }
+    .video-grid .featured video { height: min(66vh, 440px); }
+    #collection-nav a { font-size: .85rem; }
+  }
+  @media (max-width: 350px) {
+    .folders { grid-template-columns: 1fr; }
   }
 </style>
