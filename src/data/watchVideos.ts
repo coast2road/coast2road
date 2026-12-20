@@ -11,17 +11,26 @@ export type WatchVideo = {
 };
 
 export const featuredVideo: WatchVideo = {
-  slug: 'dolphins-at-the-bow',
-  title: 'Dolphins at the bow',
-  description: 'Some days the ocean gives you a show.',
+  slug: 'dolphins-dancing',
+  title: 'Dolphins Dancing',
+  description: 'Turn up the sound. We added The Blue Danube. The dolphins did the rest.',
   label: 'Maritime',
-  video: '/videos/dolphins-at-the-bow.mp4',
-  poster: '/images/dolphins-featured-poster.jpg',
-  posterAlt: 'A dolphin surfacing beside the ship',
+  video: '/videos/dolphins-dancing.mp4',
+  poster: '/images/dolphins-dancing.jpg',
+  posterAlt: 'Two dolphins turning toward each other at the surface, seen from above',
 };
 
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
+  {
+    slug: 'dolphins-at-the-bow',
+    title: 'Dolphins at the bow',
+    description: 'Some days the ocean gives you a show.',
+    label: 'Maritime',
+    video: '/videos/dolphins-at-the-bow.mp4',
+    poster: '/images/dolphins-featured-poster.jpg',
+    posterAlt: 'A dolphin surfacing beside the ship',
+  },
   {
     slug: 'belem-tower-tagus',
     title: 'Sailing past Belém Tower',
