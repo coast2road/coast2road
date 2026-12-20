@@ -1,0 +1,86 @@
+---
+import StoryClip from '../../StoryClip.astro';
+import TravelStory from '../../TravelStory.astro';
+---
+
+<TravelStory
+  href="/logbook/rumo-20/"
+  dek="I work on a ship. I get a day off, we take the boat out… and I go look at ships."
+  imageHeight={1920}
+  caption="Aboard rumo_20 in Galveston, looking toward Battleship Texas."
+  watchSlug="galveston-yacht-marina"
+>
+  <Fragment slot="title">Meet <span>rumo_20</span></Fragment>
+  <a slot="map" href="/map/#texas-gulf-coast">Texas Gulf Coast on the map <span aria-hidden="true">→</span></a>
+
+  <section id="galveston-yacht-marina" class="scene">
+    <div class="copy">
+      <p class="kicker">Galveston Yacht Marina</p>
+      <h2>See our boat?</h2>
+      <p>We were sailing out of Galveston on <em>Norwegian Viva</em> and I figured I’d get a video of our boat.</p>
+      <p>See that big gray building with the blue stripe? That’s the dry stack. Somewhere in there is <em>rumo_20</em>, our 22-foot Sea Hunt.</p>
+      <p class="punchline">All those boats out in plain sight and the one I’m trying to show you is inside.</p>
+      <p>In Portuguese, <em>rumo</em> means heading or course. The 20 is for 2020, the year my wife and I got together.</p>
+    </div>
+    <StoryClip slug="galveston-yacht-marina" caption="Looking down from Norwegian Viva." />
+  </section>
+
+  <section id="meeting-carnival-breeze" class="scene">
+    <div class="copy">
+      <p class="kicker">Galveston Harbor</p>
+      <h2>We’re the other boat</h2>
+      <p>Now we’re out on <em>rumo_20</em> and here comes <em>Carnival Breeze</em>.</p>
+      <p>When I zoom out, look in the lower right-hand corner. That little bit of white fiberglass is us.</p>
+      <p class="punchline">I wonder if anybody up on one of those balconies got a decent picture of our boat.</p>
+    </div>
+    <StoryClip slug="meeting-carnival-breeze" caption="Meeting Carnival Breeze from a little closer to the water." />
+  </section>
+
+  <section id="battleship-texas-helm-view" class="scene">
+    <div class="copy">
+      <p class="kicker">At the helm</p>
+      <h2>There she is</h2>
+      <p>Well, here’s a little more of her. You can see the compass, the windshield and those tan cushions up in the bow.</p>
+      <p>I finally get a decent shot of our boat and what did I call the video? “Helm view BB35.”</p>
+      <p>That’s Battleship <em>Texas</em> just off the starboard bow.</p>
+    </div>
+    <StoryClip slug="battleship-texas-helm-view" caption="Looking toward Battleship Texas from the helm of rumo_20." />
+  </section>
+
+  <section id="pelican-cut" class="scene">
+    <div class="copy">
+      <p class="kicker">Pelican Cut</p>
+      <h2>A passing tow</h2>
+      <p>From the bridge of a ship I’m usually looking down at these guys. From here I’m looking up at the wheelhouse.</p>
+      <p>I got the towboat in the picture easily enough. Then I started following those red barges with the phone. And kept going…</p>
+    </div>
+    <StoryClip slug="pelican-cut" caption="A towboat and red barges off our starboard side." />
+  </section>
+
+  <section id="north-jetty" class="scene">
+    <div class="copy">
+      <p class="kicker">North Jetty</p>
+      <h2>Through the rocks</h2>
+      <p>That little opening in the rocks straight ahead of us is the way through.</p>
+      <p>Give it a few seconds. The bow starts bouncing around, the rocks disappear and there are two ships off to starboard.</p>
+      <p class="punchline">See what I mean about a day off?</p>
+    </div>
+    <StoryClip slug="north-jetty" caption="Through the North Jetty aboard rumo_20." />
+  </section>
+
+  <section id="anchored-for-lunch" class="scene">
+    <div class="copy">
+      <p class="kicker">At anchor</p>
+      <h2>We stopped for lunch</h2>
+      <p>Every once in a while we drop the hook for lunch and let the ships come to us.</p>
+      <p>You can hear the water slapping against the hull. The birds have the wreck pretty much to themselves. A tanker goes by and then there’s the ferry.</p>
+      <p>I called this one “Anchored for lunch.” I got a whole minute of the wreck, the ships and the ferry.</p>
+      <p class="punchline">As for lunch… like the boat in that first video, you’ll have to take my word for it.</p>
+    </div>
+    <StoryClip slug="anchored-for-lunch" caption="The lunchtime traffic in Galveston." />
+  </section>
+</TravelStory>
+
+<style>
+  :global(.story-hero .hero-figure img) { aspect-ratio: 1.36; object-fit: cover; object-position: 50% 50%; }
+</style>
