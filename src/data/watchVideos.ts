@@ -255,6 +255,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/rv-rooftop-view.mp4',
     poster: '/images/rv-rooftop-view.jpg',
     posterAlt: 'Campground and coastal dunes viewed from above',
+    storyHref: '/logbook/sea-rim-state-park/',
   },
   {
     slug: 'yurtopian-lizzie-ger',
