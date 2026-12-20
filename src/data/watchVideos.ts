@@ -20,8 +20,21 @@ export const featuredVideo: WatchVideo = {
   posterAlt: 'Two dolphins turning toward each other at the surface, seen from above',
 };
 
+export const lisbonSausage: WatchVideo = {
+  slug: 'lisbon-sausage',
+  title: 'Sausage on fire in Lisbon',
+  description: 'We ordered sausage… they brought the fire to the table!',
+  label: 'Food',
+  location: 'Lisbon, Portugal',
+  video: '/videos/lisbon-sausage.mp4',
+  poster: '/images/lisbon-sausage.jpg',
+  posterAlt: 'Flames curling around a sausage on a terracotta dish at our table in Lisbon',
+  storyHref: '/logbook/a-few-days-in-lisbon/',
+};
+
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
+  lisbonSausage,
   {
     slug: 'dolphins-at-the-bow',
     title: 'Dolphins at the bow',
