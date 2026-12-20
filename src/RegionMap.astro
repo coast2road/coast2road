@@ -10,12 +10,12 @@ const { interactive = false } = Astro.props;
   <div class="viewport">
     <div class="geography">
       <img src="/images/world-map.svg" alt="" width="900" height="390" />
-      {mapRegions.map(({ pin, name, id, entryCount }, index) => {
+      {mapRegions.map(({ pin, name, id, entryLabel }, index) => {
         const Marker = interactive ? 'button' : 'a';
         const action = interactive ? {
           type: 'button' as const,
           'data-region': id,
-          'aria-label': `Show ${name}, ${entryCount} ${entryCount === 1 ? 'story' : 'stories'}`,
+          'aria-label': `Show ${name}, ${entryLabel}`,
           'aria-pressed': index === 0,
           'aria-controls': `region-${id}`,
         } : {

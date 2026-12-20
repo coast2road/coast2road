@@ -1,6 +1,9 @@
 import { logbookEntries } from './logbook';
+import { watchVideos } from './watchVideos';
 
 export type MapEntry = {
+  kind: 'story' | 'video';
+  focus?: string;
   id: string;
   title: string;
   summary: string;
@@ -10,7 +13,8 @@ export type MapEntry = {
   href: string;
 };
 
-type PlaceDefinition = { id: string; name: string };
+type VideoLink = { slug: string; focus?: string; title?: string };
+type PlaceDefinition = { id: string; name: string; videos?: VideoLink[] };
 type RegionDefinition = {
   id: string;
   name: string;
@@ -46,6 +50,33 @@ const regions: RegionDefinition[] = [
     region: 'United States',
     pin: { x: 22.75, y: 30.5 },
     places: [{ id: 'dripping-springs', name: 'Dripping Springs' }],
+  },
+  {
+    id: 'philadelphia',
+    name: 'Philadelphia',
+    region: 'Pennsylvania, USA',
+    pin: pinAt(39.95, -75.16),
+    places: [
+      {
+        id: 'delaware-river', name: 'Ships on the Delaware',
+        videos: [
+          { slug: 'plane-spotting-from-water', title: 'Aboard Lone Star State for sea trials' },
+          { slug: 'maersk-monte-azul', focus: '44%' },
+          { slug: 'american-787-wagenborg', focus: '42%' },
+        ],
+      },
+      {
+        id: 'phl', name: 'Plane Spotting at PHL',
+        videos: [
+          { slug: 'qatar-a350-philadelphia', focus: '30%' },
+          { slug: 'ups-747-freighter', focus: '5%' },
+          { slug: 'united-a320-from-houston' },
+          { slug: 'american-a321-piedmont' },
+          { slug: 'american-787-athens-philadelphia', focus: '30%' },
+          { slug: 'british-airways-a350-philadelphia', focus: '34%' },
+        ],
+      },
+    ],
   },
   {
     id: 'mexico',
@@ -91,6 +122,7 @@ const regions: RegionDefinition[] = [
 ];
 
 const stories = logbookEntries.map((entry): MapEntry & { placeId: string } => ({
+  kind: 'story',
   id: `story-${entry.href.split('/').filter(Boolean).at(-1)}`,
   title: entry.title,
   summary: entry.summary,
@@ -101,16 +133,44 @@ const stories = logbookEntries.map((entry): MapEntry & { placeId: string } => ({
   placeId: entry.placeId,
 }));
 
-export const mapRegions = regions.map((region) => {
-  const places = region.places.map((place) => ({
-    ...place,
-    entries: stories.filter((entry) => entry.placeId === place.id),
-  }));
+function videoEntry({ slug, focus, title }: VideoLink): MapEntry {
+  const clip = watchVideos.find((video) => video.slug === slug);
+  if (!clip) throw new Error('Unknown Watch video on map: ' + slug);
   return {
-    ...region,
-    places,
-    entryCount: places.reduce((total, place) => total + place.entries.length, 0),
+    id: 'video-' + slug,
+    kind: 'video',
+    title: title ?? clip.title,
+    category: clip.label,
+    summary: clip.description,
+    image: clip.poster,
+    imageAlt: clip.posterAlt,
+    focus,
+    href: '/watch/#' + slug,
   };
+}
+
+function countLabel(entries: MapEntry[]) {
+  const videos = entries.filter((entry) => entry.kind === 'video').length;
+  const stories = entries.length - videos;
+  return [
+    stories || !videos ? stories + (stories === 1 ? ' story' : ' stories') : '',
+    videos ? videos + (videos === 1 ? ' video' : ' videos') : '',
+  ].filter(Boolean).join(' · ');
+}
+
+export const mapRegions = regions.map((region) => {
+  const places = region.places.map((place) => {
+    const entries = [
+      ...stories.filter((entry) => entry.placeId === place.id),
+      ...(place.videos ?? []).map(videoEntry),
+    ];
+    return { ...place, entries, entryLabel: countLabel(entries) };
+  });
+  const entries = places.flatMap((place) => place.entries);
+  return { ...region, places, entryCount: entries.length, entryLabel: countLabel(entries) };
 });
 
 export const mapEntryCount = stories.length;
+export const mapEntryLabel = countLabel(mapRegions.flatMap((region) =>
+  region.places.flatMap((place) => place.entries)
+));
