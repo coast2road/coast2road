@@ -22,7 +22,7 @@ export const featuredVideo: WatchVideo = {
 
 export const lisbonSausage: WatchVideo = {
   slug: 'lisbon-sausage',
-  title: 'Sausage on fire in Lisbon',
+  title: 'Chouriço à Bombeiro',
   description: 'We ordered sausage… they brought the fire to the table!',
   label: 'Food',
   location: 'Lisbon, Portugal',
