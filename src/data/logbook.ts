@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'Meet rumo_20',
+        summary: 'I work on a ship. I get a day off, we take the boat out… and I go look at ships.',
+        location: 'Galveston, Texas',
+        dateLabel: '2026',
+        readTime: '2 min read',
+        category: 'Maritime',
+        placeId: 'galveston',
+        image: '/images/battleship-texas-helm-view.jpg',
+        imageAlt: 'Looking over the bow of rumo_20 toward Battleship Texas in Galveston',
+        href: '/logbook/rumo-20/',
+    },
+    {
         title: 'A Few Days in Lisbon',
         summary: 'Sailboats off Belém Tower, a crowd cheering for Canada and a rooftop bar with a very good view of Liberty of the Seas.',
         location: 'Lisbon, Portugal',

@@ -83,6 +83,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/meeting-carnival-breeze.mp4',
     poster: '/images/meeting-carnival-breeze.jpg',
     posterAlt: 'Carnival Breeze in Galveston with the edge of our boat in the lower right corner',
+    storyHref: '/logbook/rumo-20/#meeting-carnival-breeze',
   },
   {
     slug: 'elcano-undocking',
@@ -104,6 +105,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/north-jetty.mp4',
     poster: '/images/north-jetty.jpg',
     posterAlt: 'Our bow lined up with the gap in the rock jetty',
+    storyHref: '/logbook/rumo-20/#north-jetty',
   },
   {
     slug: 'pelican-cut',
@@ -113,6 +115,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/pelican-cut.mp4',
     poster: '/images/pelican-cut.jpg',
     posterAlt: 'A white towboat pushing red barges, seen over our starboard side',
+    storyHref: '/logbook/rumo-20/#pelican-cut',
   },
   {
     slug: 'anchored-for-lunch',
@@ -123,6 +126,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/anchored-for-lunch.mp4',
     poster: '/images/anchored-for-lunch.jpg',
     posterAlt: 'Birds perched on a rusted wreck beside our boat',
+    storyHref: '/logbook/rumo-20/#anchored-for-lunch',
   },
   lisbonSausage,
   {
@@ -252,6 +256,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/battleship-texas-helm-view.mp4',
     poster: '/images/battleship-texas-helm-view.jpg',
     posterAlt: 'Battleship seen from the helm of a small motorboat',
+    storyHref: '/logbook/rumo-20/#battleship-texas-helm-view',
   },
   {
     slug: 'american-a321-piedmont',
@@ -320,6 +325,7 @@ export const watchVideos: WatchVideo[] = [
     video: '/videos/galveston-yacht-marina.mp4',
     poster: '/images/galveston-yacht-marina.jpg',
     posterAlt: 'Yachts and docks at a Galveston marina',
+    storyHref: '/logbook/rumo-20/#galveston-yacht-marina',
   },
   {
     slug: 'pigeon-life-roatan',
