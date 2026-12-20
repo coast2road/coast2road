@@ -36,6 +36,17 @@ export const watchVideos: WatchVideo[] = [
   featuredVideo,
   lisbonSausage,
   {
+    slug: 'pasteis-de-belem',
+    title: 'Pastéis de Belém',
+    description: 'I gave Belém Tower four seconds. The line for custard tarts got six.',
+    label: 'Food',
+    location: 'Lisbon, Portugal',
+    video: '/videos/pasteis-de-belem.mp4',
+    poster: '/images/pasteis-de-belem-poster.jpg',
+    posterAlt: 'People lined up under the blue awnings at Pastéis de Belém, seen from across the tram tracks',
+    storyHref: '/logbook/a-few-days-in-lisbon/#pasteis-de-belem',
+  },
+  {
     slug: 'dolphins-at-the-bow',
     title: 'Dolphins at the bow',
     description: 'Some days the ocean gives you a show.',
