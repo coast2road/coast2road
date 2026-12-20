@@ -35,6 +35,16 @@ export const lisbonSausage: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'maersk-monte-azul',
+    title: 'Monte Azul on the Delaware',
+    description: 'I had the Maersk ship and the tug in the same shot. With three seconds to spare, I got the airplane, too.',
+    label: 'Maritime',
+    location: 'Philadelphia, Pennsylvania',
+    video: '/videos/maersk-monte-azul.mp4',
+    poster: '/images/maersk-monte-azul.jpg',
+    posterAlt: 'A jet passing above Monte Azul and a tug on the Delaware River in Philadelphia',
+  },
+  {
     slug: 'meeting-carnival-breeze',
     title: 'Meeting Carnival Breeze',
     description: 'We’re the other boat. You can see a little more of us when I zoom out.',
@@ -254,7 +264,7 @@ export const watchVideos: WatchVideo[] = [
   },
   {
     slug: 'american-787-wagenborg',
-    title: 'American 787 over a Wagenborg ship',
+    title: 'American 787 over Amazoneborg',
     description: 'An American Airlines jet passes over a Wagenborg ship on approach, as seen from the waterfront.',
     label: 'Plane Spotting',
     video: '/videos/american-787-wagenborg.mp4',
