@@ -80,7 +80,7 @@ export const watchVideos: WatchVideo[] = [
   {
     slug: 'estoril-fiartil',
     title: 'Saturday night at FIARTIL',
-    description: 'Two guitarists play under the trees at the Estoril craft fair, where one of Cassia’s colleagues sells her handmade candles.',
+    description: 'Two guitarists play under the trees at the Estoril craft fair, where one of my wife’s colleagues sells her handmade candles.',
     label: 'Travel',
     location: 'Estoril, Portugal',
     video: '/videos/estoril-fiartil.mp4',
