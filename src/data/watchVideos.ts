@@ -35,6 +35,16 @@ export const lisbonSausage: WatchVideo = {
 export const watchVideos: WatchVideo[] = [
   featuredVideo,
   {
+    slug: 'united-a320-from-houston',
+    title: 'United A320 from Houston',
+    description: 'I’m up in Philly watching airplanes… and here comes one from home.',
+    label: 'Plane Spotting',
+    location: 'Philadelphia, Pennsylvania',
+    video: '/videos/united-a320-from-houston.mp4',
+    poster: '/images/united-a320-from-houston.jpg',
+    posterAlt: 'United Airbus A320 with its landing gear down against blue sky and white clouds over Philadelphia',
+  },
+  {
     slug: 'maersk-monte-azul',
     title: 'Monte Azul on the Delaware',
     description: 'I had the Maersk ship and the tug in the same shot. With three seconds to spare, I got the airplane, too.',
