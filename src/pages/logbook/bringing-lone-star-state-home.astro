@@ -1,0 +1,215 @@
+---
+import SiteFooter from '../../SiteFooter.astro';
+import StoryClip from '../../StoryClip.astro';
+import { logbookEntries } from '../../data/logbook';
+
+const href = '/logbook/bringing-lone-star-state-home/';
+const entry = logbookEntries.find(item => item.href === href);
+if (!entry) throw new Error('Missing delivery story in Logbook');
+const canonical = new URL(href, 'https://coast2road.com').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={entry.summary} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="coast2road" />
+    <meta property="og:title" content={entry.title} />
+    <meta property="og:description" content={entry.summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(entry.image, canonical).href} />
+    <meta property="og:image:alt" content={entry.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{entry.title} | coast2road</title>
+    <link rel="stylesheet" href="/wordmark.css?v=2" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="coast2road home">
+        <img src="/images/coast2road-logo.svg" alt="" width="68" height="68" />
+        <span><strong><b class="coast2road-wordmark">coast<mark>2</mark>road</b></strong><em>The Journey Matters</em></span>
+      </a>
+      <a class="back-link" aria-label="Back to the logbook" href="/logbook/"><span aria-hidden="true">←</span> Back to the logbook</a>
+    </header>
+
+<main><article class="voyage">
+<header id="lone-star-state-delivery" class="dark">
+<div class="spread">
+<div>
+<p class="label">Maritime logbook</p>
+<h1>Bringing <em>Lone Star State</em> Home</h1>
+<p class="dek">Philadelphia to Galveston</p>
+<p class="meta">August–September 2026 &nbsp; · &nbsp; 9 videos</p>
+<div class="opening">
+<h2 class="date">August 21 &nbsp; / &nbsp; Delivery Day</h2>
+<p>After months in Philadelphia, the day had finally arrived. <em>Lone Star State</em> was officially ours.</p>
+<p class="takeaway">She already had Galveston on her stern. Now we just had to get her there.</p>
+</div>
+</div>
+<StoryClip slug="lone-star-state-delivery" caption="Delivery day for Lone Star State" />
+</div>
+</header>
+<section class="paired">
+<p class="date">September 1</p>
+<h2>Philadelphia</h2>
+<div class="pair">
+<div class="item" id="lone-star-state-philadelphia-night">
+  <p>Is 0108 late at night or early in the morning? I suppose that depends on whether you’ve been to bed yet.</p>
+  <StoryClip slug="lone-star-state-philadelphia-night" caption="Late night or early morning" />
+</div>
+<div class="item" id="ups-747-landing-philadelphia">
+  <p>And, of course, there was still time for a little plane spotting.</p>
+  <StoryClip slug="ups-747-landing-philadelphia" caption="UPS 747 arriving at Philadelphia International" />
+</div>
+</div>
+</section>
+<section id="spotted-rome-express" class="spread story">
+<div><p class="date">September 2</p>
+<h2>Somewhere in the Atlantic</h2>
+<p>They were spotting the <em>Rome Express</em>. I was spotting them.</p>
+<p class="takeaway">Somehow, these 14 seconds became our most-viewed video.</p></div>
+<StoryClip slug="spotted-rome-express" caption="Spotted!" />
+</section>
+<section id="gulf-thunderstorm" class="spread story reverse">
+<div><p class="date">September 6</p>
+<h2>Gulf of Mexico</h2>
+<p>The Gulf was like glass. Somebody off in the distance was getting a little rain, though.</p></div>
+<StoryClip slug="gulf-thunderstorm" caption="Gulf thunderstorm" />
+</section>
+<section class="paired">
+<p class="date">September 7</p>
+<h2>A little company</h2>
+<div class="pair">
+<div class="item" id="lone-star-state-brown-boobies">
+  <p>We picked up a few passengers along the way.</p>
+  <StoryClip slug="lone-star-state-brown-boobies" caption="Brown boobies aboard Lone Star State" />
+</div>
+<div class="item" id="lone-star-state-lifeboat-deck">
+  <p>And a little walk down the lifeboat deck.</p>
+  <StoryClip slug="lone-star-state-lifeboat-deck" caption="The lifeboat deck" />
+</div>
+</div>
+</section>
+<section class="dark finale">
+<div class="paired">
+<p class="date">September 8</p>
+<h2>Galveston, Texas</h2>
+<div class="pair">
+<div class="item" id="lone-star-state-pre-arrival">
+  <p>0623. Almost there.</p>
+  <StoryClip slug="lone-star-state-pre-arrival" caption="Pre-arrival" />
+</div>
+<div class="item" id="lone-star-state-galveston-pilot">
+  <p>A couple of hours later, a familiar sight.</p>
+  <StoryClip slug="lone-star-state-galveston-pilot" caption="Galveston pilot boat" />
+</div>
+</div>
+<blockquote>After all this time… we got her here.</blockquote>
+</div>
+</section>
+</article>
+<nav class="foot" aria-label="Continue exploring">
+  <a href="/logbook/">Back to the logbook</a>
+  <a href="/map/#philadelphia">Philadelphia on the map</a>
+  <a href="/watch/#lone-star-state-delivery">Watch the videos</a>
+</nav>
+</main>
+<SiteFooter />
+
+<script is:inline>
+const clips=document.querySelectorAll('.voyage video');
+let active=null;
+for (const current of clips) current.addEventListener('play',()=>{
+ if(current.paused) return;
+ if(active && active!==current) active.pause();
+ active=current;
+});
+</script>
+  </body>
+</html>
+
+<style is:global>
+
+:root{--ink:#082b4a;--deep-navy:#021b31;--navy:#052640;--gold:#edc486;--sea:#126779;--paper:#f8f6f1;--line:#cbd0ca;--ui:"Avenir Next",Avenir,Arial,sans-serif}
+*{box-sizing:border-box}
+body,:where(.voyage) :where(figure,h1,h2,p,blockquote){margin:0}
+body{font:1rem/1.5 var(--ui);background:var(--paper);color:var(--ink)}
+.voyage{font:1.15rem/1.56 Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink)}
+.site-header a,.foot a{color:inherit;text-underline-offset:4px}
+a:focus-visible,video:focus-visible{outline:3px solid #cb8a31;outline-offset:5px}
+.spread,.paired,.foot{width:min(90%,1024px);margin-inline:auto}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+
+.label,.meta,.date{font:700 .8rem/1.5 var(--ui);letter-spacing:.135em;text-transform:uppercase;color:var(--sea)}
+
+.dark{color:var(--paper);background:var(--navy)}.dark .label,.dark .date{color:var(--gold)}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,32%);align-items:center;gap:clamp(32px,7vw,90px);padding-block:clamp(45px,5.25vw,78px)}
+h1,h2{font-weight:400;letter-spacing:-.04em;line-height:1.045;text-wrap:balance}
+h1{font-size:clamp(3rem,6.5vw,5.45rem);margin:.23em 0 .28em}
+h1 em{display:block;color:var(--gold);font-size:.93em;line-height:1.15}
+.dek{font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.35;margin:.4em 0}
+.meta{color:#d3e3e9;letter-spacing:.095em;font-size:.78rem}
+.opening{border-top:1px solid #466378;padding-top:clamp(20px,2.25vw,32px);margin-top:clamp(20px,2.25vw,32px)}
+.opening p{max-width:41ch}
+.opening h2{font-size:1.1rem;letter-spacing:0;margin:0 0 14px;line-height:1.45}
+.opening .date{font-size:.84rem}
+article p{max-width:47ch;text-wrap:pretty}
+.voyage p+p{margin-top:.85em}
+.takeaway{font-style:italic;font-size:clamp(1.35rem,2.1vw,1.76rem);line-height:1.38}
+.opening p.takeaway{max-width:31ch}
+h2{font-size:clamp(2.2rem,4vw,3.65rem);margin:.22em 0 .5em}
+figure{width:100%;max-width:326px;margin:0 auto}
+video{display:block;background:#031b2c;width:100%;height:auto;aspect-ratio:9 / 16;object-fit:contain;box-shadow:0 8px 24px #0328421c}
+figcaption{display:block;padding-top:12px;font:500 .9rem/1.35 var(--ui);color:#38566a}
+.dark figcaption{color:#d4e3ea}
+
+.spread.story,.paired{width:min(90%,906px);padding-block:clamp(54px,6vw,80px)}
+.spread.story{grid-template-columns:minmax(0,1fr) minmax(268px,34%);border-top:1px solid var(--line)}
+.spread.story.reverse{grid-template-columns:minmax(268px,34%) minmax(0,1fr)}
+.reverse figure{grid-row:1;grid-column:1}
+.paired+.paired,.story+.paired{border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5.5vw,76px);margin-top:30px}
+.item{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:1.25rem}
+.item>p{width:min(100%,326px)}
+.pair figure{margin:0 auto}.pair figcaption{min-height:3.45rem}
+.finale blockquote{font-size:clamp(1.72rem,3.42vw,2.8rem);margin-top:clamp(25px,4.5vw,62px);padding-top:clamp(40px,5vw,62px);border-top:1px solid #466378;line-height:1.32;letter-spacing:-.015em;text-align:center;text-wrap:balance;font-style:italic;color:var(--gold)}
+.foot{color:var(--sea);font:600 .92rem/1.3 var(--ui);padding:1.8rem 0}
+@media(max-width:760px){
+ .foot,.spread,.spread.story,.paired{width:min(89%,510px)}
+
+ .spread,.spread.story,.spread.story.reverse,.pair{grid-template-columns:minmax(0,1fr);gap:30px}
+ .pair{gap:44px;margin-top:23px}.reverse figure{grid-area:auto}
+ .spread,.spread.story,.paired{padding-block:42px}
+ .label,.date,.meta{font-size:.74rem}
+ h1{font-size:clamp(2.7rem,12.4vw,4rem)}
+ h2{font-size:clamp(2rem,8.9vw,3.1rem)}
+ figure{max-width:min(100%,39svh,340px)}
+ .item>p{width:100%;max-width:none}
+ .pair figcaption{min-height:0}.item{gap:18px}
+ .opening p{max-width:100%}
+ .voyage{font-size:1.1rem}
+ .foot{padding:22px 0}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.voyage [id]{scroll-margin-top:24px}
+  .site-header { display:flex; align-items:center; justify-content:space-between; width:min(1180px,calc(100% - 48px)); min-height:108px; margin:auto; gap:24px; }
+  .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; }
+  .brand > span { display:flex; flex-direction:column; line-height:1; }
+  .brand strong { font-family:Georgia,serif; font-size:1.7rem; font-style:italic; color:var(--navy); }
+  .brand em { margin-top:7px; color:#925f18; font-size:.9rem; }
+  .back-link { color:var(--navy); font-size:.7rem; font-weight:800; letter-spacing:.1em; text-decoration:none; text-transform:uppercase; }
+  .back-link span { margin-right:8px; color:#925f18; }
+@media(max-width:760px){
+    .site-header { width:calc(100% - 32px); min-height:88px; }
+    .brand img { width:52px; height:52px; }
+    .brand strong { font-size:1.25rem; }
+    .back-link { font-size:0; }
+    .back-link span { font-size:1.4rem; }
+}
+</style>
