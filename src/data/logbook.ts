@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'Bringing Lone Star State Home',
+        summary: 'She already had Galveston on her stern. Now we just had to get her there.',
+        location: 'Philadelphia to Galveston',
+        dateLabel: 'August–September 2026',
+        readTime: '1 min read',
+        category: 'Maritime',
+        placeId: 'delaware-river',
+        image: '/images/lone-star-state-delivery.jpg',
+        imageAlt: 'Lone Star State and her home port of Galveston, Texas, painted on the stern at the Philadelphia shipyard',
+        href: '/logbook/bringing-lone-star-state-home/',
+    },
+    {
         title: 'Meet rumo_20',
         summary: 'I work on a ship. I get a day off, we take the boat out… and I go look at ships.',
         location: 'Galveston, Texas',
