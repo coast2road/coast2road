@@ -231,7 +231,7 @@ export const watchVideos: WatchVideo[] = [
   {
     slug: 'pasteis-de-belem',
     title: 'Pastéis de Belém',
-    description: 'I gave Belém Tower four seconds. The line for custard tarts got six.',
+    description: 'That line under the blue awnings is for Pastéis de Belém, baked here since 1837 using a secret recipe from Jerónimos Monastery.',
     label: 'Food',
     location: 'Lisbon, Portugal',
     video: '/videos/pasteis-de-belem.mp4',
