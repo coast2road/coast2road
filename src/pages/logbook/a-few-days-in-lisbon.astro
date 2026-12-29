@@ -30,9 +30,10 @@ import TravelStory from '../../TravelStory.astro';
     <div class="copy">
       <p class="kicker">Belém · Lisbon</p>
       <h2>Pastéis de Belém</h2>
-      <p>I gave the tower four seconds.</p>
-      <p class="punchline">The line for custard tarts got six.</p>
-      <img class="pastel-photo" src="/images/pasteis-de-belem.png" alt="Portuguese custard tarts on a plate beside a Pastéis de Belém cup" width="240" height="135" loading="lazy" />
+      <p>You can get <em>pastéis de nata</em> all over Lisbon. So why the line under those blue awnings?</p>
+      <p>Only the custard tarts made here are called <em>Pastéis de Belém</em>. They’ve been baking them here since 1837, using a <a href="https://pasteisdebelem.pt/en/history/">secret recipe</a> from the nearby Jerónimos Monastery.</p>
+      <p class="punchline">We thought the line outside was impressive… then we saw the trays inside.</p>
+      <a href="/images/pasteis-de-belem-bakery.jpg" aria-label="View the full bakery photo"><img class="pastel-photo" src="/images/pasteis-de-belem-bakery.jpg" alt="Bakers at Pastéis de Belém tending rows of golden custard tarts on black trays." width="2048" height="1536" loading="lazy" /></a>
     </div>
     <StoryClip slug="pasteis-de-belem" caption="The line under the blue awnings, seen from across the tram tracks." />
   </section>
@@ -88,5 +89,6 @@ import TravelStory from '../../TravelStory.astro';
 </TravelStory>
 
 <style>
-  .pastel-photo { display: block; max-width: 100%; height: auto; }
+  #pasteis-de-belem .copy p { text-wrap: pretty; }
+  .pastel-photo { display: block; width: 100%; height: auto; aspect-ratio: 2.3 / 1; object-fit: cover; object-position: 50% 34%; }
 </style>
