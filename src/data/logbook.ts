@@ -67,8 +67,8 @@ export const logbookEntries = [
         readTime: '2 min read',
         category: 'Travel',
         placeId: 'cascais',
-        image: '/images/cascais-cove.webp',
-        imageAlt: 'A boat and swimmers in the green water of a cove below the cliffs in Cascais',
+        image: '/images/cascais-cliffs.jpg',
+        imageAlt: 'Boats and swimmers in a green cove below the cliffs in Cascais',
         href: '/logbook/weekend-in-cascais/',
     },
     {
