@@ -108,8 +108,8 @@ const highlights = [
 
 						<p>It was aviation that first drew our attention to Toulouse. It was the river, the streets, and the food that made the city feel like more than a stop on the map.</p>
 
-						<figure>
-							<img src="/images/toulouse-sunrise-departure.jpeg" alt="Toulouse seen through an airplane window while departing at sunrise" />
+						<figure id="sunrise">
+							<img src="/images/toulouse-sunrise-from-the-plane.png" alt="Sunrise over the rooftops and river in Toulouse, with the plane’s engine in the foreground" width="941" height="2048" loading="lazy" />
 							<figcaption>Flying out at sunrise, with Toulouse fading below us.</figcaption>
 						</figure>
 
@@ -168,6 +168,8 @@ const highlights = [
 	blockquote { margin: 55px 0; padding: 8px 0 8px 30px; border-left: 3px solid var(--gold); font-family: Georgia, serif; font-size: 1.55rem; font-style: italic; line-height: 1.55; color: var(--navy); }
 	figure { margin: 42px 0 50px; }
 	figure img { display: block; width: 100%; max-height: 720px; border-radius: 3px; object-fit: cover; object-position: center 42%; box-shadow: 0 14px 35px rgba(3, 29, 51, .11); }
+	#sunrise { max-width: 408px; margin-inline: auto; }
+	#sunrise img { height: auto; aspect-ratio: 4 / 7; object-position: center; }
 	figcaption { margin-top: 12px; font-size: .72rem; font-style: italic; line-height: 1.5; color: #6f7f8d; }
 	.aviation-gallery { display: grid; grid-template-columns: 1fr 1fr; margin: 42px 0 50px; gap: 18px; }
 	.aviation-gallery figure { margin: 0; }
