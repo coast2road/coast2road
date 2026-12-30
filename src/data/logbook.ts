@@ -85,14 +85,14 @@ export const logbookEntries = [
     },
 	{
 		title: 'The Ship That Started Coast2Road',
-		summary: 'When the Juan Sebastián de Elcano docked at our pier on the Texas A&M Galveston campus, an idea began to take shape.',
+		summary: 'When the Juan Sebastián de Elcano docked at our Pelican Island pier, an idea began to take shape.',
 		location: 'Pelican Island · Galveston',
 		dateLabel: 'From the archives',
 		readTime: '3 min read',
 		category: 'Maritime',
 		placeId: 'galveston',
 		image: '/images/elcano-at-texas-am.jpg',
-		imageAlt: 'The Spanish Navy training ship Juan Sebastián de Elcano at the Texas A&M Galveston campus pier',
+		imageAlt: 'The Spanish Navy training ship Juan Sebastián de Elcano at the Pelican Island pier',
 		href: '/logbook/the-ship-that-started-coast2road/',
 	},
 	{
