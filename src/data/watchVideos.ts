@@ -591,7 +591,7 @@ export const watchVideos: WatchVideo[] = [
   },
   {
     slug: 'viva-tableside-guacamole',
-    title: 'Guacamole at the table',
+    title: 'Tableside Guacamole',
     description: 'A little tableside food moment aboard Norwegian Viva.',
     label: 'Food',
     location: 'Aboard Norwegian Viva',
