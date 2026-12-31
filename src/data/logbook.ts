@@ -12,6 +12,18 @@ export const logbookEntries = [
         href: '/logbook/bringing-lone-star-state-home/',
     },
     {
+        title: 'A Texas Star Is Born in Philadelphia',
+        summary: 'A bottle of champagne and a little Texas humor at the christening of Lone Star State on the Delaware River.',
+        location: 'Philadelphia, Pennsylvania',
+        dateLabel: 'July 17, 2026',
+        readTime: '1 min read',
+        category: 'Maritime',
+        placeId: 'delaware-river',
+        image: 'https://i.ytimg.com/vi/XHNTV5X6RBA/maxresdefault.jpg',
+        imageAlt: 'The bow of Lone Star State dressed in red, white and blue for her christening in Philadelphia',
+        href: '/logbook/a-texas-star-is-born-in-philadelphia/',
+    },
+    {
         title: 'Meet rumo_20',
         summary: 'I work on a ship. I get a day off, we take the boat out… and I go look at ships.',
         location: 'Galveston, Texas',
