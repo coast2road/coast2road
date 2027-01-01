@@ -72,7 +72,12 @@ const canonical = new URL(href, 'https://coast2road.com').href;
 <div><p class="date">September 2</p>
 <h2>Somewhere in the Atlantic</h2>
 <p>They were spotting the <em>Rome Express</em>. I was spotting them.</p>
-<p class="takeaway">Somehow, these 14 seconds became our most-viewed video.</p></div>
+<p class="takeaway">Somehow, these 14 seconds became our most-viewed video.</p>
+<a class="original-reel" href="https://www.facebook.com/reel/4550146545303549" target="_blank" rel="noopener noreferrer" aria-label="Watch the original on Facebook (opens in a new tab)">
+  Watch the original on Facebook
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9" /></svg>
+</a>
+</div>
 <StoryClip slug="spotted-rome-express" caption="Spotted!" />
 </section>
 <section id="gulf-thunderstorm" class="spread story reverse">
@@ -161,6 +166,8 @@ h1 em{display:block;color:var(--gold);font-size:.93em;line-height:1.15}
 article p{max-width:47ch;text-wrap:pretty}
 .voyage p+p{margin-top:.85em}
 .takeaway{font-style:italic;font-size:clamp(1.35rem,2.1vw,1.76rem);line-height:1.38}
+.original-reel{display:inline-flex;align-items:center;gap:.4em;min-height:44px;margin-top:.65em;color:var(--sea);font:700 1rem/1.4 var(--ui);text-underline-offset:4px}
+.original-reel:hover{color:var(--navy)}
 .opening p.takeaway{max-width:31ch}
 h2{font-size:clamp(2.2rem,4vw,3.65rem);margin:.22em 0 .5em}
 figure{width:100%;max-width:326px;margin:0 auto}
