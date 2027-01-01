@@ -45,6 +45,16 @@ import TravelStory from '../../TravelStory.astro';
       <p>That’s Battleship <em>Texas</em> just off the starboard bow.</p>
     </div>
     <StoryClip slug="battleship-texas-helm-view" caption="Looking toward Battleship Texas from the helm of rumo_20." />
+    <div class="boat-photos">
+      <figure>
+        <img src="/images/rumo-20-at-the-dock.jpg" alt="A bow-on view of rumo_20 tied up at the dock, with sailboats and jack-up rigs behind her" width="768" height="1024" loading="lazy" />
+        <figcaption>There’s <em>rumo_20</em>, out in plain sight for a change.</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/rumo-20-tanker.jpg" alt="A tanker seen broadside over the bow and tan cushions of rumo_20" width="2048" height="1536" loading="lazy" />
+        <figcaption>And there I go taking pictures of ships again.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="pelican-cut" class="scene">
@@ -83,4 +93,17 @@ import TravelStory from '../../TravelStory.astro';
 
 <style>
   :global(.story-hero .hero-figure img) { aspect-ratio: 1.36; object-fit: cover; object-position: 50% 50%; }
+  .boat-photos {
+    grid-column: 1 / -1;
+    display: grid;
+    /* The portrait and landscape photos share a height at their native proportions. */
+    grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+    gap: 24px;
+  }
+  .boat-photos figure { margin: 0; }
+  .boat-photos img { display: block; width: 100%; height: auto; box-shadow: 0 10px 28px rgba(3,29,51,.14); }
+  .boat-photos figcaption { margin-top: 12px; color: #4c6175; font-size: .8rem; font-style: italic; line-height: 1.45; }
+  @media (max-width: 760px) {
+    .boat-photos { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
 </style>
