@@ -57,10 +57,10 @@ const canonical = new URL(href, 'https://coast2road.com').href;
 <section class="paired">
 <p class="date">September 1</p>
 <h2>Philadelphia</h2>
-<div class="pair">
+<div class="pair philadelphia">
 <div class="item" id="lone-star-state-philadelphia-night">
   <p>Is 0108 late at night or early in the morning? I suppose that depends on whether you’ve been to bed yet.</p>
-  <StoryClip slug="lone-star-state-philadelphia-night" caption="Late night or early morning" />
+  <StoryClip slug="lone-star-state-philadelphia-night" caption="Late night or early morning on the Lone Star State at Mantua Anchorage? Heading down to let the bunker barge go..." />
 </div>
 <div class="item" id="ups-747-landing-philadelphia">
   <p>And, of course, there was still time for a little plane spotting.</p>
@@ -184,6 +184,9 @@ figcaption{display:block;padding-top:12px;font:500 .9rem/1.35 var(--ui);color:#3
 .item{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:1.25rem}
 .item>p{width:min(100%,326px)}
 .pair figure{margin:0 auto}.pair figcaption{min-height:3.45rem}
+@media(min-width:761px){
+ .philadelphia .item{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;align-items:start}
+}
 .finale blockquote{font-size:clamp(1.72rem,3.42vw,2.8rem);margin-top:clamp(25px,4.5vw,62px);padding-top:clamp(40px,5vw,62px);border-top:1px solid #466378;line-height:1.32;letter-spacing:-.015em;text-align:center;text-wrap:balance;font-style:italic;color:var(--gold)}
 .foot{color:var(--sea);font:600 .92rem/1.3 var(--ui);padding:1.8rem 0}
 @media(max-width:760px){
