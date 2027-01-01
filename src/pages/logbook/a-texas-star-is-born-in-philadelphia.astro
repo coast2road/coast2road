@@ -8,9 +8,8 @@ if (!voyage) throw new Error('Missing Galveston voyage in Logbook');
 const canonical = 'https://coast2road.com/logbook/a-texas-star-is-born-in-philadelphia/';
 const title = 'A Texas Star Is Born in Philadelphia';
 const description = 'Our view of the July 17, 2026 christening of the training ship Lone Star State at Hanwha Philly Shipyard on the Delaware River.';
-const videoId = 'XHNTV5X6RBA';
-const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
-const poster = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+const videoUrl = 'https://www.facebook.com/reel/1367567272013444';
+const poster = 'https://i.ytimg.com/vi/XHNTV5X6RBA/maxresdefault.jpg';
 const posterAlt = 'The bow of Lone Star State dressed in red, white and blue for her christening in Philadelphia';
 ---
 
@@ -58,13 +57,13 @@ const posterAlt = 'The bow of Lone Star State dressed in red, white and blue for
               </div>
             </div>
             <figure id="christening">
-              <a class="player" href={videoUrl} aria-label="Play our video of the Lone Star State christening">
+              <a class="player" href={videoUrl} target="_blank" rel="noopener noreferrer" aria-label="Watch our Lone Star State christening video on Facebook (opens in a new tab)">
                 <img src={poster} alt={posterAlt} width="1280" height="720" fetchpriority="high" />
                 <span class="play" aria-hidden="true">
                   <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor"><path d="M8 4v22l18-11z" /></svg>
                 </span>
               </a>
-              <figcaption>Our view of the christening<br /><a href={videoUrl} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption>
+              <figcaption>Our view of the christening<br /><a href={videoUrl} target="_blank" rel="noopener noreferrer">Watch on Facebook <span aria-hidden="true">↗</span></a></figcaption>
             </figure>
           </div>
         </header>
@@ -104,24 +103,6 @@ const posterAlt = 'The bow of Lone Star State dressed in red, white and blue for
       </nav>
     </main>
     <SiteFooter />
-
-    <script is:inline define:vars={{ videoId }}>
-      // Leave the original watch link usable without JavaScript. Load the player only on request.
-      const trigger = document.querySelector('#christening .player');
-      trigger.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        const frame = document.createElement('iframe');
-        frame.className = 'player';
-        frame.title = 'Lone Star State christening at Hanwha Philly Shipyard, July 17, 2026';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0';
-        trigger.replaceWith(frame);
-        frame.focus({ preventScroll: true });
-      });
-    </script>
   </body>
 </html>
 
@@ -133,7 +114,7 @@ body,:where(.voyage) :where(figure,h1,h2,p,blockquote){margin:0}
 body{font:1rem/1.5 var(--ui);background:var(--paper);color:var(--ink)}
 .voyage{font:1.15rem/1.56 Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink)}
 .site-header a,.foot a{color:inherit;text-underline-offset:4px}
-a:focus-visible,iframe:focus-visible{outline:3px solid #cb8a31;outline-offset:5px}
+a:focus-visible{outline:3px solid #cb8a31;outline-offset:5px}
 .spread,.foot{width:min(90%,1024px);margin-inline:auto}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
 
