@@ -1,5 +1,17 @@
 export const logbookEntries = [
     {
+        title: 'Smooth Seas, Margaritas and Moonlight',
+        summary: 'Seven days with family aboard Norwegian Viva and a full moon off our balcony.',
+        location: 'Western Caribbean',
+        dateLabel: 'November 2026',
+        readTime: '2 min read',
+        category: 'Travel',
+        placeId: 'harvest-caye',
+        image: '/images/viva-waterfront.webp',
+        imageAlt: 'Two cruise ships seen from the shade of a thatched roof on the waterfront',
+        href: '/logbook/seven-days-aboard-norwegian-viva/',
+    },
+    {
         title: 'Bringing Lone Star State Home',
         summary: 'She already had Galveston on her stern. Now we just had to get her there.',
         location: 'Philadelphia to Galveston',
