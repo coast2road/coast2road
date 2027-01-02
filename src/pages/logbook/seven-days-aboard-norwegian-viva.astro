@@ -1,0 +1,103 @@
+---
+import TravelStory from '../../TravelStory.astro';
+import StoryClip from '../../StoryClip.astro';
+---
+
+<TravelStory
+  href="/logbook/seven-days-aboard-norwegian-viva/"
+  dek="What better way to reconnect with family than spending seven days together at sea?"
+  imageHeight={810}
+  caption="Two ships, a little shade and a view of the Caribbean."
+  watchSlug="norwegian-viva-harvest-caye"
+>
+  <Fragment slot="title">Smooth Seas, Margaritas and Moonlight <span class="voyage">Seven Days Aboard <em>Norwegian Viva</em></span></Fragment>
+  <a slot="map" href="/map/#belize">Harvest Caye on the map <span aria-hidden="true">→</span></a>
+
+  <section class="scene" id="harvest-caye">
+    <div class="copy">
+      <p class="kicker">From Galveston · November 2026</p>
+      <h2>Seven days together</h2>
+      <p>We left our hometown of Galveston aboard <em>Norwegian Viva</em> for a week in the Western Caribbean. Our four stops were Cozumel and Costa Maya in Mexico, <a href="/logbook/off-watch-in-roatan/">Roatán in Honduras</a> and Harvest Caye in Belize.</p>
+      <p>Norwegian Cruise Line sails seasonally from Galveston, making this a particularly inviting fall getaway.</p>
+      <p>We were incredibly fortunate to enjoy beautiful November weather and remarkably smooth seas. The ship offered plenty of inviting spaces to relax over a drink and catch up with family.</p>
+      <details>
+        <summary>Norwegian Viva by the numbers</summary>
+        <p>Built in Italy in 2023, <em>Viva</em> is the second ship in Norwegian’s Prima Class. She measures 965 feet (294 meters) in length and 143,535 gross tons. <a href="https://www.ncl.com/cruise-ships/norwegian-viva">Norwegian lists</a> 3,195 guests at double occupancy and 1,506 crew members.</p>
+        <p>Norwegian ended 2026 with 20 ships. MSC Cruises, already <a href="https://cruisemarketwatch.com/capacity/">third among cruise brands by passenger capacity</a>, expects to welcome its 25th ship, <em>MSC World Atlantic</em>, in 2027.</p>
+        <p>But enough about numbers. Let’s talk about the experience!</p>
+      </details>
+    </div>
+    <StoryClip slug="norwegian-viva-harvest-caye" caption="Our ship alongside at Harvest Caye, Belize." />
+  </section>
+
+  <div class="ports">
+    <figure>
+      <img src="/images/viva-pier.webp" width="2048" height="1536" loading="lazy" alt="A crowd on the pier below colorful waterfront buildings and a green hillside" />
+      <figcaption>The view from the ship.</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/viva-ashore.webp" width="1536" height="2048" loading="lazy" alt="Norwegian Viva towering above the blue buildings at the water’s edge" />
+      <figcaption>And the view looking back at <em>Viva</em>.</figcaption>
+    </figure>
+  </div>
+
+  <section class="scene" id="aboard">
+    <div class="copy">
+      <p class="kicker">From bow to stern</p>
+      <h2>Our favorites?</h2>
+      <p>The Observation Lounge, forward on Deck 17, with its panoramic ocean views, and the open-air Soleil Bar, aft on Deck 8, where we could enjoy the sea breeze.</p>
+      <p>The lively Penrose Atrium, with great cocktails and live music, brought that unmistakable tropical vacation vibe.</p>
+      <figure class="band">
+        <img src="/images/viva-live-music.webp" width="1047" height="669" loading="lazy" alt="Musicians in colorful shirts playing guitars and drums under stage lights" />
+        <figcaption>Live music aboard <em>Viva</em>.</figcaption>
+      </figure>
+      <p>Another delightful discovery was the Metropolitan Bar, where a simple touch sends butterflies into flight. How cool is that?</p>
+    </div>
+    <figure class="video-feature">
+      <img src="/images/viva-butterflies.webp" width="1206" height="1675" loading="lazy" alt="A long illuminated artwork reflected on the polished floor beside the Metropolitan Bar" />
+      <figcaption>Dominic Harris’s <a href="https://www.dominicharris.com/artworks/every-wing-has-a-silver-lining"><em>Every Wing Has a Silver Lining</em></a> has 2,128 digital butterflies.</figcaption>
+    </figure>
+  </section>
+
+  <section class="scene" id="los-lobos">
+    <div class="copy">
+      <p class="kicker">Los Lobos</p>
+      <h2>And, of course, there was the food!</h2>
+      <p>The sizzling chicken fajitas and refreshing margaritas at Los Lobos, the ship’s Mexican restaurant, were among our favorites.</p>
+      <p>The guacamole, freshly prepared right at our table, deserves a story of its own.</p>
+      <p><a href="/watch/#viva-tableside-guacamole">Watch Tableside Guacamole <span aria-hidden="true">→</span></a></p>
+    </div>
+    <figure class="video-feature">
+      <img src="/images/viva-los-lobos-fajitas.webp" width="1536" height="2048" loading="lazy" alt="Sliced grilled chicken over onions in a cast-iron skillet with bowls of guacamole, salsa and sour cream" />
+      <figcaption>Chicken fajitas at Los Lobos.</figcaption>
+    </figure>
+  </section>
+
+  <section class="scene" id="moonlight">
+    <div class="copy">
+      <p class="kicker">Back on our balcony</p>
+      <h2>The cherry on top?</h2>
+      <p>Watching the full moon from our balcony, its silver light dancing across the calm ocean. No reservation, no entertainment schedule, just nature putting on a spectacular show.</p>
+      <p>Seven days, four tropical destinations, wonderful family moments, and another reminder that sometimes the best part of traveling is simply being together along the way.</p>
+      <p class="punchline">Good company, calm seas, and beautiful memories.<br /><strong>The Journey Matters.</strong></p>
+    </div>
+    <StoryClip slug="norwegian-viva-moon" caption="Moonlight over the water and the glow of the pool deck aboard Norwegian Viva." />
+  </section>
+</TravelStory>
+
+<style>
+  .voyage { display:block; white-space:normal; margin-top:1rem; color:#f3ca82; font-size:clamp(1.2rem,2.1vw,1.65rem); line-height:1.3; letter-spacing:0; }
+  figure { margin:0; min-width:0; }
+  figure img { display:block; width:100%; height:auto; }
+  figure figcaption { margin-top:10px; color:#4c6175; font-size:.82rem; line-height:1.5; font-style:italic; }
+  .ports { display:grid; gap:clamp(16px,3vw,36px); grid-template-columns:16fr 9fr; padding:clamp(34px,5vw,64px) 0; border-bottom:1px solid #d9d7d0; }
+  .band { margin:1.5rem 0; }
+  details { border-block:1px solid #c9cec9; margin-top:1.6rem; }
+  summary { cursor:pointer; padding:1rem 0; color:#0c6674; font-weight:700; }
+  .copy details p { font-size:1rem; }
+  .copy details p:last-child { margin-bottom:1rem; }
+  @media (max-width:600px) {
+    .ports { grid-template-columns:1fr; gap:28px; }
+    .ports figure:last-child { width:min(100%,325px); margin:auto; }
+  }
+</style>
